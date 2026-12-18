@@ -1,189 +1,203 @@
-/* PNRC Proposal – fixed design. Change look here once; every client proposal follows. */
-@font-face { font-family: "PNRCFallback"; src: url("fonts/Carlito-Regular.ttf"); font-weight: normal; font-style: normal; }
-@font-face { font-family: "PNRCFallback"; src: url("fonts/Carlito-Bold.ttf"); font-weight: bold; font-style: normal; }
-@font-face { font-family: "PNRCFallback"; src: url("fonts/Carlito-Italic.ttf"); font-weight: normal; font-style: italic; }
-/* used only when Calibri is not installed, so emphasis still stands out */
-@font-face { font-family: "PNRCEmph"; src: url("fonts/Carlito-Bold.ttf"); font-weight: 400; font-style: normal; }
+/* PNRC Proposal – print layout measured from the original Word PDF (all units pt, A4).
+   Designed and developed by Kalpana Zala */
+@font-face { font-family: "PNRCFallback"; src: url("fonts/Carlito-Regular.ttf"); font-weight: 100 500; font-style: normal; }
+@font-face { font-family: "PNRCFallback"; src: url("fonts/Carlito-Bold.ttf"); font-weight: 600 900; font-style: normal; }
+@font-face { font-family: "PNRCFallback"; src: url("fonts/Carlito-Italic.ttf"); font-weight: 100 500; font-style: italic; }
 
-:root {
-  --navy: #0b2545;
-  --blue: #1e7fc7;
-  --sky: #5fa9de;
-  --ink: #222b33;
-  --muted: #5b6570;
-  --rule: #d6dee6;
-  --tint: #eef4fa;
-  --tint2: #e4eef8;
-}
-
+/* ---------- pages ---------- */
 @page {
   size: A4;
-  margin: 66pt 63pt 58pt 65pt;
-  @top-center {
-    content: element(hdr);
-    width: 100%;
-    vertical-align: bottom;
-    padding-bottom: 8pt;
-    border-bottom: 0.75pt solid #d6dee6;
-  }
-  @bottom-left {
-    content: "Confidential Proposal";
-    font-family: "Calibri", "PNRCFallback", sans-serif;
-    font-size: 7.6pt; color: #5b6570;
-    vertical-align: top; padding-top: 7pt;
-    width: 50%;
-  }
-  @bottom-right {
-    content: "Page " counter(page) " of " counter(pages);
-    font-family: "Calibri", "PNRCFallback", sans-serif;
-    font-size: 7.6pt; color: #5b6570; text-align: right;
-    vertical-align: top; padding-top: 7pt;
-    width: 50%;
-  }
+  margin: 65.65pt 63.2pt 51pt 64.8pt;
+  @top-left { content: element(hdr); width: 100%; vertical-align: bottom; padding-bottom: 13.95pt; }
+  @top-center { content: none; } @top-right { content: none; }
+  @bottom-left  { content: "Confidential Proposal"; width: 50%; vertical-align: top; padding-top: 6.7pt;
+                  font-family: "Calibri", "PNRCFallback", sans-serif; font-weight: 400; font-size: 7.6pt; line-height: 10pt; color: #5b6570; }
+  @bottom-right { content: "Page " counter(page) " of " counter(pages); width: 50%; vertical-align: top; padding-top: 6.7pt; padding-right: 15.9pt; text-align: right;
+                  font-family: "Calibri", "PNRCFallback", sans-serif; font-weight: 400; font-size: 7.6pt; line-height: 10pt; color: #5b6570; }
 }
-@page cover { margin: 0; @top-center { content: none; border: none; } @bottom-left { content: none; border: none; } @bottom-right { content: none; border: none; } }
-@page back  { margin: 0; background: #0b2545; @top-center { content: none; border: none; } @bottom-left { content: none; border: none; } @bottom-right { content: none; border: none; } }
+/* scope, fees, commercial terms and T&C pages are 15pt wider in the original */
+@page wide { margin-right: 48pt; @bottom-right { padding-right: 31.1pt; } }
+@page cover { margin: 0; @top-left { content: none; } @top-center { content: none; } @bottom-left { content: none; } @bottom-right { content: none; } }
+@page back  { margin: 0; background: #0b2545; @top-left { content: none; } @top-center { content: none; } @bottom-left { content: none; } @bottom-right { content: none; } }
+.pagedjs_page:not(.pagedjs_cover_page):not(.pagedjs_back_page) .pagedjs_margin-bottom { border-top: 0.5pt solid #d6dee6; }
+.wide { page: wide; }
 
-html { -webkit-print-color-adjust: exact; print-color-adjust: exact; font-family: "Calibri Light", "Calibri", "PNRCFallback", sans-serif; font-weight: 300; font-size: 10.6pt; color: var(--ink); line-height: 1.23; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact;
+       font-family: "Calibri Light", "PNRCFallback", sans-serif; font-weight: 300; font-size: 10.6pt; line-height: 12.8pt; color: #222b33; }
 body { margin: 0; }
-p { margin: 0 0 11pt 0; text-align: justify; }
-strong { color: #000; font-family: "Calibri", "PNRCEmph", sans-serif; font-weight: 400; }
-ul { margin: 2pt 0 12pt 0; padding-left: 36pt; list-style: none; }
-ul li { margin-bottom: 1.5pt; position: relative; }
-ul li::before { content: "\2022"; position: absolute; left: -18pt; }
-ul.circle li::before { content: "o"; font-size: 0.9em; }
-ul.small li { font-size: 9.6pt; }
-
-/* running header */
-.hdr { position: running(hdr); font-family: "Calibri", "PNRCFallback", sans-serif; font-weight: 400; font-size: 8pt; color: var(--muted); }
-.hdr table { width: 100%; border-collapse: collapse; }
-.hdr td { padding: 0; }
-.hdr .brand { color: var(--navy); font-weight: bold; letter-spacing: 1pt; }
-.hdr .right { text-align: right; text-transform: uppercase; }
-
-/* sections */
-.section { break-before: page; }
-.section.flow { break-before: auto; margin-top: 22pt; }
-.kicker { break-after: avoid; font-size: 9pt; color: var(--blue); letter-spacing: 1.2pt; text-transform: uppercase; margin: 0 0 4pt 0; }
-h2 { break-after: avoid; font-weight: 300; font-size: 15pt; color: var(--navy); margin: 0 0 14pt 0; padding-bottom: 6pt; border-bottom: 1pt solid var(--navy); }
-h3 { font-weight: 300; font-size: 12pt; color: #0d0d0d; margin: 14pt 0 8pt 0; break-after: avoid; }
-h4 { font-weight: 300; font-size: 10.6pt; color: #0d0d0d; margin: 12pt 0 7pt 0; break-after: avoid; }
-.lead { font-style: italic; color: var(--muted); margin-bottom: 14pt; }
-
-.callout { background: var(--tint); border-top: 1pt solid var(--blue); padding: 10pt 13pt 6pt 13pt; margin: 6pt 0 14pt 0; break-inside: avoid; }
-.callout .title { color: #0d0d0d; font-size: 10.6pt; margin-bottom: 3pt; }
-.callout p { font-size: 9.6pt; color: var(--muted); }
-.divider { border-top: 1.5pt solid var(--navy); margin: 14pt 0 0 0; }
-
-.pillars li { margin-bottom: 9pt; }
-.pillars .pt { color: #000; font-family: "Calibri", "PNRCEmph", sans-serif; font-weight: 400; }
-
-/* cover */
-.cover { page: cover; height: 297mm; position: relative; overflow: hidden; }
-.cover .band { background: var(--navy); height: 672pt; padding: 35pt 45pt 0 45pt; box-sizing: border-box; }
-.cover .logo { height: 70pt; }
-.cover .eyebrow { color: var(--sky); font-size: 10pt; letter-spacing: 2.6pt; text-transform: uppercase; margin: 12pt 0 10pt 0; }
-.cover h1 { color: #fff; font-weight: 300; font-size: 28pt; line-height: 1.25; margin: 0; }
-.cover .meta { position: absolute; top: 680pt; left: 0; width: 100%; }
-.cover .meta td { width: 50%; vertical-align: top; padding: 4pt 0 10pt 0; }
-.cover .meta td.l { padding-left: 80pt; border-right: 0.75pt solid var(--rule); }
-.cover .meta td.r { padding-left: 25pt; }
-.cover .label { color: var(--blue); font-size: 9pt; letter-spacing: 1.5pt; text-transform: uppercase; }
-.cover .val { color: var(--navy); font-size: 13pt; margin-top: 6pt; }
-.cover .foot { position: absolute; top: 792pt; width: 100%; text-align: center; color: var(--muted); font-size: 8pt; line-height: 1.6; }
-.cover .foot span { margin: 0 9pt; }
-.cover .foot .pc { font-size: 7pt; }
-
-/* contents */
-.toc { width: 100%; border-collapse: collapse; margin-top: 6pt; }
-.toc td { padding: 6pt 0; font-size: 10.6pt; color: var(--navy); text-transform: uppercase; }
-.toc td.n { width: 18pt; color: var(--blue); }
-.toc td.t span.lbl { background: #fff; padding-right: 2pt; }
-.toc td.t { background-image: radial-gradient(circle, #9aa5b1 0.45pt, transparent 0.6pt); background-size: 3pt 3pt; background-repeat: repeat-x; background-position: 0 85%; }
-.toc td.p { text-align: right; width: 48pt; color: var(--blue); }
-.toc td.p span { background: #fff; padding-left: 2pt; }
-.toc-foot { border-top: 0.75pt solid var(--rule); margin-top: 16pt; padding-top: 10pt; font-size: 8pt; color: var(--muted); }
-
-/* letter */
-.ref { color: var(--muted); font-size: 10pt; margin-bottom: 14pt; }
-.addr p { margin: 0 0 6pt 0; font-size: 10pt; text-align: left; }
-.subject { color: var(--navy); margin: 12pt 0 14pt 0; }
-.sig img { height: 24pt; margin: 8pt 0 2pt 0; }
-.sig .nm { color: var(--navy); font-size: 11pt; }
-.sig .ds { color: var(--muted); font-size: 10pt; }
-.sig .ds b { color: var(--navy); font-weight: normal; }
-
-/* scope table */
-table.scope { width: 100%; border-collapse: collapse; font-family: "Calibri", "PNRCFallback", sans-serif; font-weight: 400; font-size: 10pt; color: #000; margin-bottom: 4pt; }
-table.scope th { background: #002060; color: #fff; font-weight: bold; padding: 4pt 4pt; border: 0.75pt solid #000; font-size: 10pt; }
-table.scope td { border: 0.75pt solid #000; padding: 2pt 4pt; vertical-align: middle; }
-table.scope td.sr { width: 22pt; text-align: center; font-weight: bold; }
-table.scope td.it { width: 12pt; text-align: center; }
-table.scope td.fq { width: 58pt; text-align: center; }
-table.scope tr.sec td.pa, table.scope tr.sub td.pa { font-weight: bold; }
-table.scope tr.gap td { height: 10pt; }
-table.scope tr { break-inside: avoid; }
-table.scope thead { display: table-header-group; }
-
-/* fee table */
-table.fees { width: 100%; border-collapse: collapse; font-size: 9.6pt; margin: 6pt 0 18pt 0; break-inside: avoid; }
-table.fees caption { caption-side: top; text-align: left; background: var(--navy); color: #fff; font-size: 11pt; padding: 7pt 8pt; }
-table.fees th { background: var(--tint2); font-family: "Calibri", "PNRCFallback", sans-serif; font-weight: 400; color: var(--ink); padding: 6pt 5pt; font-size: 9pt; border-right: 0.5pt solid #fff; }
-table.fees td { padding: 7pt 5pt; border-bottom: 0.5pt solid var(--rule); border-right: 0.5pt solid var(--rule); text-align: center; color: var(--ink); }
-table.fees td:first-child { border-left: 0.5pt solid var(--rule); }
-table.fees td.l, table.fees th.l { text-align: left; }
-table.fees tr.total td { font-family: "Calibri", "PNRCFallback", sans-serif; color: var(--navy); background: var(--tint); }
-.small-note { font-size: 9pt; color: var(--muted); }
-
-/* commercial terms + T&C */
-.terms li { margin-bottom: 8pt; font-size: 10pt; }
-.tc h4 { margin-top: 14pt; }
-.tc p { font-size: 10.6pt; }
-
-/* ISO */
-.cert-page { break-before: page; }
-.cert-slot { width: 455pt; height: 644pt; margin: 4pt auto 0 auto; display: block; object-fit: contain; }
-
-.intro { font-size: 10pt; color: var(--ink); text-align: left; }
-
-/* acceptance */
-.sign-grid { width: 100%; border-collapse: collapse; margin-top: 18pt; break-inside: avoid; }
-.sign-grid td { width: 50%; vertical-align: top; padding-right: 20pt; }
-.sign-grid .lbl { color: var(--muted); font-size: 9.5pt; }
-.sign-grid .org { color: var(--navy); font-size: 11pt; margin: 4pt 0 0 0; }
-.sign-grid .line { border-bottom: 0.75pt solid var(--rule); height: 46pt; margin-bottom: 10pt; }
-.sign-grid .line img { height: 24pt; margin-top: 16pt; }
-.sign-grid .nm { color: var(--navy); }
-.sign-grid .ds { color: var(--muted); }
-.accept p { font-size: 11pt; }
-
-/* back page */
-.back { page: back; padding: 96pt 55pt 0 55pt; color: #fff; background: #0b2545; height: 297mm; box-sizing: border-box; }
-.back img { height: 63pt; }
-.back .kick { color: var(--sky); font-size: 9pt; margin: 26pt 0 8pt 0; }
-.back h2 { color: #fff; border: none; font-size: 21pt; padding: 0; margin: 0 0 10pt 0; }
-.back .tag { color: #d8e6f4; font-size: 11pt; margin-bottom: 28pt; }
-.back .lbl { color: var(--sky); font-size: 8.5pt; letter-spacing: 1.2pt; text-transform: uppercase; margin: 18pt 0 6pt 0; }
-.back .v { font-size: 11pt; line-height: 1.5; }
-
-/* covering letter: left aligned like original */
-#sec-01 p { text-align: left; }
-#sec-01 p { margin-bottom: 8.5pt; }
-#sec-01 ul { margin-bottom: 9pt; }
-#sec-01 .ref { margin-bottom: 10pt; }
-#sec-01 .subject { margin: 8pt 0 10pt 0; }
-.sig { break-inside: avoid; }
-.sig img { margin-top: 4pt; }
-/* T&C spacing as in original */
-.tc p, .tc li { line-height: 1.38; }
-.tc p { margin-bottom: 14pt; }
-.tc h4 { margin: 4pt 0 13pt 0; }
-#sec-01 .addr p { margin-bottom: 3pt; }
-#sec-01 p { margin-bottom: 7pt; font-size: 10.3pt; }
-#sec-01 ul li { font-size: 10.3pt; margin-bottom: 0.5pt; }
-#sec-01 h2 { margin-bottom: 10pt; }
-
-/* paged.js: one continuous footer rule on inner pages */
-.pagedjs_page:not(.pagedjs_cover_page):not(.pagedjs_back_page) .pagedjs_margin-bottom { border-top: 0.75pt solid #d6dee6; }
+p { margin: 0 0 12.8pt 0; text-align: left; }
+/* Word "bold" in the original is Calibri Light with synthetic emboldening */
+strong { font-weight: 300; color: #000; -webkit-text-stroke: 0.32pt currentColor; }
+.ul { color: #0b2545; text-decoration: underline; text-decoration-thickness: 0.5pt; text-underline-offset: 1.5pt; }
+ul { list-style: none; margin: 0; padding-left: 36pt; }
+ul li { position: relative; }
+ul li::before { content: "\2022"; position: absolute; left: -18pt; font-family: "Arial", sans-serif; font-size: 10pt; }
+ul.circle li::before { content: "o"; font-family: "Courier New", monospace; font-size: 10pt; }
 .newpage { break-before: page; }
 .keep { break-inside: avoid; }
+
+/* ---------- running header ---------- */
+.hdr { position: running(hdr); font-family: "Calibri", "PNRCFallback", sans-serif; font-weight: 400; font-size: 8pt; line-height: 10pt;
+       color: #5b6570; padding: 0 18.2pt 5.1pt 0; border-bottom: 0.5pt solid #d6dee6; margin-left: -1.4pt; padding-left: 1.4pt; }
+.hdr table { width: 100%; border-collapse: collapse; }
+.hdr td { padding: 0; white-space: nowrap; }
+.hdr .brand { color: #0b2545; font-weight: 700; }
+.hdr .right { text-align: right; }
+.pagedjs_wide_page .hdr { padding-right: 33.4pt; }
+
+/* ---------- section headings ---------- */
+.section { break-before: page; }
+.section.flow { break-before: auto; }
+.kicker { font-size: 9pt; line-height: 11pt; color: #1e7fc7; letter-spacing: 1.45pt; text-transform: uppercase; margin: 0; break-after: avoid; }
+h2 { font-weight: 300; font-size: 15pt; line-height: 18pt; color: #0b2545; margin: 3.7pt 0 11.2pt 0; padding-bottom: 6.75pt; border-bottom: 1.2pt solid #0b2545; break-after: avoid; }
+.lead { font-style: italic; font-size: 11pt; line-height: 13pt; color: #5b6570; margin: 0 0 13.15pt 0; }
+
+/* callout boxes (Why it matters / Delivering Value / Resourcing note) */
+.callout { background: #eef4fa; border-top: 0.5pt solid #1e7fc7; border-left: 0.5pt solid #d6dee6; border-right: 0.5pt solid #d6dee6; border-bottom: 0.5pt solid #d6dee6;
+           padding: 11.05pt 12.8pt 9pt 12.7pt; break-inside: avoid; }
+.callout .title { color: #0b2545; font-size: 10.6pt; line-height: 12.8pt; margin: 0 0 2.95pt 0; }
+.callout p { font-size: 10pt; line-height: 12.2pt; color: #222b33; margin: 0; text-align: justify; }
+
+/* ---------- cover ---------- */
+.cover { page: cover; height: 841.9pt; position: relative; overflow: hidden; }
+.cover .band { position: absolute; left: 0; top: 0; width: 100%; height: 672pt; background: #0b2545; }
+.cover .logo { position: absolute; left: 45pt; top: 35pt; width: 45pt; height: 70pt; }
+.cover .eyebrow { position: absolute; left: 45pt; top: 117.3pt; font-size: 10pt; line-height: 13pt; color: #5fa9de; letter-spacing: 2.65pt; text-transform: uppercase; white-space: nowrap; }
+.cover h1 { position: absolute; left: 45pt; top: 137.7pt; margin: 0; font-weight: 300; font-size: 28pt; line-height: 35.1pt; color: #fff; white-space: nowrap; }
+.cover .vline { position: absolute; left: 295pt; top: 672pt; height: 51pt; border-left: 0.5pt solid #d6dee6; }
+.cover .lab { position: absolute; top: 681.85pt; font-size: 9pt; line-height: 11pt; color: #1e7fc7; letter-spacing: 1.4pt; text-transform: uppercase; white-space: nowrap; }
+.cover .val { position: absolute; top: 698.85pt; font-size: 13pt; line-height: 15pt; color: #0b2545; white-space: nowrap; }
+.cover .l1 { left: 88.8pt; } .cover .v1 { left: 81pt; } .cover .l2, .cover .v2 { left: 319.9pt; }
+.cover .foot { position: absolute; left: 0; width: 100%; top: 792.4pt; text-align: center; color: #5b6570; font-size: 8pt; line-height: 11.8pt; }
+.cover .foot .gap { display: inline-block; width: 18pt; }
+.cover .foot .pc { font-size: 7pt; }
+
+/* ---------- contents ---------- */
+.toc-title { font-weight: 300; font-size: 20pt; line-height: 24pt; color: #0b2545; margin: 4.25pt 0 18.95pt 0; }
+.toc { width: 453.8pt; border-collapse: collapse; }
+.toc tr { height: 24pt; }
+.toc td { padding: 0; height: 24pt; max-height: 24pt; line-height: 24pt; overflow: hidden; font-size: 11pt; white-space: nowrap; vertical-align: top; }
+.toc td.n { width: 17.7pt; color: #1e7fc7; }
+.toc td.t { color: #0b2545; text-transform: uppercase; overflow: hidden; }
+.toc td.t .dots { color: #222b33; font-size: 10.6pt; letter-spacing: 0.3pt; line-height: 1; vertical-align: baseline; }
+.toc td.p { text-align: right; color: #1e7fc7; width: 1%; padding-left: 2pt; }
+.toc-wrap { overflow: hidden; }
+.toc-foot { border-top: 0.7pt solid #d6dee6; margin-top: 17.95pt; padding-top: 10.85pt; font-size: 9pt; line-height: 11pt; color: #5b6570; }
+
+/* ---------- covering letter ---------- */
+.ref { color: #5b6570; font-size: 10pt; line-height: 12pt; margin: 0 0 11pt 0; }
+.addr p { margin: 0; font-size: 10pt; line-height: 16.2pt; color: #222b33; }
+.subject { color: #0b2545; margin: 10.35pt 0 14.2pt 0; }
+#sec-01 h2 { margin-bottom: 11.2pt; }
+#sec-01 ul { margin: 13.1pt 0 12.6pt 0; }
+#sec-01 ul li { line-height: 13.4pt; }
+.sig img { display: block; width: 112pt; height: 24pt; margin: 5.35pt 0 0 0; }
+.sig .nm { color: #0b2545; font-size: 11pt; line-height: 13pt; margin-top: 7pt; }
+.sig .ds { color: #5b6570; font-size: 10pt; line-height: 13.5pt; }
+.sig .ds b { color: #0b2545; font-weight: 300; }
+
+/* ---------- approach ---------- */
+#sec-02 .callout { margin: 0 0 27pt 0; padding-right: 12.8pt; }
+#sec-02 .callout p { text-align: left; }
+#sec-02 > p:not(.lead), #sec-02 .pillars li { font-size: 12pt; line-height: 14.6pt; color: #0d0d0d; }
+#sec-02 > p:not(.lead) { margin-bottom: 14.1pt; }
+.pillars li { margin-bottom: 14.1pt; }
+.pillars .pt { color: #0d0d0d; }
+
+/* ---------- team ---------- */
+.team { padding-left: 36pt; }
+.team h3 { font-weight: 300; font-size: 13.6pt; line-height: 16pt; color: #0d0d0d; margin: 16.95pt 0 12.85pt 0; break-after: avoid; }
+.team h3:first-child { margin-top: 0; }
+#sec-03 h2 { margin-bottom: 11.6pt; }
+.team p { color: #0d0d0d; text-align: justify; }
+.team ul { margin: 14pt 0 14.2pt 0; }
+.team ul li { color: #0d0d0d; }
+.team ul.circle li::before { left: -18pt; }
+#sec-03 .callout { margin-top: -1pt; padding-top: 11.15pt; }
+.team > p:last-child { margin-bottom: 0; }
+
+/* ---------- scope table (Word table, Calibri 11) ---------- */
+#sec-04 h2 { margin-bottom: 10.1pt; }
+table.scope { width: 472.4pt; border-collapse: collapse; font-family: "Calibri", "PNRCFallback", sans-serif; font-weight: 400; font-size: 11pt; line-height: 13.4pt; color: #000; table-layout: fixed; }
+table.scope col.c1 { width: 19.7pt; } table.scope col.c2 { width: 20.3pt; } table.scope col.c3 { width: 371pt; } table.scope col.c4 { width: 61.4pt; }
+table.scope th { background: #002060; color: #fff; font-weight: 700; padding: 0 2pt; height: 27.4pt; border: 0.5pt solid #000; line-height: 13.5pt; }
+table.scope td { border: 0.5pt solid #000; padding: 1.65pt 5.4pt 0 5.4pt; height: 15.2pt; box-sizing: border-box; vertical-align: top; }
+table.scope td.sr, table.scope td.it { text-align: center; padding-left: 0; padding-right: 0; }
+table.scope td.sr { font-weight: 700; }
+table.scope td.fq { text-align: center; vertical-align: middle; padding: 0; }
+table.scope tr.sec td.pa, table.scope tr.sub td.pa { font-weight: 700; }
+table.scope tr { break-inside: avoid; }
+
+#sec-04 .callout { margin-top: 25pt; padding-top: 11.15pt; }
+.divider { border-top: 1.2pt solid #0b2545; margin: 11pt -0.5pt 0 -1.4pt; }
+
+/* ---------- fees ---------- */
+#sec-05 { margin-top: 24.95pt; }
+#sec-05 h2 { margin-bottom: 11.05pt; }
+.fees-intro { margin: 0 0 15.25pt 0; }
+table.fees { width: 510.1pt; border-collapse: collapse; table-layout: fixed; margin: 0 0 0 0.5pt; break-inside: avoid; }
+table.fees caption { caption-side: top; text-align: left; background: #0b2545; color: #fff; font-size: 10pt; line-height: 12pt; height: 23.8pt; box-sizing: border-box; padding: 5.95pt 7.3pt 0 7.3pt; border: 0.5pt solid #d6dee6; border-bottom: 0; }
+table.fees col.f1 { width: 34.9pt; } table.fees col.f2 { width: 160pt; } table.fees col.f3 { width: 75pt; } table.fees col.f4 { width: 65pt; } table.fees col.f5 { width: 80pt; } table.fees col.f6 { width: 95.2pt; }
+table.fees th { background: #e4eef8; color: #0b2545; font-weight: 300; font-size: 8pt; line-height: 10pt; height: 19.2pt; padding: 0 5pt; border: 0.2pt solid #d6dee6; text-align: center; vertical-align: middle; }
+table.fees td { font-size: 9pt; line-height: 11pt; color: #222b33; height: 32pt; padding: 0 5pt; border: 0.2pt solid #d6dee6; border-bottom-width: 0.5pt; text-align: center; vertical-align: middle; }
+table.fees th.l, table.fees td.l { text-align: left; }
+table.fees td .hn { font-size: 10.6pt; line-height: 12.9pt; }
+table.fees tr.total td { background: #eef4fa; color: #0b2545; }
+
+/* commercial terms (page 8) */
+.ct-title { font-weight: 300; font-size: 13pt; line-height: 15.6pt; color: #0d0d0d; margin: 14.5pt 0 0 0; }
+.ct p { font-size: 10pt; line-height: 12.1pt; color: #0d0d0d; text-align: justify; margin: 0; }
+.ct ul { margin: 14.7pt 0 0 0; }
+.ct ul li { color: #0d0d0d; margin-bottom: 14.2pt; }
+.ct ul li:last-child { margin-bottom: 0; }
+.ct .crp { margin-top: 14.05pt; }
+.ct .crp-text { margin-top: 12.25pt; }
+
+/* ---------- terms & conditions ---------- */
+.tc-title { font-weight: 300; font-size: 16pt; line-height: 19.2pt; color: #0d0d0d; text-transform: uppercase; margin: 3.65pt 0 9.6pt 0; break-after: avoid; }
+.tc h4 { font-weight: 300; font-size: 12pt; line-height: 14.6pt; color: #0d0d0d; margin: 0 0 14.7pt 0; break-after: avoid; }
+.tc p { font-size: 12pt; line-height: 14.6pt; color: #0d0d0d; margin: 0 0 14.7pt 0; text-align: justify; }
+.tc p.blk { color: #000; }
+.tc ul { margin: -0.45pt 0 14.25pt 0; }
+.tc ul li { font-size: 10.6pt; line-height: 12.8pt; color: #0d0d0d; }
+.tc .tight { margin-bottom: 0; }
+.tc .gaptop { margin-top: 44.15pt; }
+
+/* ---------- ISO ---------- */
+.intro { font-size: 10.6pt; line-height: 16pt; color: #222b33; margin: 0; }
+.cert-slot { display: block; margin: 13.55pt auto 0 auto; object-fit: contain; }
+.cert-first { width: 433.7pt; height: 614.8pt; }
+.cert-next { width: 459.7pt; height: 651.7pt; margin-top: 10pt; }
+#sec-07 h2 { margin-bottom: 9.55pt; }
+
+/* ---------- conclusion & acceptance ---------- */
+.accept p { font-size: 12pt; line-height: 14.6pt; color: #0d0d0d; margin: 0 0 14.7pt 0; text-align: justify; }
+#sec-08 h2 { margin-bottom: 11.2pt; }
+.sign-grid { width: 484pt; border-collapse: collapse; margin-top: 4.8pt; break-inside: avoid; }
+.sign-grid td { vertical-align: top; padding: 0; }
+.sign-grid td.a { width: 226.2pt; padding-left: 0.5pt; }
+.sign-grid td.b { padding-left: 0.2pt; }
+.sign-grid .lbl { color: #5b6570; font-size: 9.5pt; line-height: 11.4pt; }
+.sign-grid .org { color: #0b2545; font-size: 11pt; line-height: 13pt; margin-top: 3.45pt; }
+.sign-grid .line { border-bottom: 0.4pt solid #d6dee6; }
+.sign-grid td.a .line { width: 200pt; height: 44.35pt; margin-left: -1.4pt; }
+.sign-grid td.a .line img { display: block; width: 105pt; height: 23pt; margin: 17.15pt 0 0 1.4pt; }
+.sign-grid td.b .line { height: 46.55pt; margin-left: -1.5pt; }
+.sign-grid .nm { font-size: 10.6pt; line-height: 12.8pt; }
+.sign-grid td.a .nm { color: #0b2545; margin-top: 20.75pt; }
+.sign-grid td.a .ds { color: #5b6570; font-size: 11pt; line-height: 13.2pt; }
+.sign-grid td.b .nm { color: #222b33; margin-top: 20.85pt; }
+.sign-grid td.b .ds { color: #222b33; font-size: 10.6pt; line-height: 17.7pt; }
+
+/* ---------- back page ---------- */
+.back { page: back; position: relative; height: 841.9pt; background: #0b2545; color: #fff; overflow: hidden; }
+.back > * { position: absolute; left: 55pt; margin: 0; white-space: nowrap; }
+.back img { top: 96pt; width: 41pt; height: 63pt; }
+.back .kick { top: 185.25pt; color: #5fa9de; font-size: 9pt; line-height: 11pt; }
+.back h2 { top: 201.5pt; color: #fff; border: none; font-size: 21pt; line-height: 25pt; padding: 0; }
+.back .tag { top: 235.25pt; color: #d8e6f4; font-size: 11pt; line-height: 13pt; }
+.back .lbl { color: #5fa9de; font-size: 8.5pt; line-height: 10pt; letter-spacing: 1.25pt; text-transform: uppercase; }
+.back .v { font-size: 11pt; line-height: 16.4pt; }
+.back .v.off { font-size: 10.6pt; line-height: 15.8pt; }
+/* keep column widths when paged.js continues the table on the next page */
+table.scope td.sr { width: 19.7pt; } table.scope td.it { width: 20.3pt; } table.scope td.pa { width: 371pt; } table.scope td.fq { width: 61.4pt; }
