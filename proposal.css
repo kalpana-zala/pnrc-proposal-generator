@@ -73,7 +73,7 @@ h2 { font-weight: 300; font-size: 15pt; line-height: 18pt; color: #0b2545; margi
 .cover .foot .pc { font-size: 7pt; }
 
 /* ---------- contents ---------- */
-.toc-title { font-weight: 300; font-size: 20pt; line-height: 24pt; color: #0b2545; margin: 4.25pt 0 18.95pt 0; }
+.toc-title { font-weight: 300; font-size: 20pt; line-height: 24pt; color: #0b2545; margin: 2.55pt 0 20.65pt 0; }
 .toc { width: 453.8pt; border-collapse: collapse; }
 .toc tr { height: 24pt; }
 .toc td { padding: 0; height: 24pt; max-height: 24pt; line-height: 24pt; overflow: hidden; font-size: 11pt; white-space: nowrap; vertical-align: top; }
@@ -147,10 +147,10 @@ table.fees tr.total td { background: #eef4fa; color: #0b2545; }
 /* commercial terms (page 8) */
 .ct-title { font-weight: 300; font-size: 13pt; line-height: 15.6pt; color: #0d0d0d; margin: 14.5pt 0 0 0; }
 .ct p { font-size: 10pt; line-height: 12.1pt; color: #0d0d0d; text-align: justify; margin: 0; }
-.ct ul { margin: 14.7pt 0 0 0; }
+.ct ul { margin: 16pt 0 0 0; }
 .ct ul li { color: #0d0d0d; margin-bottom: 14.2pt; }
 .ct ul li:last-child { margin-bottom: 0; }
-.ct .crp { margin-top: 14.05pt; }
+.ct .crp { margin-top: 12.75pt; }
 .ct .crp-text { margin-top: 12.25pt; }
 
 /* ---------- terms & conditions ---------- */
@@ -173,21 +173,21 @@ table.fees tr.total td { background: #eef4fa; color: #0b2545; }
 /* ---------- conclusion & acceptance ---------- */
 .accept p { font-size: 12pt; line-height: 14.6pt; color: #0d0d0d; margin: 0 0 14.7pt 0; text-align: justify; }
 #sec-08 h2 { margin-bottom: 11.2pt; }
-.sign-grid { width: 484pt; border-collapse: collapse; margin-top: 4.8pt; break-inside: avoid; }
+.sign-grid { width: 484pt; border-collapse: collapse; margin-top: 9.1pt; break-inside: avoid; }
 .sign-grid td { vertical-align: top; padding: 0; }
 .sign-grid td.a { width: 226.2pt; padding-left: 0.5pt; }
 .sign-grid td.b { padding-left: 0.2pt; }
 .sign-grid .lbl { color: #5b6570; font-size: 9.5pt; line-height: 11.4pt; }
-.sign-grid .org { color: #0b2545; font-size: 11pt; line-height: 13pt; margin-top: 3.45pt; }
+.sign-grid .org { color: #0b2545; font-size: 11pt; line-height: 13pt; margin-top: 4.15pt; }
 .sign-grid .line { border-bottom: 0.4pt solid #d6dee6; }
 .sign-grid td.a .line { width: 200pt; height: 44.35pt; margin-left: -1.4pt; }
 .sign-grid td.a .line img { display: block; width: 105pt; height: 23pt; margin: 17.15pt 0 0 1.4pt; }
 .sign-grid td.b .line { height: 46.55pt; margin-left: -1.5pt; }
 .sign-grid .nm { font-size: 10.6pt; line-height: 12.8pt; }
-.sign-grid td.a .nm { color: #0b2545; margin-top: 20.75pt; }
+.sign-grid td.a .nm { color: #0b2545; margin-top: 4.15pt; }
 .sign-grid td.a .ds { color: #5b6570; font-size: 11pt; line-height: 13.2pt; }
 .sign-grid td.b .nm { color: #222b33; margin-top: 20.85pt; }
-.sign-grid td.b .ds { color: #222b33; font-size: 10.6pt; line-height: 17.7pt; }
+.sign-grid td.b .ds { color: #222b33; font-size: 10.6pt; line-height: 17.7pt; margin-top: 3pt; }
 
 /* ---------- back page ---------- */
 .back { page: back; position: relative; height: 841.9pt; background: #0b2545; color: #fff; overflow: hidden; }

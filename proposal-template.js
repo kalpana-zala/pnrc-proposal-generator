@@ -56,7 +56,7 @@ function certHTML(){
     return `<div class="${first?"section":"cert-page"}" ${first?'id="sec-07"':""}>
   <div class="kicker">Section 07${first?"":" (Continued)"}</div>
   <h2>ISO Certification</h2>
-  ${first?'<p class="intro">PNRC Pty Ltd maintains internationally recognised quality and information-security management certifications. Copies of our current certificates are provided below for your reference.</p>':""}
+  ${first?'<p class="intro">PNRC Pty Ltd maintains internationally recognised quality and information-security management certifications.<br>Copies of our current certificates are provided below for your reference.</p>':""}
   <img class="cert-slot ${first?"cert-first":"cert-next"}" src="${src}">
   ${last?'<span id="end-07"></span>':""}
 </div>`;}).join("");
@@ -268,7 +268,7 @@ ${feeHTML(feeTables)}
   <p style="margin-bottom:0">Invoices are payable within <strong>seven days</strong> of issue.</p>
   <p>Where an invoice remains outstanding beyond the applicable payment period, PNRC may apply interest at a rate of <strong>10% per annum</strong> on overdue amounts and, where appropriate, suspend or reduce services until outstanding amounts are brought up to date.</p>
   <p>Any suspension of services will not affect the Client's obligation to pay fees for services already delivered.</p>
-  <h4 class="newpage" style="margin-top:0">4. Resource Allocation &amp; Service Performance</h4>
+  <h4 class="newpage" style="margin-top:0; margin-bottom:0">4. Resource Allocation &amp; Service Performance</h4>
   <p>PNRC will manage the allocation of its resources to support efficient delivery of the agreed services.</p>
   <p>The service model is designed around <strong>capacity, accountability, service quality and continuous improvement</strong>, rather than a rigid allocation of individual tasks.</p>
   <p>PNRC will monitor the operational requirements of the engagement and may adjust internal resource allocation where reasonably required to maintain service continuity and performance.</p>
