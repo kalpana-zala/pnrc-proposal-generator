@@ -61,6 +61,7 @@ dialog .row{display:flex;gap:8px;justify-content:flex-end;margin-top:12px}
   <h1>Proposal Generator</h1>
   <select id="saved" aria-label="Saved proposals"></select>
   <button class="btn ghost" id="bNew">New</button>
+  <button class="btn ghost" id="bSample" title="Load the Koiop Connect sample proposal">Sample</button>
   <button class="btn ghost" id="bSave">Save</button>
   <button class="btn ghost" id="bDel">Delete</button>
   <button class="btn ghost" id="bExp">Export</button>
@@ -196,7 +197,8 @@ const clone=o=>JSON.parse(JSON.stringify(o));
 const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
-let state=store.get(CUR,null)||clone(KOIOP);
+let state=store.get(CUR,null);
+if(!state||!state.client||!String(state.client.legal_name||"").trim()) state=clone(KOIOP);
 let currentId=store.get(CUR+"_id",null);
 
 /* ---------- form <-> state ---------- */
@@ -263,6 +265,7 @@ $("bNew").onclick=()=>{
   currentId=null; store.set(CUR+"_id",null); fillForm(); refreshSaved(); changed(true); $("legal_name").focus();
   flash("New proposal: scope & fees copied from the last one, edit as needed");
 };
+$("bSample").onclick=()=>{state=clone(KOIOP); currentId=null; store.set(CUR+"_id",null); fillForm(); refreshSaved(); changed(true); flash("Sample (Koiop Connect) loaded");};
 $("bExp").onclick=()=>{readForm(); const blob=new Blob([JSON.stringify({version:1,data:state},null,2)],{type:"application/json"}); const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download=`Proposal_${(state.client.short_name||"client").replace(/[^A-Za-z0-9]+/g,"_")}.json`; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),2000);};
 $("bImp").onclick=()=>$("fImp").click();
 $("fImp").onchange=async()=>{const f=$("fImp").files[0]; if(!f) return; try{const j=JSON.parse(await f.text()); state=j.data||j; currentId=null; fillForm(); changed(true); flash("Imported – click Save to keep it");}catch{flash("That file could not be read")} $("fImp").value="";};
