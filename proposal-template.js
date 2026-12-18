@@ -56,7 +56,7 @@ function certHTML(){
     return `<div class="${first?"section":"cert-page"}" ${first?'id="sec-07"':""}>
   <div class="kicker">Section 07${first?"":" (Continued)"}</div>
   <h2>ISO Certification</h2>
-  ${first?'<p class="intro">PNRC Pty Ltd maintains internationally recognised quality and information-security management certifications.<br>Copies of our current certificates are provided below for your reference.</p>':""}
+  ${first?'<p class="intro"><span class="l1">PNRC Pty Ltd maintains internationally recognised quality and information-security management certifications.</span><br>Copies of our current certificates are provided below for your reference.</p>':""}
   <img class="cert-slot ${first?"cert-first":"cert-next"}" src="${src}">
   ${last?'<span id="end-07"></span>':""}
 </div>`;}).join("");
@@ -111,7 +111,7 @@ window.buildProposalBody = function(data){
 </tr></table></div>
   <div class="kicker">What's Inside</div>
   <div class="toc-title">Contents</div>
-  <table class="toc">
+  <table class="toc"><colgroup><col class="cn"><col><col class="cp"></colgroup>
 ${TOC.map(([n,tt])=>`<tr><td class="n">${n}</td><td class="t">${e(tt)}<span class="dots"> ${".".repeat(160)}</span></td><td class="p"><span id="toc-${n}">00</span></td></tr>`).join("")}
   </table>
   <div class="toc-foot">PNRC Pty Ltd&nbsp;&nbsp;|&nbsp;&nbsp;mail@pnrc.com.au&nbsp;&nbsp;|&nbsp;&nbsp;www.pnrc.com.au&nbsp;&nbsp;|&nbsp;&nbsp;02 6152 9199</div>
