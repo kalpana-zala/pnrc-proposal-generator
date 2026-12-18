@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PNRC Proposal Generator</title>
+<meta name="robots" content="noindex, nofollow">
+<style>
+:root{--navy:#0b2545;--blue:#1e7fc7;--ink:#1d2630;--muted:#5b6570;--line:#d9e1ea;--bg:#f4f7fb;--tint:#eef4fa}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;font:14px/1.45 "Segoe UI",system-ui,-apple-system,sans-serif;color:var(--ink);background:var(--bg);height:100vh;display:flex;flex-direction:column;overflow:hidden}
+header{background:var(--navy);color:#fff;display:flex;align-items:center;gap:12px;padding:10px 18px;flex-wrap:wrap}
+header img{height:30px}
+header h1{font-size:17px;font-weight:600;margin:0 12px 0 0}
+header .sp{flex:1}
+select,input,textarea,button{font:inherit}
+.btn{border:1px solid var(--line);background:#fff;color:var(--ink);padding:7px 12px;border-radius:6px;cursor:pointer;min-height:34px}
+.btn:hover{border-color:var(--blue)}
+.btn.pri{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:600}
+.btn.pri:hover{background:#176aa8}
+.btn.ghost{background:transparent;color:#fff;border-color:#ffffff55}
+.btn.sm{padding:3px 8px;min-height:28px;font-size:12px}
+.btn.x{color:#b42318}
+header select{padding:7px 8px;border-radius:6px;border:0;min-height:34px;max-width:260px}
+main{flex:1;display:grid;grid-template-columns:minmax(0,560px) minmax(0,1fr);min-height:0}
+#form{overflow:auto;padding:16px 18px 40px;border-right:1px solid var(--line);background:#fff}
+#pv{display:flex;flex-direction:column;min-height:0}
+#pvbar{display:flex;gap:10px;align-items:center;padding:8px 14px;border-bottom:1px solid var(--line);background:#fff;flex-wrap:wrap}
+#status{color:var(--muted);font-size:12px}
+.badge{font-size:12px;padding:2px 8px;border-radius:10px;background:var(--tint);color:var(--navy)}
+.badge.warn{background:#fff4e5;color:#8a4b00}
+iframe{flex:1;border:0;width:100%;background:#e9eef4}
+fieldset{border:1px solid var(--line);border-radius:8px;margin:0 0 16px;padding:12px 14px 14px}
+legend{font-weight:600;color:var(--navy);padding:0 6px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px}
+.grid .f{grid-column:1/-1}
+label{display:block;font-size:12px;color:var(--muted);margin-bottom:3px}
+input,textarea{width:100%;padding:7px 9px;border:1px solid #c9d3de;border-radius:6px;background:#fff;color:var(--ink)}
+input:focus,textarea:focus,select:focus{outline:2px solid #1e7fc755;border-color:var(--blue)}
+textarea{resize:vertical;min-height:58px}
+.hint{font-size:11.5px;color:var(--muted);margin-top:3px}
+table.ed{width:100%;border-collapse:collapse;font-size:12.5px}
+table.ed th{background:var(--tint);color:var(--navy);text-align:left;font-weight:600;padding:5px;position:sticky;top:0}
+table.ed td{padding:3px;border-bottom:1px solid #eef1f5;vertical-align:top}
+table.ed input,table.ed textarea{padding:4px 6px;font-size:12.5px;border-radius:4px}
+table.ed textarea{min-height:30px;height:30px}
+.acts{white-space:nowrap}
+.tools{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.edwrap{max-height:420px;overflow:auto;border:1px solid var(--line);border-radius:6px}
+footer{font-size:11.5px;color:var(--muted);text-align:center;padding:6px;border-top:1px solid var(--line);background:#fff}
+dialog{border:0;border-radius:10px;padding:20px 22px;max-width:560px;width:92vw;box-shadow:0 20px 60px #0004}
+dialog h3{margin:0 0 8px;color:var(--navy)}
+dialog ol{padding-left:20px;margin:8px 0 14px}
+dialog .row{display:flex;gap:8px;justify-content:flex-end;margin-top:12px}
+@media (max-width:1000px){main{grid-template-columns:1fr;overflow:auto}#form{border-right:0}#pv{height:80vh}body{overflow:auto;height:auto}}
+</style>
+</head>
+<body>
+<header>
+  <img src="assets/logo.png" alt="PNRC">
+  <h1>Proposal Generator</h1>
+  <select id="saved" aria-label="Saved proposals"></select>
+  <button class="btn ghost" id="bNew">New</button>
+  <button class="btn ghost" id="bSave">Save</button>
+  <button class="btn ghost" id="bDel">Delete</button>
+  <button class="btn ghost" id="bExp">Export</button>
+  <button class="btn ghost" id="bImp">Import</button>
+  <input type="file" id="fImp" accept=".json" hidden>
+  <span class="sp"></span>
+  <button class="btn pri" id="bPdf">Download PDF</button>
+</header>
+
+<main>
+<section id="form">
+  <fieldset>
+    <legend>Client details</legend>
+    <div class="grid">
+      <div class="f"><label for="legal_name">Client legal name</label><input id="legal_name" placeholder="Koiop Connect Services Pty. Ltd."><div class="hint">Letter, team page and acceptance</div></div>
+      <div><label for="short_name">Short name (used in paragraphs)</label><input id="short_name"></div>
+      <div><label for="contact_title">Contact title</label><input id="contact_title"></div>
+      <div class="f"><label for="contact_names">Contact person(s)</label><input id="contact_names"></div>
+      <div class="f"><label for="address">Client address</label><textarea id="address" rows="2"></textarea><div class="hint">One line per address line</div></div>
+      <div><label for="cover_name">Cover name (CAPS)</label><input id="cover_name"><div class="hint">Blank = legal name in caps</div></div>
+      <div><label for="header_name">Page header name (CAPS)</label><input id="header_name"><div class="hint">Top-right of every page</div></div>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>Proposal</legend>
+    <div class="grid">
+      <div><label for="ref_no">Ref no.</label><input id="ref_no"></div>
+      <div><label for="date">Proposal date</label><input id="date" type="date"></div>
+      <div class="f"><label for="services_title">Services title (cover line 2 & page header)</label><input id="services_title"></div>
+      <div class="f"><label for="subject">Letter subject</label><input id="subject"></div>
+      <div class="f"><label for="systems">Systems used (Approach page, shown bold)</label><input id="systems"></div>
+      <div class="f"><label for="commencement">Service commencement paragraph (T&amp;C clause 2)</label><textarea id="commencement" rows="4"></textarea><div class="hint">Wrap text in **double stars** to make it bold</div></div>
+      <div class="f"><label for="resourcing_note">Resourcing note (box under Scope of Work)</label><textarea id="resourcing_note" rows="3"></textarea><div class="hint">Leave blank to hide the box</div></div>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>Scope of work</legend>
+    <div class="edwrap"><table class="ed" id="scopeT"><thead><tr><th style="width:42px">Sec</th><th>Section title</th><th>Sub-heading</th><th style="width:38px">Item</th><th style="width:34%">Particulars</th><th style="width:86px">Frequency</th><th></th></tr></thead><tbody></tbody></table></div>
+    <div class="tools"><button class="btn sm" id="addScope">+ Add row</button><button class="btn sm" id="pasteScope">Paste from Excel</button></div>
+    <div class="hint">Rows with the same Sec number form one section; a new Sub-heading starts a sub-group. Leave Frequency blank to merge that row into the frequency cell of the row above.</div>
+  </fieldset>
+
+  <fieldset>
+    <legend>Fees</legend>
+    <div class="edwrap"><table class="ed" id="feeT"><thead><tr><th>Table title</th><th style="width:34px">Sr</th><th>Particulars</th><th style="width:56px">Hours</th><th style="width:84px">Hours note</th><th style="width:56px">Rate $</th><th style="width:64px">Week $</th><th style="width:72px">Fortnight $</th><th></th></tr></thead><tbody></tbody></table></div>
+    <div class="tools"><button class="btn sm" id="addFee">+ Add row</button></div>
+    <div class="hint">Leave Week / Fortnight blank to calculate Hours × Rate and Week × 2. Rows with the same table title appear in one table.</div>
+  </fieldset>
+</section>
+
+<section id="pv">
+  <div id="pvbar">
+    <button class="btn sm" id="bRef">Refresh preview</button>
+    <span id="status">Preparing preview…</span>
+    <span class="sp" style="flex:1"></span>
+    <span class="badge" id="fontBadge">Checking fonts…</span>
+  </div>
+  <iframe id="frame" title="Proposal preview"></iframe>
+</section>
+</main>
+<footer>Designed and developed by Kalpana Zala</footer>
+
+<dialog id="dPdf">
+  <h3>Save as PDF</h3>
+  <p>The print window will open. Choose these settings once:</p>
+  <ol>
+    <li><b>Destination / Printer:</b> Save as PDF (or Microsoft Print to PDF)</li>
+    <li><b>Paper size:</b> A4 &nbsp;·&nbsp; <b>Margins:</b> Default</li>
+    <li>Under <b>More settings</b>: tick <b>Background graphics</b>, untick <b>Headers and footers</b></li>
+  </ol>
+  <div class="row"><label style="margin-right:auto;display:flex;gap:6px;align-items:center"><input type="checkbox" id="dontShow" style="width:auto"> Don't show again</label><button class="btn" id="dCancel">Cancel</button><button class="btn pri" id="dGo">Open print window</button></div>
+</dialog>
+
+<dialog id="dPaste">
+  <h3>Paste scope rows from Excel</h3>
+  <p class="hint">Copy columns in this order: Sec · Section title · Sub-heading · Item · Particulars · Frequency</p>
+  <textarea id="pasteBox" rows="10" style="font-family:Consolas,monospace;font-size:12px"></textarea>
+  <div class="row"><button class="btn" id="pCancel">Cancel</button><button class="btn" id="pAppend">Append rows</button><button class="btn pri" id="pReplace">Replace all rows</button></div>
+</dialog>
+
+<script src="proposal-template.js"></script>
+<script>
+{
+const KOIOP = {
+  client:{
+    legal_name:"Koiop Connect Services Pty. Ltd.", short_name:"Koiop Connect Services",
+    cover_name:"KOIOP CONNECT PTY LTD", header_name:"KOIOP CONNECT PTY. LTD.",
+    contact_names:"Jake Chatfield and Tareka Whaleboat", contact_title:"Managing Directors",
+    address:"1/72 Mitchell Street Mereweather NSW 2291.", ref_no:"IC20260988", date:"2026-12-17",
+    services_title:"NDIS Claiming, Payroll and Other Services", subject:"Outsourcing NDIS Claiming and other Services.",
+    systems:"Flow Logic, Xero, PRODA and PACE",
+    commencement:"PNRC is available to commence services from **21 December 2026**. However, we acknowledge that a commencement date in **January 2027** was also discussed at our last meeting. The final commencement date will be mutually agreed upon by both parties.",
+    resourcing_note:"We estimate that completing the defined Scope of Work requires a dedicated team member, together with time from other senior team members for the initial few weeks to smooth and streamline processes (We have not considered fees for the time spent by senior team members in initial weeks)."
+  },
+  scope:[
+    [1,"Processing NDIS Claim","Agency Managed Participants","a","Generate Claim file from Flow Logic for Agency-managed Participants.","Weekly"],
+    [1,"Processing NDIS Claim","Agency Managed Participants","b","Create invoices in Xero for Agency-managed Participants",""],
+    [1,"Processing NDIS Claim","Agency Managed Participants","c","Lodge claim on PRODA Portal & PACE Portal",""],
+    [1,"Processing NDIS Claim","Agency Managed Participants","d","Resolve any error on PRODA Portal & PACE Portal",""],
+    [1,"Processing NDIS Claim","Plan Managed Participants","a","Generate claim file from Flow Logic Managed Participants","Weekly"],
+    [1,"Processing NDIS Claim","Plan Managed Participants","b","Create/Sync invoices in Xero based on approved shift",""],
+    [1,"Processing NDIS Claim","Plan Managed Participants","c","Send Invoices to Plan Manager.",""],
+    [1,"Processing NDIS Claim","Plan Managed Participants","d","Follow up with Plan Managers for invoice sent to them and resolve their queries (If any)",""],
+    [1,"Processing NDIS Claim","Plan Managed Participants","e","Resolve any query raised.","Weekly"],
+    [1,"Processing NDIS Claim","Prepare Rent invoices","a","Prepare Rent invoices based on agreement with Participants","Fortnightly"],
+    [1,"Processing NDIS Claim","Prepare Rent invoices","b","Send rent invoices to Guardian or Set-up rent Payment through Centrelink","Fortnightly"],
+    [1,"Processing NDIS Claim","Reporting on Claim","a","Prepare weekly claim report and send to Management","Weekly"],
+    [2,"Processing Payroll (as per SCHADS Award):","","a","Review and confirm all the timesheets are approved.","Fortnightly"],
+    [2,"Processing Payroll (as per SCHADS Award):","","b","Process Payroll as per SCHADS Award","Fortnightly"],
+    [2,"Processing Payroll (as per SCHADS Award):","","c","Resolve Payroll queries (If any)","Fortnightly"],
+    [2,"Processing Payroll (as per SCHADS Award):","","d","Coordinate with staff member while resolving their payroll query","Fortnightly"],
+    [2,"Processing Payroll (as per SCHADS Award):","","e","Process payday superannuation and other required compliances","Fortnightly"],
+    [3,"Accounts Receivable Management","","a","Reconcile payment received from NDIA and plan managers against invoices","Daily"],
+    [3,"Accounts Receivable Management","","b","Prepare aged receivable reports including commentary on exceptions.","Fortnightly"],
+    [3,"Accounts Receivable Management","","c","Aged receivables follow up","Fortnightly"],
+    [4,"Accounts Payable Management","","a","Record all the invoices received from Supplier","Weekly"],
+    [4,"Accounts Payable Management","","b","Prepare batch files for approved invoices and submit ABA File.","Weekly"],
+    [4,"Accounts Payable Management","","c","Coordinate with suppliers to investigate and resolve invoice discrepancies and queries promptly.","Weekly"],
+    [5,"Invoices Mailbox Monitoring","","a","Monitoring and addressing all emails relating to claiming and aged receivable","Daily"],
+    [5,"Invoices Mailbox Monitoring","","b","Communicating exceptional matters with respective team member",""],
+    [6,"Reporting","","a","House -by - House Costs versus Claims Report, commencing after three months.","Monthly"],
+    [6,"Reporting","","b","Suggest best practice in industry if gaps are visible","Ongoing"]
+  ].map(([sec,title,sub,item,text,freq])=>({sec,title,sub,item,text,freq})),
+  fees:[{table:"For the First Six Fortnights",sr:"1",particulars:"Dedicated Team Member(s)",hours:"16",hours_note:"(Estimated)",rate:"25",week:"",fortnight:""}]
+};
+
+const $=id=>document.getElementById(id);
+const FIELDS=["legal_name","short_name","cover_name","header_name","contact_names","contact_title","address","ref_no","date","services_title","subject","systems","commencement","resourcing_note"];
+const KEY="pnrc_proposals_v1", CUR="pnrc_current_v2";
+const clone=o=>JSON.parse(JSON.stringify(o));
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+let state=store.get(CUR,null)||clone(KOIOP);
+let currentId=store.get(CUR+"_id",null);
+
+/* ---------- form <-> state ---------- */
+function fillForm(){
+  FIELDS.forEach(f=>{$(f).value=state.client[f]??""});
+  renderScope(); renderFees();
+}
+function readForm(){FIELDS.forEach(f=>{state.client[f]=$(f).value});}
+
+const SC=["sec","title","sub","item","text","freq"];
+function renderScope(){
+  $("scopeT").tBodies[0].innerHTML=state.scope.map((r,i)=>`<tr>${SC.map(k=>k==="text"
+    ?`<td><textarea data-t="scope" data-i="${i}" data-k="${k}">${esc(r[k])}</textarea></td>`
+    :`<td><input data-t="scope" data-i="${i}" data-k="${k}" value="${esc(r[k])}"></td>`).join("")}
+    <td class="acts"><button class="btn sm" data-a="up" data-t="scope" data-i="${i}" title="Move up">↑</button><button class="btn sm" data-a="ins" data-t="scope" data-i="${i}" title="Insert row below">+</button><button class="btn sm x" data-a="del" data-t="scope" data-i="${i}" title="Delete row">✕</button></td></tr>`).join("");
+}
+const FC=["table","sr","particulars","hours","hours_note","rate","week","fortnight"];
+function renderFees(){
+  $("feeT").tBodies[0].innerHTML=state.fees.map((r,i)=>`<tr>${FC.map(k=>`<td><input data-t="fees" data-i="${i}" data-k="${k}" value="${esc(r[k])}" ${k==="week"||k==="fortnight"?'placeholder="auto"':""}></td>`).join("")}
+    <td class="acts"><button class="btn sm x" data-a="del" data-t="fees" data-i="${i}" title="Delete row">✕</button></td></tr>`).join("");
+}
+
+document.addEventListener("input",ev=>{
+  const t=ev.target;
+  if(t.dataset.t){state[t.dataset.t][+t.dataset.i][t.dataset.k]=t.value}
+  else if(FIELDS.includes(t.id)){state.client[t.id]=t.value}
+  else return;
+  changed();
+});
+document.addEventListener("click",ev=>{
+  const b=ev.target.closest("button[data-a]"); if(!b) return;
+  const arr=state[b.dataset.t], i=+b.dataset.i;
+  if(b.dataset.a==="del") arr.splice(i,1);
+  if(b.dataset.a==="up" && i>0) [arr[i-1],arr[i]]=[arr[i],arr[i-1]];
+  if(b.dataset.a==="ins"){const r=clone(arr[i]); r.item=""; r.text=""; arr.splice(i+1,0,r);}
+  b.dataset.t==="scope"?renderScope():renderFees(); changed();
+});
+$("addScope").onclick=()=>{const last=state.scope[state.scope.length-1]||{}; state.scope.push({sec:last.sec||"1",title:last.title||"",sub:last.sub||"",item:"",text:"",freq:""}); renderScope(); changed();};
+$("addFee").onclick=()=>{const last=state.fees[state.fees.length-1]||{}; state.fees.push({table:last.table||"For the First Six Fortnights",sr:String((+last.sr||0)+1),particulars:"",hours:"",hours_note:"",rate:"",week:"",fortnight:""}); renderFees(); changed();};
+
+/* paste from Excel */
+$("pasteScope").onclick=()=>{$("pasteBox").value="";$("dPaste").showModal()};
+$("pCancel").onclick=()=>$("dPaste").close();
+function parsePaste(){return $("pasteBox").value.split(/\r?\n/).filter(l=>l.trim()).map(l=>{const c=l.split("\t");return Object.fromEntries(SC.map((k,i)=>[k,(c[i]||"").trim()]))}).filter(r=>!/^sec$/i.test(r.sec))}
+$("pAppend").onclick=()=>{state.scope.push(...parsePaste());$("dPaste").close();renderScope();changed()};
+$("pReplace").onclick=()=>{state.scope=parsePaste();$("dPaste").close();renderScope();changed()};
+
+/* ---------- saved proposals ---------- */
+function allSaved(){return store.get(KEY,{})}
+function refreshSaved(){
+  const s=allSaved(), ids=Object.keys(s).sort((a,b)=>(s[b].updated||0)-(s[a].updated||0));
+  $("saved").innerHTML=`<option value="">— Saved proposals (${ids.length}) —</option>`+ids.map(id=>`<option value="${esc(id)}" ${id===currentId?"selected":""}>${esc(s[id].name)}</option>`).join("");
+}
+function nameOf(){const c=state.client;return `${c.short_name||c.legal_name||"Untitled"}${c.ref_no?" · "+c.ref_no:""}`}
+$("bSave").onclick=()=>{readForm(); const s=allSaved(); currentId=currentId||("p"+Date.now()); s[currentId]={name:nameOf(),data:clone(state),updated:Date.now()}; store.set(KEY,s); store.set(CUR+"_id",currentId); refreshSaved(); flash("Saved in this browser");};
+$("saved").onchange=()=>{const id=$("saved").value; if(!id) return; const s=allSaved(); state=clone(s[id].data); currentId=id; store.set(CUR+"_id",id); fillForm(); changed(true);};
+$("bDel").onclick=()=>{if(!currentId) return flash("Nothing selected to delete"); const s=allSaved(); const n=s[currentId]?.name; delete s[currentId]; store.set(KEY,s); currentId=null; store.set(CUR+"_id",null); refreshSaved(); flash(`Deleted “${n||""}”`);};
+$("bNew").onclick=()=>{
+  const keep={scope:clone(state.scope),fees:clone(state.fees)};
+  state=clone(KOIOP); state.scope=keep.scope; state.fees=keep.fees;
+  ["legal_name","short_name","cover_name","header_name","contact_names","contact_title","address","ref_no","subject"].forEach(k=>state.client[k]="");
+  const d=new Date(); state.client.date=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+  state.client.commencement="PNRC is available to commence services from **[date]**. The final commencement date will be mutually agreed upon by both parties.";
+  currentId=null; store.set(CUR+"_id",null); fillForm(); refreshSaved(); changed(true); $("legal_name").focus();
+  flash("New proposal: scope & fees copied from the last one, edit as needed");
+};
+$("bExp").onclick=()=>{readForm(); const blob=new Blob([JSON.stringify({version:1,data:state},null,2)],{type:"application/json"}); const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download=`Proposal_${(state.client.short_name||"client").replace(/[^A-Za-z0-9]+/g,"_")}.json`; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),2000);};
+$("bImp").onclick=()=>$("fImp").click();
+$("fImp").onchange=async()=>{const f=$("fImp").files[0]; if(!f) return; try{const j=JSON.parse(await f.text()); state=j.data||j; currentId=null; fillForm(); changed(true); flash("Imported – click Save to keep it");}catch{flash("That file could not be read")} $("fImp").value="";};
+
+/* ---------- preview ---------- */
+let timer=null, rendering=false;
+function changed(now){store.set(CUR,state); clearTimeout(timer); $("status").textContent="Changes pending…"; timer=setTimeout(render, now?10:900);}
+function fileName(){const n=(state.client.short_name||state.client.legal_name||"Client").replace(/[^A-Za-z0-9]+/g,"_").replace(/^_|_$/g,""); return `Proposal_${n}_and_PNRC_Partnership`;}
+function render(){
+  readForm();
+  const base=location.href.replace(/[^/]*$/,"");
+  const body=window.buildProposalBody(state);
+  const doc=`<!DOCTYPE html><html><head><meta charset="utf-8"><base href="${base}"><title>${esc(fileName())}</title>
+<link rel="stylesheet" href="proposal.css">
+<style data-pagedjs-ignore>@media screen{html{background:#e9eef4}body{margin:0}.pagedjs_pages{zoom:var(--z,1);padding:18px 0}.pagedjs_page{background:#fff;margin:0 auto 18px;box-shadow:0 2px 14px #0b254526}}</style>
+<script>window.PagedConfig={auto:true,after:function(flow){try{
+  var pg=function(id){var el=document.getElementById(id);if(!el)return null;var p=el.closest('.pagedjs_page');return p?+p.dataset.pageNumber:null};
+  var two=function(n){return (n<10?'0':'')+n};
+  ${JSON.stringify(window.PROPOSAL_TOC.map(t=>t[0]))}.forEach(function(n){var s=pg('sec-'+n),e=pg('end-'+n),t=document.getElementById('toc-'+n);if(!t||!s)return;t.textContent=(e&&e!==s)?two(s)+' \u2013 '+two(e):two(s);});
+  parent.postMessage({pnrc:'done',pages:flow.total},'*');}catch(err){parent.postMessage({pnrc:'error',msg:String(err)},'*')}}};<\/script>
+<script src="vendor/paged.polyfill.min.js"><\/script></head><body>${body}</body></html>`;
+  rendering=true; $("status").textContent="Building preview…";
+  $("frame").srcdoc=doc;
+}
+addEventListener("message",ev=>{
+  if(!ev.data||!ev.data.pnrc) return;
+  rendering=false;
+  if(ev.data.pnrc==="done"){$("status").textContent=`Preview ready · ${ev.data.pages} pages`; fitZoom();}
+  else $("status").textContent="Preview error: "+ev.data.msg;
+});
+function fitZoom(){try{const d=$("frame").contentDocument; const w=$("frame").clientWidth-40; d.documentElement.style.setProperty("--z",Math.min(1,w/794).toFixed(3));}catch{}}
+new ResizeObserver(fitZoom).observe($("frame"));
+$("bRef").onclick=()=>render();
+
+/* ---------- PDF ---------- */
+function doPrint(){const w=$("frame").contentWindow; w.focus(); w.print();}
+$("bPdf").onclick=()=>{
+  if(rendering||timer&&$("status").textContent.startsWith("Changes")){clearTimeout(timer); render(); flash("Preview updated – click Download PDF again in a moment"); return;}
+  if(store.get("pnrc_noPrintTip",false)) return doPrint();
+  $("dPdf").showModal();
+};
+$("dCancel").onclick=()=>$("dPdf").close();
+$("dGo").onclick=()=>{if($("dontShow").checked) store.set("pnrc_noPrintTip",true); $("dPdf").close(); doPrint();};
+
+/* ---------- font check ---------- */
+function hasFont(name){const c=document.createElement("canvas").getContext("2d"); const t="abcdefghijklmnopqrstuvwxyz0123456789WMQ"; return ["monospace","serif"].some(b=>{c.font=`40px ${b}`;const a=c.measureText(t).width;c.font=`40px "${name}", ${b}`;return c.measureText(t).width!==a;});}
+const ok=hasFont("Calibri Light")&&hasFont("Calibri");
+$("fontBadge").textContent=ok?"Calibri fonts found ✓":"Calibri not on this computer – open on an office PC for the exact font";
+if(!ok) $("fontBadge").classList.add("warn");
+
+let flashT; function flash(m){$("status").textContent=m; clearTimeout(flashT); flashT=setTimeout(()=>{if(!rendering)$("status").textContent="Preview ready"},3500);}
+
+fillForm(); refreshSaved(); render();
+}
+</script>
+</body>
+</html>

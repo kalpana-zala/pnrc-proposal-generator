@@ -1,0 +1,189 @@
+/* PNRC Proposal – fixed design. Change look here once; every client proposal follows. */
+@font-face { font-family: "PNRCFallback"; src: url("fonts/Carlito-Regular.ttf"); font-weight: normal; font-style: normal; }
+@font-face { font-family: "PNRCFallback"; src: url("fonts/Carlito-Bold.ttf"); font-weight: bold; font-style: normal; }
+@font-face { font-family: "PNRCFallback"; src: url("fonts/Carlito-Italic.ttf"); font-weight: normal; font-style: italic; }
+/* used only when Calibri is not installed, so emphasis still stands out */
+@font-face { font-family: "PNRCEmph"; src: url("fonts/Carlito-Bold.ttf"); font-weight: 400; font-style: normal; }
+
+:root {
+  --navy: #0b2545;
+  --blue: #1e7fc7;
+  --sky: #5fa9de;
+  --ink: #222b33;
+  --muted: #5b6570;
+  --rule: #d6dee6;
+  --tint: #eef4fa;
+  --tint2: #e4eef8;
+}
+
+@page {
+  size: A4;
+  margin: 66pt 63pt 58pt 65pt;
+  @top-center {
+    content: element(hdr);
+    width: 100%;
+    vertical-align: bottom;
+    padding-bottom: 8pt;
+    border-bottom: 0.75pt solid #d6dee6;
+  }
+  @bottom-left {
+    content: "Confidential Proposal";
+    font-family: "Calibri", "PNRCFallback", sans-serif;
+    font-size: 7.6pt; color: #5b6570;
+    vertical-align: top; padding-top: 7pt;
+    width: 50%;
+  }
+  @bottom-right {
+    content: "Page " counter(page) " of " counter(pages);
+    font-family: "Calibri", "PNRCFallback", sans-serif;
+    font-size: 7.6pt; color: #5b6570; text-align: right;
+    vertical-align: top; padding-top: 7pt;
+    width: 50%;
+  }
+}
+@page cover { margin: 0; @top-center { content: none; border: none; } @bottom-left { content: none; border: none; } @bottom-right { content: none; border: none; } }
+@page back  { margin: 0; background: #0b2545; @top-center { content: none; border: none; } @bottom-left { content: none; border: none; } @bottom-right { content: none; border: none; } }
+
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; font-family: "Calibri Light", "Calibri", "PNRCFallback", sans-serif; font-weight: 300; font-size: 10.6pt; color: var(--ink); line-height: 1.23; }
+body { margin: 0; }
+p { margin: 0 0 11pt 0; text-align: justify; }
+strong { color: #000; font-family: "Calibri", "PNRCEmph", sans-serif; font-weight: 400; }
+ul { margin: 2pt 0 12pt 0; padding-left: 36pt; list-style: none; }
+ul li { margin-bottom: 1.5pt; position: relative; }
+ul li::before { content: "\2022"; position: absolute; left: -18pt; }
+ul.circle li::before { content: "o"; font-size: 0.9em; }
+ul.small li { font-size: 9.6pt; }
+
+/* running header */
+.hdr { position: running(hdr); font-family: "Calibri", "PNRCFallback", sans-serif; font-weight: 400; font-size: 8pt; color: var(--muted); }
+.hdr table { width: 100%; border-collapse: collapse; }
+.hdr td { padding: 0; }
+.hdr .brand { color: var(--navy); font-weight: bold; letter-spacing: 1pt; }
+.hdr .right { text-align: right; text-transform: uppercase; }
+
+/* sections */
+.section { break-before: page; }
+.section.flow { break-before: auto; margin-top: 22pt; }
+.kicker { break-after: avoid; font-size: 9pt; color: var(--blue); letter-spacing: 1.2pt; text-transform: uppercase; margin: 0 0 4pt 0; }
+h2 { break-after: avoid; font-weight: 300; font-size: 15pt; color: var(--navy); margin: 0 0 14pt 0; padding-bottom: 6pt; border-bottom: 1pt solid var(--navy); }
+h3 { font-weight: 300; font-size: 12pt; color: #0d0d0d; margin: 14pt 0 8pt 0; break-after: avoid; }
+h4 { font-weight: 300; font-size: 10.6pt; color: #0d0d0d; margin: 12pt 0 7pt 0; break-after: avoid; }
+.lead { font-style: italic; color: var(--muted); margin-bottom: 14pt; }
+
+.callout { background: var(--tint); border-top: 1pt solid var(--blue); padding: 10pt 13pt 6pt 13pt; margin: 6pt 0 14pt 0; break-inside: avoid; }
+.callout .title { color: #0d0d0d; font-size: 10.6pt; margin-bottom: 3pt; }
+.callout p { font-size: 9.6pt; color: var(--muted); }
+.divider { border-top: 1.5pt solid var(--navy); margin: 14pt 0 0 0; }
+
+.pillars li { margin-bottom: 9pt; }
+.pillars .pt { color: #000; font-family: "Calibri", "PNRCEmph", sans-serif; font-weight: 400; }
+
+/* cover */
+.cover { page: cover; height: 297mm; position: relative; overflow: hidden; }
+.cover .band { background: var(--navy); height: 672pt; padding: 35pt 45pt 0 45pt; box-sizing: border-box; }
+.cover .logo { height: 70pt; }
+.cover .eyebrow { color: var(--sky); font-size: 10pt; letter-spacing: 2.6pt; text-transform: uppercase; margin: 12pt 0 10pt 0; }
+.cover h1 { color: #fff; font-weight: 300; font-size: 28pt; line-height: 1.25; margin: 0; }
+.cover .meta { position: absolute; top: 680pt; left: 0; width: 100%; }
+.cover .meta td { width: 50%; vertical-align: top; padding: 4pt 0 10pt 0; }
+.cover .meta td.l { padding-left: 80pt; border-right: 0.75pt solid var(--rule); }
+.cover .meta td.r { padding-left: 25pt; }
+.cover .label { color: var(--blue); font-size: 9pt; letter-spacing: 1.5pt; text-transform: uppercase; }
+.cover .val { color: var(--navy); font-size: 13pt; margin-top: 6pt; }
+.cover .foot { position: absolute; top: 792pt; width: 100%; text-align: center; color: var(--muted); font-size: 8pt; line-height: 1.6; }
+.cover .foot span { margin: 0 9pt; }
+.cover .foot .pc { font-size: 7pt; }
+
+/* contents */
+.toc { width: 100%; border-collapse: collapse; margin-top: 6pt; }
+.toc td { padding: 6pt 0; font-size: 10.6pt; color: var(--navy); text-transform: uppercase; }
+.toc td.n { width: 18pt; color: var(--blue); }
+.toc td.t span.lbl { background: #fff; padding-right: 2pt; }
+.toc td.t { background-image: radial-gradient(circle, #9aa5b1 0.45pt, transparent 0.6pt); background-size: 3pt 3pt; background-repeat: repeat-x; background-position: 0 85%; }
+.toc td.p { text-align: right; width: 48pt; color: var(--blue); }
+.toc td.p span { background: #fff; padding-left: 2pt; }
+.toc-foot { border-top: 0.75pt solid var(--rule); margin-top: 16pt; padding-top: 10pt; font-size: 8pt; color: var(--muted); }
+
+/* letter */
+.ref { color: var(--muted); font-size: 10pt; margin-bottom: 14pt; }
+.addr p { margin: 0 0 6pt 0; font-size: 10pt; text-align: left; }
+.subject { color: var(--navy); margin: 12pt 0 14pt 0; }
+.sig img { height: 24pt; margin: 8pt 0 2pt 0; }
+.sig .nm { color: var(--navy); font-size: 11pt; }
+.sig .ds { color: var(--muted); font-size: 10pt; }
+.sig .ds b { color: var(--navy); font-weight: normal; }
+
+/* scope table */
+table.scope { width: 100%; border-collapse: collapse; font-family: "Calibri", "PNRCFallback", sans-serif; font-weight: 400; font-size: 10pt; color: #000; margin-bottom: 4pt; }
+table.scope th { background: #002060; color: #fff; font-weight: bold; padding: 4pt 4pt; border: 0.75pt solid #000; font-size: 10pt; }
+table.scope td { border: 0.75pt solid #000; padding: 2pt 4pt; vertical-align: middle; }
+table.scope td.sr { width: 22pt; text-align: center; font-weight: bold; }
+table.scope td.it { width: 12pt; text-align: center; }
+table.scope td.fq { width: 58pt; text-align: center; }
+table.scope tr.sec td.pa, table.scope tr.sub td.pa { font-weight: bold; }
+table.scope tr.gap td { height: 10pt; }
+table.scope tr { break-inside: avoid; }
+table.scope thead { display: table-header-group; }
+
+/* fee table */
+table.fees { width: 100%; border-collapse: collapse; font-size: 9.6pt; margin: 6pt 0 18pt 0; break-inside: avoid; }
+table.fees caption { caption-side: top; text-align: left; background: var(--navy); color: #fff; font-size: 11pt; padding: 7pt 8pt; }
+table.fees th { background: var(--tint2); font-family: "Calibri", "PNRCFallback", sans-serif; font-weight: 400; color: var(--ink); padding: 6pt 5pt; font-size: 9pt; border-right: 0.5pt solid #fff; }
+table.fees td { padding: 7pt 5pt; border-bottom: 0.5pt solid var(--rule); border-right: 0.5pt solid var(--rule); text-align: center; color: var(--ink); }
+table.fees td:first-child { border-left: 0.5pt solid var(--rule); }
+table.fees td.l, table.fees th.l { text-align: left; }
+table.fees tr.total td { font-family: "Calibri", "PNRCFallback", sans-serif; color: var(--navy); background: var(--tint); }
+.small-note { font-size: 9pt; color: var(--muted); }
+
+/* commercial terms + T&C */
+.terms li { margin-bottom: 8pt; font-size: 10pt; }
+.tc h4 { margin-top: 14pt; }
+.tc p { font-size: 10.6pt; }
+
+/* ISO */
+.cert-page { break-before: page; }
+.cert-slot { width: 455pt; height: 644pt; margin: 4pt auto 0 auto; display: block; object-fit: contain; }
+
+.intro { font-size: 10pt; color: var(--ink); text-align: left; }
+
+/* acceptance */
+.sign-grid { width: 100%; border-collapse: collapse; margin-top: 18pt; break-inside: avoid; }
+.sign-grid td { width: 50%; vertical-align: top; padding-right: 20pt; }
+.sign-grid .lbl { color: var(--muted); font-size: 9.5pt; }
+.sign-grid .org { color: var(--navy); font-size: 11pt; margin: 4pt 0 0 0; }
+.sign-grid .line { border-bottom: 0.75pt solid var(--rule); height: 46pt; margin-bottom: 10pt; }
+.sign-grid .line img { height: 24pt; margin-top: 16pt; }
+.sign-grid .nm { color: var(--navy); }
+.sign-grid .ds { color: var(--muted); }
+.accept p { font-size: 11pt; }
+
+/* back page */
+.back { page: back; padding: 96pt 55pt 0 55pt; color: #fff; background: #0b2545; height: 297mm; box-sizing: border-box; }
+.back img { height: 63pt; }
+.back .kick { color: var(--sky); font-size: 9pt; margin: 26pt 0 8pt 0; }
+.back h2 { color: #fff; border: none; font-size: 21pt; padding: 0; margin: 0 0 10pt 0; }
+.back .tag { color: #d8e6f4; font-size: 11pt; margin-bottom: 28pt; }
+.back .lbl { color: var(--sky); font-size: 8.5pt; letter-spacing: 1.2pt; text-transform: uppercase; margin: 18pt 0 6pt 0; }
+.back .v { font-size: 11pt; line-height: 1.5; }
+
+/* covering letter: left aligned like original */
+#sec-01 p { text-align: left; }
+#sec-01 p { margin-bottom: 8.5pt; }
+#sec-01 ul { margin-bottom: 9pt; }
+#sec-01 .ref { margin-bottom: 10pt; }
+#sec-01 .subject { margin: 8pt 0 10pt 0; }
+.sig { break-inside: avoid; }
+.sig img { margin-top: 4pt; }
+/* T&C spacing as in original */
+.tc p, .tc li { line-height: 1.38; }
+.tc p { margin-bottom: 14pt; }
+.tc h4 { margin: 4pt 0 13pt 0; }
+#sec-01 .addr p { margin-bottom: 3pt; }
+#sec-01 p { margin-bottom: 7pt; font-size: 10.3pt; }
+#sec-01 ul li { font-size: 10.3pt; margin-bottom: 0.5pt; }
+#sec-01 h2 { margin-bottom: 10pt; }
+
+/* paged.js: one continuous footer rule on inner pages */
+.pagedjs_page:not(.pagedjs_cover_page):not(.pagedjs_back_page) .pagedjs_margin-bottom { border-top: 0.75pt solid #d6dee6; }
+.newpage { break-before: page; }
+.keep { break-inside: avoid; }
