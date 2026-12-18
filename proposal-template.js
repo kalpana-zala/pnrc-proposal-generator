@@ -242,8 +242,8 @@ ${feeHTML(feeTables)}
   </ul>
   <h4 style="font-size:10pt">Commercial Review Principle</h4>
   <p style="font-size:10pt">The objective of the commercial model is to maintain an appropriate alignment between <strong>service capacity, organisational requirements, performance and commercial value</strong>.</p>
-  <p style="font-size:10pt">Accordingly, the engagement will be reviewed periodically to ensure that the resources and service model remain appropriate for ${e(c.short_name)}' evolving requirements, while providing PNRC with a sustainable basis to continue delivering a high-quality managed finance function.</p>
   <span id="end-05"></span>
+  <p class="newpage" style="font-size:10pt">Accordingly, the engagement will be reviewed periodically to ensure that the resources and service model remain appropriate for ${e(c.short_name)}' evolving requirements, while providing PNRC with a sustainable basis to continue delivering a high-quality managed finance function.</p>
 </div>
 
 <!-- ============ 06 TERMS & CONDITIONS ============ -->
@@ -267,7 +267,7 @@ ${feeHTML(feeTables)}
   <p style="margin-bottom:0">Invoices are payable within <strong>seven days</strong> of issue.</p>
   <p>Where an invoice remains outstanding beyond the applicable payment period, PNRC may apply interest at a rate of <strong>10% per annum</strong> on overdue amounts and, where appropriate, suspend or reduce services until outstanding amounts are brought up to date.</p>
   <p>Any suspension of services will not affect the Client's obligation to pay fees for services already delivered.</p>
-  <h4>4. Resource Allocation &amp; Service Performance</h4>
+  <h4 class="newpage" style="margin-top:0">4. Resource Allocation &amp; Service Performance</h4>
   <p>PNRC will manage the allocation of its resources to support efficient delivery of the agreed services.</p>
   <p>The service model is designed around <strong>capacity, accountability, service quality and continuous improvement</strong>, rather than a rigid allocation of individual tasks.</p>
   <p>PNRC will monitor the operational requirements of the engagement and may adjust internal resource allocation where reasonably required to maintain service continuity and performance.</p>
@@ -285,7 +285,7 @@ ${feeHTML(feeTables)}
   <p>To the maximum extent permitted by law, PNRC's aggregate liability arising from or in connection with the engagement will be limited to the total fees paid by ${e(c.short_name)} to PNRC during the <strong>12 months preceding the event giving rise to the claim</strong>.</p>
   <p>PNRC will not be liable for indirect, consequential, special or exemplary loss, including loss of profits, revenue, business opportunity, goodwill or data, except to the extent such limitation is prohibited by law.</p>
   <p>Nothing in these terms is intended to exclude or limit any liability that cannot lawfully be excluded or limited.</p>
-  <h4>8. Intellectual Property</h4>
+  <h4 class="newpage" style="margin-top:44pt">8. Intellectual Property</h4>
   <p style="margin-bottom:0">${e(c.short_name)} retains ownership of all information, records, data and materials provided to PNRC.</p>
   <p>Subject to full payment of all applicable fees, deliverables specifically developed for ${e(c.short_name)} as part of the engagement will belong to the Client.</p>
   <p>PNRC retains ownership of its pre-existing intellectual property, methodologies, processes, systems, know-how, templates, frameworks and generic tools developed or used in delivering the services.</p>
@@ -305,7 +305,7 @@ ${feeHTML(feeTables)}
   <p>Certificates of Currency and relevant policy information can be provided upon request, subject to applicable confidentiality requirements.</p>
   <h4>11. Dispute Resolution</h4>
   <p>The parties will seek to resolve any dispute promptly and commercially through good-faith discussions between appropriate representatives.</p>
-  <p>Where a matter cannot be resolved through negotiation, the parties will consider mediation with an independent mediator mutually agreed by the parties before commencing formal proceedings, except where urgent legal or protective action is required.</p>
+  <p class="newpage">Where a matter cannot be resolved through negotiation, the parties will consider mediation with an independent mediator mutually agreed by the parties before commencing formal proceedings, except where urgent legal or protective action is required.</p>
   <h4>12. Force Majeure</h4>
   <p>Neither party will be liable for delay or failure to perform its obligations to the extent caused by circumstances beyond its reasonable control.</p>
   <p>Such circumstances may include natural disasters, government action, significant technology or system failures, cyber incidents, telecommunications disruptions, pandemics or other events materially affecting the ability to perform the services.</p>
@@ -321,7 +321,7 @@ ${feeHTML(feeTables)}
   <p>PNRC does not independently verify the completeness or accuracy of all information provided unless such verification is expressly included within the agreed scope.</p>
   <p>Where material inconsistencies, historical issues or data-quality concerns are identified, PNRC will bring these to management's attention.</p>
   <p>Any substantial remediation, reconstruction, historical reconciliation or rectification work will be assessed separately and may be subject to additional fees.</p>
-  <h4>15. Continuous Improvement &amp; Review</h4>
+  <h4 class="newpage" style="margin-top:44pt">15. Continuous Improvement &amp; Review</h4>
   <p style="margin-bottom:0">The managed services model is intended to evolve with ${e(c.short_name)}.</p>
   <p>PNRC and management may periodically review:</p>
   <ul class="small">
