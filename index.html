@@ -76,13 +76,11 @@ dialog .row{display:flex;gap:8px;justify-content:flex-end;margin-top:12px}
   <fieldset>
     <legend>Client details</legend>
     <div class="grid">
-      <div class="f"><label for="legal_name">Client legal name</label><input id="legal_name" placeholder="Koiop Connect Services Pty. Ltd."><div class="hint">Letter, team page and acceptance</div></div>
+      <div class="f"><label for="legal_name">Client legal name</label><input id="legal_name" placeholder="Koiop Connect Services Pty. Ltd."><div class="hint">Used everywhere: cover, page header, letter, team page and acceptance – type it exactly as registered</div></div>
       <div><label for="short_name">Short name (used in paragraphs)</label><input id="short_name"></div>
       <div><label for="contact_title">Contact title</label><input id="contact_title"></div>
       <div class="f"><label for="contact_names">Contact person(s)</label><input id="contact_names"></div>
       <div class="f"><label for="address">Client address</label><textarea id="address" rows="2"></textarea><div class="hint">One line per address line</div></div>
-      <div><label for="cover_name">Cover name (CAPS)</label><input id="cover_name"><div class="hint">Blank = legal name in caps</div></div>
-      <div><label for="header_name">Page header name (CAPS)</label><input id="header_name"><div class="hint">Top-right of every page</div></div>
     </div>
   </fieldset>
 
@@ -150,49 +148,49 @@ dialog .row{display:flex;gap:8px;justify-content:flex-end;margin-top:12px}
 const KOIOP = {
   client:{
     legal_name:"Koiop Connect Services Pty. Ltd.", short_name:"Koiop Connect Services",
-    cover_name:"KOIOP CONNECT PTY LTD", header_name:"KOIOP CONNECT PTY. LTD.",
+    
     contact_names:"Jake Chatfield and Tareka Whaleboat", contact_title:"Managing Directors",
     address:"1/72 Mitchell Street Mereweather NSW 2291.", ref_no:"IC20260988", date:"2026-12-17",
-    services_title:"NDIS Claiming, Payroll and Other Services", subject:"Outsourcing NDIS Claiming and other Services.",
-    systems:"Flow Logic, Xero, PRODA and PACE",
+    services_title:"NDIS Claiming, Payroll and Other Services", subject:"Outsourcing NDIS Claiming, Payroll and Other Services",
+    systems:"FlowLogic, Xero, PRODA and PACE",
     commencement:"PNRC is available to commence services from **21 December 2026**. However, we acknowledge that a commencement date in **January 2027** was also discussed at our last meeting. The final commencement date will be mutually agreed upon by both parties.",
-    resourcing_note:"We estimate that completing the defined Scope of Work requires a dedicated team member, together with time from other senior team members for the initial few weeks to smooth and streamline processes (We have not considered fees for the time spent by senior team members in initial weeks)."
+    resourcing_note:"We estimate that completing the defined scope of work requires one dedicated team member. During the first few weeks, senior team members will also help smooth and streamline processes; fees for their time are not included."
   },
   scope:[
-    [1,"Processing NDIS Claim","Agency Managed Participants","a","Generate Claim file from Flow Logic for Agency-managed Participants.","Weekly"],
-    [1,"Processing NDIS Claim","Agency Managed Participants","b","Create invoices in Xero for Agency-managed Participants",""],
-    [1,"Processing NDIS Claim","Agency Managed Participants","c","Lodge claim on PRODA Portal & PACE Portal",""],
-    [1,"Processing NDIS Claim","Agency Managed Participants","d","Resolve any error on PRODA Portal & PACE Portal",""],
-    [1,"Processing NDIS Claim","Plan Managed Participants","a","Generate claim file from Flow Logic Managed Participants","Weekly"],
-    [1,"Processing NDIS Claim","Plan Managed Participants","b","Create/Sync invoices in Xero based on approved shift",""],
-    [1,"Processing NDIS Claim","Plan Managed Participants","c","Send Invoices to Plan Manager.",""],
-    [1,"Processing NDIS Claim","Plan Managed Participants","d","Follow up with Plan Managers for invoice sent to them and resolve their queries (If any)",""],
-    [1,"Processing NDIS Claim","Plan Managed Participants","e","Resolve any query raised.","Weekly"],
-    [1,"Processing NDIS Claim","Prepare Rent invoices","a","Prepare Rent invoices based on agreement with Participants","Fortnightly"],
-    [1,"Processing NDIS Claim","Prepare Rent invoices","b","Send rent invoices to Guardian or Set-up rent Payment through Centrelink","Fortnightly"],
-    [1,"Processing NDIS Claim","Reporting on Claim","a","Prepare weekly claim report and send to Management","Weekly"],
-    [2,"Processing Payroll (as per SCHADS Award):","","a","Review and confirm all the timesheets are approved.","Fortnightly"],
-    [2,"Processing Payroll (as per SCHADS Award):","","b","Process Payroll as per SCHADS Award","Fortnightly"],
-    [2,"Processing Payroll (as per SCHADS Award):","","c","Resolve Payroll queries (If any)","Fortnightly"],
-    [2,"Processing Payroll (as per SCHADS Award):","","d","Coordinate with staff member while resolving their payroll query","Fortnightly"],
-    [2,"Processing Payroll (as per SCHADS Award):","","e","Process payday superannuation and other required compliances","Fortnightly"],
-    [3,"Accounts Receivable Management","","a","Reconcile payment received from NDIA and plan managers against invoices","Daily"],
-    [3,"Accounts Receivable Management","","b","Prepare aged receivable reports including commentary on exceptions.","Fortnightly"],
-    [3,"Accounts Receivable Management","","c","Aged receivables follow up","Fortnightly"],
-    [4,"Accounts Payable Management","","a","Record all the invoices received from Supplier","Weekly"],
-    [4,"Accounts Payable Management","","b","Prepare batch files for approved invoices and submit ABA File.","Weekly"],
-    [4,"Accounts Payable Management","","c","Coordinate with suppliers to investigate and resolve invoice discrepancies and queries promptly.","Weekly"],
-    [5,"Invoices Mailbox Monitoring","","a","Monitoring and addressing all emails relating to claiming and aged receivable","Daily"],
-    [5,"Invoices Mailbox Monitoring","","b","Communicating exceptional matters with respective team member",""],
-    [6,"Reporting","","a","House -by - House Costs versus Claims Report, commencing after three months.","Monthly"],
-    [6,"Reporting","","b","Suggest best practice in industry if gaps are visible","Ongoing"]
+    [1, "Processing NDIS Claim", "Agency-managed participants", "a", "Generate claim file from FlowLogic for agency-managed participants", "Weekly"],
+    [1, "Processing NDIS Claim", "Agency-managed participants", "b", "Create invoices in Xero for agency-managed participants", ""],
+    [1, "Processing NDIS Claim", "Agency-managed participants", "c", "Lodge claim on PRODA Portal & PACE Portal", ""],
+    [1, "Processing NDIS Claim", "Agency-managed participants", "d", "Resolve any errors on PRODA Portal & PACE Portal", ""],
+    [1, "Processing NDIS Claim", "Plan-managed participants", "a", "Generate claim file from FlowLogic for plan-managed participants", "Weekly"],
+    [1, "Processing NDIS Claim", "Plan-managed participants", "b", "Create/sync invoices in Xero based on approved shift", ""],
+    [1, "Processing NDIS Claim", "Plan-managed participants", "c", "Send invoices to plan managers", ""],
+    [1, "Processing NDIS Claim", "Plan-managed participants", "d", "Follow up with plan managers for invoices sent to them and resolve their queries (if any)", ""],
+    [1, "Processing NDIS Claim", "Plan-managed participants", "e", "Resolve any query raised", "Weekly"],
+    [1, "Processing NDIS Claim", "Prepare rent invoices", "a", "Prepare rent invoices based on agreement with participants", "Fortnightly"],
+    [1, "Processing NDIS Claim", "Prepare rent invoices", "b", "Send rent invoices to Guardian or set up rent payment through Centrelink", "Fortnightly"],
+    [1, "Processing NDIS Claim", "Reporting on claim", "a", "Prepare weekly claim report and send to management", "Weekly"],
+    [2, "Processing Payroll (as per SCHADS Award):", "", "a", "Confirm that all timesheets have been approved", "Fortnightly"],
+    [2, "Processing Payroll (as per SCHADS Award):", "", "b", "Process payroll as per SCHADS Award", "Fortnightly"],
+    [2, "Processing Payroll (as per SCHADS Award):", "", "c", "Resolve payroll queries (if any)", "Fortnightly"],
+    [2, "Processing Payroll (as per SCHADS Award):", "", "d", "Coordinate with staff member while resolving their payroll query", "Fortnightly"],
+    [2, "Processing Payroll (as per SCHADS Award):", "", "e", "Process payday superannuation and other required compliances", "Fortnightly"],
+    [3, "Accounts Receivable Management", "", "a", "Reconcile payment received from NDIA and plan managers against invoices", "Daily"],
+    [3, "Accounts Receivable Management", "", "b", "Prepare an aged receivables report, including commentary on exceptions", "Fortnightly"],
+    [3, "Accounts Receivable Management", "", "c", "Aged receivables follow up", "Fortnightly"],
+    [4, "Accounts Payable Management", "", "a", "Record all the invoices received from suppliers", "Weekly"],
+    [4, "Accounts Payable Management", "", "b", "Prepare batch files for all approved invoices and submit ABA files", "Weekly"],
+    [4, "Accounts Payable Management", "", "c", "Coordinate with suppliers to investigate and resolve invoice discrepancies and queries promptly", "Weekly"],
+    [5, "Invoices Mailbox Monitoring", "", "a", "Monitoring and addressing all emails relating to claiming and aged receivables", "Daily"],
+    [5, "Invoices Mailbox Monitoring", "", "b", "Communicating exceptional matters with respective team member", ""],
+    [6, "Reporting", "", "a", "House-by-House Cost versus Claims Report, commencing after three months", "Monthly"],
+    [6, "Reporting", "", "b", "Suggest best practice in industry if gaps are visible", "Ongoing"]
   ].map(([sec,title,sub,item,text,freq])=>({sec,title,sub,item,text,freq})),
-  fees:[{table:"For the First Six Fortnights",sr:"1",particulars:"Dedicated Team Member(s)",hours:"16",hours_note:"(Estimated)",rate:"25",week:"",fortnight:""}]
+  fees:[{table:"For the First Six Fortnights",sr:"1",particulars:"Dedicated Team Member",hours:"16",hours_note:"(Estimated)",rate:"25",week:"",fortnight:""}]
 };
 
 const $=id=>document.getElementById(id);
-const FIELDS=["legal_name","short_name","cover_name","header_name","contact_names","contact_title","address","ref_no","date","services_title","subject","systems","commencement","resourcing_note"];
-const KEY="pnrc_proposals_v1", CUR="pnrc_current_v2";
+const FIELDS=["legal_name","short_name","contact_names","contact_title","address","ref_no","date","services_title","subject","systems","commencement","resourcing_note"];
+const KEY="pnrc_proposals_v1", CUR="pnrc_current_v3";
 const clone=o=>JSON.parse(JSON.stringify(o));
 const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -259,7 +257,7 @@ $("bDel").onclick=()=>{if(!currentId) return flash("Nothing selected to delete")
 $("bNew").onclick=()=>{
   const keep={scope:clone(state.scope),fees:clone(state.fees)};
   state=clone(KOIOP); state.scope=keep.scope; state.fees=keep.fees;
-  ["legal_name","short_name","cover_name","header_name","contact_names","contact_title","address","ref_no","subject"].forEach(k=>state.client[k]="");
+  ["legal_name","short_name","contact_names","contact_title","address","ref_no","subject"].forEach(k=>state.client[k]="");
   const d=new Date(); state.client.date=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
   state.client.commencement="PNRC is available to commence services from **[date]**. The final commencement date will be mutually agreed upon by both parties.";
   currentId=null; store.set(CUR+"_id",null); fillForm(); refreshSaved(); changed(true); $("legal_name").focus();

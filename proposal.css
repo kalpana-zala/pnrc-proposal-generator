@@ -115,7 +115,7 @@ h2 { font-weight: 300; font-size: 15pt; line-height: 18pt; color: #0b2545; margi
 .team ul { margin: 14pt 0 14.2pt 0; }
 .team ul li { color: #0d0d0d; }
 .team ul.circle li::before { left: -18pt; }
-#sec-03 .callout { margin-top: -1pt; padding-top: 11.15pt; }
+#sec-03 .callout { margin-top: 4pt; padding-top: 11.15pt; }
 .team > p:last-child { margin-bottom: 0; }
 
 /* ---------- scope table (Word table, Calibri 11) ---------- */

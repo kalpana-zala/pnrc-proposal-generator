@@ -67,12 +67,16 @@ function longDate(v){
   return `${d.getDate()} ${d.toLocaleString("en-AU",{month:"long"})} ${d.getFullYear()}`;
 }
 function prepClient(x){
+  // one registered name drives letter, cover, header, team page and acceptance
   const legal=(x.legal_name||"").trim();
+  const short=(x.short_name||"").trim()||legal;
   return {
     legal_name: legal,
-    short_name: (x.short_name||"").trim()||legal,
-    cover_name: (x.cover_name||"").trim()||legal.toUpperCase(),
-    header_name: (x.header_name||"").trim()||legal.toUpperCase(),
+    legal_end: /\.$/.test(legal) ? legal : legal+".",
+    short_name: short,
+    short_poss: /s$/i.test(short) ? short+"\u2019" : short+"\u2019s",
+    cover_name: legal.toUpperCase(),
+    header_name: legal.toUpperCase(),
     contact_names: x.contact_names||"", contact_title: x.contact_title||"",
     address_lines: String(x.address||"").split(/\n|\|/).map(s=>s.trim()).filter(Boolean),
     ref_no: x.ref_no||"", date_long: longDate(x.date),
@@ -128,7 +132,7 @@ ${TOC.map(([n,tt])=>`<tr><td class="n">${n}</td><td class="t">${e(tt)}<span clas
     ${c.address_lines.map(l=>`<p>${e(l)}</p>`).join("")}
   </div>
   <p class="subject">Subject: ${e(c.subject)}</p>
-  <p>We are pleased to present PNRC Pty Ltd.’s proposal to provide managed finance operations and NDIS revenue management services to ${e(c.legal_name)}</p>
+  <p>We are pleased to present PNRC Pty Ltd’s proposal to provide managed finance operations and NDIS revenue management services to ${e(c.legal_end)}</p>
   <p>We appreciate the opportunity to support ${e(c.short_name)} and recognise the importance of establishing a finance function that provides not only reliable transaction processing, but also revenue integrity, financial visibility, operational accountability, and scalability.</p>
   <p>Our proposed engagement is designed as a managed finance operations model rather than a conventional bookkeeping or administrative outsourcing arrangement.</p>
   <p>The objective is to provide ${e(c.short_name)} with a dedicated finance operations capability that supports the organisation across the NDIS revenue lifecycle — from participant onboarding and claiming through to invoicing, reconciliation, receivables monitoring and management reporting.</p>
@@ -154,12 +158,12 @@ ${TOC.map(([n,tt])=>`<tr><td class="n">${n}</td><td class="t">${e(tt)}<span clas
 <div class="section" id="sec-02">
   <div class="kicker">Section 02</div>
   <h2>Approach &amp; Methodology</h2>
-  <p class="lead">Strengthening NDIS reporting: unlocking the benefits of finance and accounting process optimisation.</p>
+  <p class="lead">Strengthening NDIS Reporting and Financial Operations</p>
   <div class="callout">
     <div class="title">Why it matters</div>
-    <p>The optimisation of Finance and Accounting (F&amp;A) processes is necessary for all types and sizes of enterprises. A disciplined, well-governed claiming and reporting function protects revenue, reduces error, and frees your team to focus on service delivery.</p>
+    <p>The optimisation of finance and accounting (F&amp;A) processes is necessary for all types and sizes of enterprises. A disciplined, well-governed claiming and reporting function protects revenue, reduces error, and frees your team to focus on service delivery.</p>
   </div>
-  <p>PNRC will adopt a <strong>structured, commercially focused and outcomes-driven approach</strong> designed to strengthen ${e(c.short_name)}’ finance operations while creating greater visibility, accountability and scalability across the organisation.</p>
+  <p>PNRC will adopt a <strong>structured, commercially focused and outcomes-driven approach</strong> designed to strengthen ${e(c.short_poss)} finance operations while creating greater visibility, accountability and scalability across the organisation.</p>
   <ul class="pillars">
     <li><span class="pt">Optimise &amp; Integrate Processes</span><br>Establish consistent and efficient claiming, invoicing, reconciliation and revenue workflows across <strong>${e(c.systems)}</strong>, reducing duplication, improving data integrity and strengthening financial controls.</li>
     <li><span class="pt">Dedicated Operational Capability</span><br>Provide a dedicated and appropriately structured team with clear ownership, accountability and escalation pathways, supporting consistent service delivery and timely resolution of operational matters.</li>
@@ -181,7 +185,7 @@ ${TOC.map(([n,tt])=>`<tr><td class="n">${n}</td><td class="t">${e(tt)}<span clas
   <p>This ensures our team remains aligned with relevant regulatory requirements, industry developments, systems, professional standards, and emerging better practices.</p>
   <p>We also promote internal knowledge sharing so that capability is not dependent on a single individual, and is supported by broader knowledge, systems, and methodologies of PNRC.</p>
   <h3>Professional Standards &amp; Confidentiality</h3>
-  <p>As a managed service provider, PNRC understands that we operate as an extension of our Client's organisation.</p>
+  <p>As a managed service provider, PNRC understands that we operate as an extension of our clients' organisations.</p>
   <p>Our service delivery is built on a strong commitment to:</p>
   <ul class="circle">
     <li>Professionalism</li><li>Integrity</li><li>Confidentiality</li><li>Accountability</li><li>Quality assurance</li><li>Information security</li><li>Risk awareness</li><li>Continuous improvement</li>
@@ -189,12 +193,12 @@ ${TOC.map(([n,tt])=>`<tr><td class="n">${n}</td><td class="t">${e(tt)}<span clas
   <p>We recognise the importance of protecting sensitive participant, financial and organisational information and maintaining appropriate professional safeguards throughout the engagement.</p>
   <h3>Our Commitment</h3>
   <p>Our objective is not simply to provide additional finance resources.</p>
-  <p>PNRC aims to establish a <strong>dependable finance operations capability</strong> that integrates people, processes, systems, and oversight to support ${e(c.short_name)}' ongoing operational and financial requirements.</p>
+  <p>PNRC aims to establish a <strong>dependable finance operations capability</strong> that integrates people, processes, systems, and oversight to support ${e(c.short_poss)} ongoing operational and financial requirements.</p>
   <p>Through this model, ${e(c.short_name)} gains access to a structured team environment with <strong>dedicated operational capacity, senior expertise, clear accountability, and the ability to scale as organisational requirements evolve</strong>.</p>
   </div>
   <div class="callout">
     <div class="title">Delivering Value through Partnership</div>
-    <p>${e(c.legal_name)} will be assured that the engagement will be supported by a team that is competent, carefully selected, appropriately supervised, and committed to delivering consistent, high-quality outcomes. Our objective is not simply to complete the Scope of Work, but to become a trusted professional partner who provides dependable advice, identifies opportunities for improvement, and contributes positively to the organisation's long-term success.</p>
+    <p>${e(c.legal_name)} will be assured that the engagement will be supported by a team that is competent, carefully selected, appropriately supervised, and committed to delivering consistent, high-quality outcomes. Beyond completing the scope of work, we aim to become a trusted professional partner who provides dependable advice, identifies opportunities for improvement, and contributes positively to the organisation's long-term success.</p>
   </div>
   <span id="end-03"></span>
 </div>
@@ -222,7 +226,7 @@ ${scopeHTML(scopeRows)}
 <div class="section flow wide" id="sec-05">
   <div class="kicker">Section 05</div>
   <h2>Fees &amp; Invoice Terms</h2>
-  <p class="fees-intro">We propose to charge <span class="ul">fortnightly </span>to complete all tasks as outlined in the defined Scope of Work, as set out below.</p>
+  <p class="fees-intro">We propose to charge <span class="ul">fortnightly </span>to complete all tasks as outlined in the defined scope of work, as set out below.</p>
 ${feeHTML(feeTables)}
 
   <div class="ct newpage">
@@ -244,7 +248,7 @@ ${feeHTML(feeTables)}
   <p class="crp-text">The objective of the commercial model is to maintain an appropriate alignment between <strong>service capacity, organisational requirements, performance and commercial value</strong>.</p>
   </div>
   <span id="end-05"></span>
-  <div class="ct newpage"><p>Accordingly, the engagement will be reviewed periodically to ensure that the resources and service model remain appropriate for ${e(c.short_name)}' evolving requirements, while providing PNRC with a sustainable basis to continue delivering a high-quality managed finance function.</p></div>
+  <div class="ct newpage"><p>Accordingly, the engagement will be reviewed periodically to ensure that the resources and service model remain appropriate for ${e(c.short_poss)} evolving requirements, while providing PNRC with a sustainable basis to continue delivering a high-quality managed finance function.</p></div>
 </div>
 
 <!-- ============ 06 TERMS & CONDITIONS ============ -->
@@ -255,7 +259,7 @@ ${feeHTML(feeTables)}
   <h4>1. Engagement &amp; Scope</h4>
   <p>PNRC Pty Ltd will provide the managed finance services and related operational support described in this proposal, together with any services subsequently agreed in writing by both parties.</p>
   </div>
-  <p>The engagement is structured as an ongoing managed services arrangement, with PNRC providing dedicated resources, operational oversight and professional support aligned to ${e(c.short_name)}' requirements.</p>
+  <p>The engagement is structured as an ongoing managed services arrangement, with PNRC providing dedicated resources, operational oversight and professional support aligned to ${e(c.short_poss)} requirements.</p>
   <p>The scope is intended to provide flexibility in how resources are allocated across the agreed service requirements. Specific activities may therefore evolve over time as operational priorities, participant volumes, systems and business requirements change, provided they remain within the overall scope of the engagement.</p>
   <p>Services that materially extend beyond the agreed scope will be subject to prior discussion, approval and, where applicable, additional fees.</p>
   <h4>2. Service Commencement &amp; Term</h4>
@@ -276,7 +280,7 @@ ${feeHTML(feeTables)}
   <h4>5. Client Responsibilities</h4>
   <p>Effective delivery of the engagement is dependent upon ${e(c.short_name)} providing PNRC with timely access to:</p>
   <ul>
-    <li>Relevant systems and platforms.</li><li>Accurate and complete financial and participant information.</li><li>Required documentation and supporting records.</li><li>Appropriate approvals and authorisations.</li><li>Relevant personnel and management contacts.</li><li>Timely responses to queries and exceptions.</li>
+    <li>Relevant systems and platforms</li><li>Accurate and complete financial and participant information</li><li>Required documentation and supporting records</li><li>Appropriate approvals and authorisations</li><li>Relevant personnel and management contacts</li><li>Timely responses to queries and exceptions</li>
   </ul>
   <p>PNRC will not be responsible for delays, errors or additional costs arising from incomplete, inaccurate, delayed or unavailable information or approvals outside PNRC's control.</p>
   <h4>6. Indemnity</h4>
@@ -290,12 +294,12 @@ ${feeHTML(feeTables)}
   <p style="margin-bottom:0">${e(c.short_name)} retains ownership of all information, records, data and materials provided to PNRC.</p>
   <p>Subject to full payment of all applicable fees, deliverables specifically developed for ${e(c.short_name)} as part of the engagement will belong to the Client.</p>
   <p>PNRC retains ownership of its pre-existing intellectual property, methodologies, processes, systems, know-how, templates, frameworks and generic tools developed or used in delivering the services.</p>
-  <p>PNRC may continue to use such generic methodologies, tools and knowledge for other Clients, provided that no confidential or proprietary information belonging to ${e(c.short_name)} is disclosed or incorporated.</p>
+  <p>PNRC may continue to use such generic methodologies, tools and knowledge for other clients, provided that no confidential or proprietary information belonging to ${e(c.short_name)} is disclosed or incorporated.</p>
   <h4>9. Confidentiality &amp; Information Management</h4>
   <p>Both parties will maintain the confidentiality of all non-public, commercially sensitive and confidential information obtained during the engagement.</p>
   <p>Confidential information will only be used for the purposes of delivering or receiving the agreed services and will not be disclosed to third parties except:</p>
   <ul>
-    <li>With appropriate authorisation.</li><li>Where required by law or regulatory obligation; or</li><li>Where disclosure is reasonably necessary to professional advisers or service providers subject to appropriate confidentiality obligations.</li>
+    <li>With appropriate authorisation</li><li>Where required by law or regulatory obligation</li><li>Where disclosure is reasonably necessary to professional advisers or service providers subject to appropriate confidentiality obligations</li>
   </ul>
   <p>PNRC will maintain appropriate professional safeguards relating to the handling and protection of Client information.</p>
   <h4>10. Insurance &amp; Risk Management</h4>
@@ -314,7 +318,7 @@ ${feeHTML(feeTables)}
   <p>The engagement is intended to provide managed finance operations and related professional support.</p>
   <p>Unless expressly agreed in writing, PNRC does not provide:</p>
   <ul>
-    <li>External audit or assurance services.</li><li>Guarantees of financial statement accuracy.</li><li>Guarantees of NDIS claiming outcomes or regulatory decisions.</li><li>Specialist legal advice.</li><li>Specialist tax advice.</li><li>Independent valuation or forensic services.</li><li>Specialist clinical advice.</li><li>Services requiring a regulated professional outside the agreed scope.</li>
+    <li>External audit or assurance services</li><li>Guarantees of financial statement accuracy</li><li>Guarantees of NDIS claiming outcomes or regulatory decisions</li><li>Specialist legal advice</li><li>Specialist tax advice</li><li>Independent valuation or forensic services</li><li>Specialist clinical advice</li><li>Services requiring a regulated professional outside the agreed scope</li>
   </ul>
   <p>PNRC will identify matters requiring specialist advice where they arise and may recommend an appropriately qualified external adviser.</p>
   <h4>14. Reliance on Information</h4>
@@ -326,7 +330,7 @@ ${feeHTML(feeTables)}
   <p style="margin-bottom:0">The managed services model is intended to evolve with ${e(c.short_name)}.</p>
   <p>PNRC and management may periodically review:</p>
   <ul>
-    <li>Service performance.</li><li>Workload and transaction volumes.</li><li>Participant growth.</li><li>Resource requirements.</li><li>Process efficiency.</li><li>Service priorities.</li><li>Financial and operational requirements.</li><li>Opportunities for automation or systems improvement.</li>
+    <li>Service performance</li><li>Workload and transaction volumes</li><li>Participant growth</li><li>Resource requirements</li><li>Process efficiency</li><li>Service priorities</li><li>Financial and operational requirements</li><li>Opportunities for automation or systems improvement</li>
   </ul>
   <p>The purpose of these reviews is to ensure the engagement continues to provide <strong>appropriate capacity, commercial value and measurable operational benefit</strong> as the organisation develops.</p>
   <span id="end-06"></span>
@@ -339,10 +343,9 @@ ${certHTML()}
 <div class="section accept" id="sec-08">
   <div class="kicker">Section 08</div>
   <h2>Conclusion &amp; Acceptance</h2>
-  <p>We believe our understanding of the engagement and proposed work allocation aligns with the requirements of ${e(c.legal_name)} Acceptance of this proposal confirms the Client’s agreement to the scope of services, commercial arrangements and terms and conditions outlined herein.</p>
+  <p>We believe our understanding of the engagement and proposed work allocation aligns with the requirements of ${e(c.legal_end)} Acceptance of this proposal confirms the Client’s agreement to the scope of services, commercial arrangements and terms and conditions outlined herein.</p>
   <p>We look forward to establishing a <strong>long-term strategic partnership</strong> with ${e(c.short_name)}, extending beyond the delivery of day-to-day finance operations. Our objective is to provide ongoing <strong>strategic financial and operational support, commercial insight and efficiency advice</strong> that enables management to make informed decisions, strengthen performance and identify opportunities for sustainable growth.</p>
-  <p>As the industry continues to evolve, we aim to work alongside ${e(c.short_name)} to ensure the organisation remains <strong>financially sustainable, commercially successful and operationally efficient</strong>, while developing a clear and compelling point of difference in the market.</p>
-  <p>We look forward to contributing to ${e(c.short_name)}’ continued growth and success and to building a partnership that delivers meaningful and measurable value over the long term.</p>
+  <p>As the industry continues to evolve, we aim to work alongside ${e(c.short_name)} so that the organisation remains <strong>financially sustainable, commercially successful and operationally efficient</strong>, and to build a partnership that delivers meaningful and measurable value over the long term.</p>
   <table class="sign-grid"><tr>
     <td class="a"><div class="lbl">From:</div><div class="org">PNRC Pty Ltd</div><div class="line"><img src="assets/signature.png"></div><div class="nm">Pulkit Raichura</div><div class="ds">Director</div></td>
     <td class="b"><div class="lbl">For:</div><div class="org">${e(c.legal_name)}</div><div class="line"></div><div class="nm">${e(c.contact_names)}</div><div class="ds">${e(c.contact_title)}</div></td>
