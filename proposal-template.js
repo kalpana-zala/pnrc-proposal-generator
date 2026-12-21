@@ -271,7 +271,7 @@ ${feeHTML(feeTables)}
   <p>PNRC will issue invoices <strong>fortnightly</strong> in accordance with the agreed fee structure.</p>
   <p style="margin-bottom:0">Invoices are payable within <strong>seven days</strong> of issue.</p>
   <p>Where an invoice remains outstanding beyond the applicable payment period, PNRC may apply interest at a rate of <strong>10% per annum</strong> on overdue amounts and, where appropriate, suspend or reduce services until outstanding amounts are brought up to date.</p>
-  <p>Any suspension of services will not affect the Client's obligation to pay fees for services already delivered.</p>
+  <p>Any suspension of services will not affect the client's obligation to pay fees for services already delivered.</p>
   <h4 class="newpage" style="margin-top:0; margin-bottom:0">4. Resource Allocation &amp; Service Performance</h4>
   <p>PNRC will manage the allocation of its resources to support efficient delivery of the agreed services.</p>
   <p>The service model is designed around <strong>capacity, accountability, service quality and continuous improvement</strong>, rather than a rigid allocation of individual tasks.</p>
@@ -284,7 +284,7 @@ ${feeHTML(feeTables)}
   </ul>
   <p>PNRC will not be responsible for delays, errors or additional costs arising from incomplete, inaccurate, delayed or unavailable information or approvals outside PNRC's control.</p>
   <h4>6. Indemnity</h4>
-  <p>${e(c.short_name)} indemnifies PNRC against claims, losses, damages, liabilities and reasonable costs arising from the Client's breach of the agreement, negligence, unlawful conduct or misuse of PNRC deliverables, except to the extent caused by PNRC's negligence or breach.</p>
+  <p>${e(c.short_name)} indemnifies PNRC against claims, losses, damages, liabilities and reasonable costs arising from the client's breach of the agreement, negligence, unlawful conduct or misuse of PNRC deliverables, except to the extent caused by PNRC's negligence or breach.</p>
   <p>PNRC indemnifies ${e(c.short_name)} against claims, losses or damages arising directly from PNRC's negligence, material breach of the agreement or infringement of third-party intellectual property rights.</p>
   <h4>7. Limitation of Liability</h4>
   <p>To the maximum extent permitted by law, PNRC's aggregate liability arising from or in connection with the engagement will be limited to the total fees paid by ${e(c.short_name)} to PNRC during the <strong>12 months preceding the event giving rise to the claim</strong>.</p>
@@ -292,7 +292,7 @@ ${feeHTML(feeTables)}
   <p>Nothing in these terms is intended to exclude or limit any liability that cannot lawfully be excluded or limited.</p>
   <h4 class="newpage gaptop">8. Intellectual Property</h4>
   <p style="margin-bottom:0">${e(c.short_name)} retains ownership of all information, records, data and materials provided to PNRC.</p>
-  <p>Subject to full payment of all applicable fees, deliverables specifically developed for ${e(c.short_name)} as part of the engagement will belong to the Client.</p>
+  <p>Subject to full payment of all applicable fees, deliverables specifically developed for ${e(c.short_name)} as part of the engagement will belong to the client.</p>
   <p>PNRC retains ownership of its pre-existing intellectual property, methodologies, processes, systems, know-how, templates, frameworks and generic tools developed or used in delivering the services.</p>
   <p>PNRC may continue to use such generic methodologies, tools and knowledge for other clients, provided that no confidential or proprietary information belonging to ${e(c.short_name)} is disclosed or incorporated.</p>
   <h4>9. Confidentiality &amp; Information Management</h4>
@@ -301,7 +301,7 @@ ${feeHTML(feeTables)}
   <ul>
     <li>With appropriate authorisation</li><li>Where required by law or regulatory obligation</li><li>Where disclosure is reasonably necessary to professional advisers or service providers subject to appropriate confidentiality obligations</li>
   </ul>
-  <p>PNRC will maintain appropriate professional safeguards relating to the handling and protection of Client information.</p>
+  <p>PNRC will maintain appropriate professional safeguards relating to the handling and protection of client information.</p>
   <h4>10. Insurance &amp; Risk Management</h4>
   <p>PNRC maintains insurance coverage appropriate to the nature and scale of the services provided, including:</p>
   <ul>
@@ -343,7 +343,7 @@ ${certHTML()}
 <div class="section accept" id="sec-08">
   <div class="kicker">Section 08</div>
   <h2>Conclusion &amp; Acceptance</h2>
-  <p>We believe our understanding of the engagement and proposed work allocation aligns with the requirements of ${e(c.legal_end)} Acceptance of this proposal confirms the Client’s agreement to the scope of services, commercial arrangements and terms and conditions outlined herein.</p>
+  <p>We believe our understanding of the engagement and proposed work allocation aligns with the requirements of ${e(c.legal_end)} Acceptance of this proposal confirms the client’s agreement to the scope of services, commercial arrangements and terms and conditions outlined herein.</p>
   <p>We look forward to establishing a <strong>long-term strategic partnership</strong> with ${e(c.short_name)}, extending beyond the delivery of day-to-day finance operations. Our objective is to provide ongoing <strong>strategic financial and operational support, commercial insight and efficiency advice</strong> that enables management to make informed decisions, strengthen performance and identify opportunities for sustainable growth.</p>
   <p>As the industry continues to evolve, we aim to work alongside ${e(c.short_name)} so that the organisation remains <strong>financially sustainable, commercially successful and operationally efficient</strong>, and to build a partnership that delivers meaningful and measurable value over the long term.</p>
   <table class="sign-grid"><tr>
