@@ -101,7 +101,7 @@ dialog .row{display:flex;gap:8px;justify-content:flex-end;margin-top:12px}
     <legend>Scope of work</legend>
     <div class="edwrap"><table class="ed" id="scopeT"><thead><tr><th style="width:42px">Sec</th><th>Section title</th><th>Sub-heading</th><th style="width:38px">Item</th><th style="width:34%">Particulars</th><th style="width:86px">Frequency</th><th></th></tr></thead><tbody></tbody></table></div>
     <div class="tools"><button class="btn sm" id="addScope">+ Add row</button><button class="btn sm" id="pasteScope">Paste from Excel</button></div>
-    <div class="hint">Rows with the same Sec number form one section; a new Sub-heading starts a sub-group. Leave Frequency blank to merge that row into the frequency cell of the row above.</div>
+    <div class="hint">Rows with the same Sec number form one section; a new Sub-heading starts a sub-group. Leave Frequency blank to merge that row into the frequency cell of the row above. A section with no items (leave Item and Particulars blank) shows its frequency on the section row.</div>
   </fieldset>
 
   <fieldset>
@@ -157,40 +157,65 @@ const KOIOP = {
     resourcing_note:"We estimate that completing the defined scope of work requires one dedicated team member. During the first few weeks, senior team members will also help smooth and streamline processes; fees for their time are not included."
   },
   scope:[
-    [1, "Processing NDIS Claim", "Agency-managed participants", "a", "Generate claim file from FlowLogic for agency-managed participants", "Weekly"],
-    [1, "Processing NDIS Claim", "Agency-managed participants", "b", "Create invoices in Xero for agency-managed participants", ""],
-    [1, "Processing NDIS Claim", "Agency-managed participants", "c", "Lodge claim on PRODA Portal & PACE Portal", ""],
-    [1, "Processing NDIS Claim", "Agency-managed participants", "d", "Resolve any errors on PRODA Portal & PACE Portal", ""],
-    [1, "Processing NDIS Claim", "Plan-managed participants", "a", "Generate claim file from FlowLogic for plan-managed participants", "Weekly"],
-    [1, "Processing NDIS Claim", "Plan-managed participants", "b", "Create/sync invoices in Xero based on approved shift", ""],
-    [1, "Processing NDIS Claim", "Plan-managed participants", "c", "Send invoices to plan managers", ""],
-    [1, "Processing NDIS Claim", "Plan-managed participants", "d", "Follow up with plan managers for invoices sent to them and resolve their queries (if any)", ""],
-    [1, "Processing NDIS Claim", "Plan-managed participants", "e", "Resolve any query raised", "Weekly"],
-    [1, "Processing NDIS Claim", "Prepare rent invoices", "a", "Prepare rent invoices based on agreement with participants", "Fortnightly"],
-    [1, "Processing NDIS Claim", "Prepare rent invoices", "b", "Send rent invoices to Guardian or set up rent payment through Centrelink", "Fortnightly"],
-    [1, "Processing NDIS Claim", "Reporting on claim", "a", "Prepare weekly claim report and send to management", "Weekly"],
-    [2, "Processing Payroll (as per SCHADS Award):", "", "a", "Confirm that all timesheets have been approved", "Fortnightly"],
-    [2, "Processing Payroll (as per SCHADS Award):", "", "b", "Process payroll as per SCHADS Award", "Fortnightly"],
-    [2, "Processing Payroll (as per SCHADS Award):", "", "c", "Resolve payroll queries (if any)", "Fortnightly"],
-    [2, "Processing Payroll (as per SCHADS Award):", "", "d", "Coordinate with staff member while resolving their payroll query", "Fortnightly"],
-    [2, "Processing Payroll (as per SCHADS Award):", "", "e", "Process payday superannuation and other required compliances", "Fortnightly"],
-    [3, "Accounts Receivable Management", "", "a", "Reconcile payment received from NDIA and plan managers against invoices", "Daily"],
-    [3, "Accounts Receivable Management", "", "b", "Prepare an aged receivables report, including commentary on exceptions", "Fortnightly"],
-    [3, "Accounts Receivable Management", "", "c", "Aged receivables follow up", "Fortnightly"],
-    [4, "Accounts Payable Management", "", "a", "Record all the invoices received from suppliers", "Weekly"],
-    [4, "Accounts Payable Management", "", "b", "Prepare batch files for all approved invoices and submit ABA files", "Weekly"],
-    [4, "Accounts Payable Management", "", "c", "Coordinate with suppliers to investigate and resolve invoice discrepancies and queries promptly", "Weekly"],
-    [5, "Invoices Mailbox Monitoring", "", "a", "Monitoring and addressing all emails relating to claiming and aged receivables", "Daily"],
-    [5, "Invoices Mailbox Monitoring", "", "b", "Communicating exceptional matters with respective team member", ""],
-    [6, "Reporting", "", "a", "House-by-House Cost versus Claims Report, commencing after three months", "Monthly"],
-    [6, "Reporting", "", "b", "Suggest best practice in industry if gaps are visible", "Ongoing"]
+    [1, "Claiming", "", "a", "Export input data to prepare claim files from FlowLogic", "Fortnightly"],
+    [1, "Claiming", "", "b", "Prepare claim files for NDIA-managed participants", "Fortnightly"],
+    [1, "Claiming", "", "c", "Create invoice files for NDIA-managed participant invoices", "Fortnightly"],
+    [1, "Claiming", "", "d", "Create invoice files for plan-managed participant invoices and send them to plan managers", "Fortnightly"],
+    [1, "Claiming", "", "e", "Submit claims on the PRODA portal", "Fortnightly"],
+    [1, "Claiming", "", "f", "Check the status of claim files on the PRODA portal and resolve errors", "Fortnightly"],
+    [1, "Claiming", "", "g", "Reclaim rejected claims after resolving errors", "Fortnightly"],
+    [1, "Claiming", "", "h", "Address errors on the PRODA portal or respond to plan manager queries", "Fortnightly"],
+    [1, "Claiming", "", "i", "Reconcile payments received from the NDIA and plan managers against invoices", "Daily"],
+    [1, "Claiming", "", "j", "Follow up with plan managers regarding overdue invoices", "Weekly"],
+    [1, "Claiming", "", "k", "Handle the billing mailbox", "Daily"],
+    [1, "Claiming", "", "l", "Review weekly claiming of NDIA-managed and plan-managed participants", "Weekly"],
+    [2, "Accounts Receivable Management", "", "a", "Reconcile payments received from the NDIA and plan managers against invoices", "Daily"],
+    [2, "Accounts Receivable Management", "", "b", "Prepare an aged receivables report, including commentary on exceptions", "Fortnightly"],
+    [2, "Accounts Receivable Management", "", "c", "Aged receivables follow-up", "Fortnightly"],
+    [3, "Accounts Payable and Budgetly Card Management", "", "a", "Record all invoices received from suppliers", "Weekly"],
+    [3, "Accounts Payable and Budgetly Card Management", "", "b", "Prepare batch files for all approved invoices and submit ABA files", "Weekly"],
+    [3, "Accounts Payable and Budgetly Card Management", "", "c", "Reconcile bank feeds", "Weekly"],
+    [3, "Accounts Payable and Budgetly Card Management", "", "d", "Record expenses incurred on the Budgetly card", "Weekly"],
+    [4, "Payroll", "", "a", "Confirm that all timesheets have been approved", "Fortnightly"],
+    [4, "Payroll", "", "b", "Process payroll as per the SCHADS Award", "Fortnightly"],
+    [4, "Payroll", "", "c", "Resolve payroll queries (if any)", "Fortnightly"],
+    [4, "Payroll", "", "d", "Process superannuation", "Fortnightly"],
+    [4, "Payroll", "", "e", "Submit Single Touch Payroll (STP) reports for each payroll cycle", "Fortnightly"],
+    [4, "Payroll", "", "f", "Submit the Single Touch Payroll (STP) report for the respective year", "Yearly"],
+    [4, "Payroll", "", "g", "Review questions raised by team members related to payroll", "Fortnightly"],
+    [4, "Payroll", "", "h", "Answer any queries or emails received related to Fair Work", "As required"],
+    [5, "Finance Report", "", "a", "General ledger review", "Monthly"],
+    [5, "Finance Report", "", "b", "Post month-end journal entries", "Monthly"],
+    [5, "Finance Report", "", "c", "Prepare variance reports comparing past periods", "Monthly"],
+    [5, "Finance Report", "", "d", "Prepare the Payroll versus Claiming Report", "Monthly"],
+    [5, "Finance Report", "", "e", "Finalise the finance report with comments on significant variances", "Monthly"],
+    [5, "Finance Report", "", "f", "Prepare various charts for management analysis", "Monthly"],
+    [5, "Finance Report", "", "g", "Prepare dashboard reports", "Monthly"],
+    [5, "Finance Report", "", "h", "Analyse the finance report and write comments on major variances", "Monthly"],
+    [6, "Cost versus Claims Report", "", "a", "Download timesheets and reports from the rostering software", "Fortnightly"],
+    [6, "Cost versus Claims Report", "", "b", "Determine payroll expenses for each participant over the fortnight", "Fortnightly"],
+    [6, "Cost versus Claims Report", "", "c", "Compute the claim amount for each participant during the same period", "Fortnightly"],
+    [6, "Cost versus Claims Report", "", "d", "Analyse the cost and claim differences", "Fortnightly"],
+    [6, "Cost versus Claims Report", "", "e", "Create charts to visualise the data", "Fortnightly"],
+    [6, "Cost versus Claims Report", "", "f", "Review the Cost versus Claims Report and suggest measures to bring costs down", "Fortnightly"],
+    [7, "Assist in the New Participant Onboarding Review Process", "", "a", "Review the NDIS-approved plan and Roster of Care", "As required"],
+    [7, "Assist in the New Participant Onboarding Review Process", "", "b", "Review service agreements and Schedule of Supports (SOS)", "As required"],
+    [8, "Submit Long Service Leave Returns", "", "", "", "Quarterly"],
+    [9, "Assist the Team with Various Tasks, Including:", "", "a", "Prepare annual budgets and financial forecasts", "Yearly"],
+    [9, "Assist the Team with Various Tasks, Including:", "", "b", "Prepare fortnightly and monthly cashflow forecasts", "Fortnightly"],
+    [9, "Assist the Team with Various Tasks, Including:", "", "c", "Analyse support worker costs against NDIS claims and revenue", "Fortnightly"],
+    [9, "Assist the Team with Various Tasks, Including:", "", "d", "Prepare workings for lodgement of the Business Activity Statement (BAS)", "Quarterly"],
+    [9, "Assist the Team with Various Tasks, Including:", "", "e", "Prepare other required reports", "As required"],
+    [9, "Assist the Team with Various Tasks, Including:", "", "f", "Guide the team on new work and review it before finalising", "As required"],
+    [10, "Invoices Mailbox Monitoring", "", "a", "Monitor and address all emails relating to claiming and aged receivables", "Daily"],
+    [10, "Invoices Mailbox Monitoring", "", "b", "Communicate exceptional matters to the respective team member", "Daily"]
   ].map(([sec,title,sub,item,text,freq])=>({sec,title,sub,item,text,freq})),
   fees:[{table:"For the First Six Fortnights",sr:"1",particulars:"Dedicated Team Member",hours:"16",hours_note:"(Estimated)",rate:"25",week:"",fortnight:""}]
 };
 
 const $=id=>document.getElementById(id);
 const FIELDS=["legal_name","short_name","contact_names","contact_title","address","ref_no","date","services_title","subject","systems","commencement","resourcing_note"];
-const KEY="pnrc_proposals_v1", CUR="pnrc_current_v3";
+const KEY="pnrc_proposals_v1", CUR="pnrc_current_v4";
 const clone=o=>JSON.parse(JSON.stringify(o));
 const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));

@@ -12,7 +12,9 @@ function buildScope(rows){
   for (const r of rows){
     const sec=String(r.sec??"").trim(), sub=String(r.sub??"").trim();
     if (!sec && !r.text) continue;
-    if (sec!==cs){ if(cs!==null) out.push({k:"gap"}); out.push({k:"sec",no:sec,text:r.title}); cs=sec; cb=sub; if(sub) out.push({k:"sub",text:sub}); }
+    if (sec!==cs){ if(cs!==null) out.push({k:"gap"}); out.push({k:"sec",no:sec,text:r.title,freq:""}); cs=sec; cb=sub; if(sub) out.push({k:"sub",text:sub}); }
+    // a section with no items (e.g. "Submit Long Service Leave Returns") carries its own frequency
+    if (!String(r.text??"").trim() && !String(r.item??"").trim()){ for(let k=out.length-1;k>=0;k--){ if(out[k].k==="sec"){ out[k].freq=String(r.freq??"").trim(); break; } } continue; }
     else if (sub!==cb){ out.push({k:"gap"}); if(sub) out.push({k:"sub",text:sub}); cb=sub; }
     const fq=String(r.freq??"").trim();
     const prev=out[out.length-1];
@@ -25,7 +27,7 @@ function buildScope(rows){
 function scopeHTML(rows){
   return rows.map(r=>{
     if(r.k==="gap") return '<tr class="gap"><td></td><td></td><td></td><td></td></tr>';
-    if(r.k==="sec") return `<tr class="sec"><td class="sr">${e(r.no)}</td><td class="it"></td><td class="pa">${e(r.text)}</td><td class="fq"></td></tr>`;
+    if(r.k==="sec") return `<tr class="sec"><td class="sr">${e(r.no)}</td><td class="it"></td><td class="pa">${e(r.text)}</td><td class="fq">${e(r.freq||"")}</td></tr>`;
     if(r.k==="sub") return `<tr class="sub"><td class="sr"></td><td class="it"></td><td class="pa">${e(r.text)}</td><td class="fq"></td></tr>`;
     return `<tr><td class="sr"></td><td class="it">${e(r.item)}</td><td class="pa">${e(r.text)}</td>${r.span>0?`<td class="fq" rowspan="${r.span}">${e(r.freq)}</td>`:""}</tr>`;
   }).join("");
@@ -208,7 +210,7 @@ ${TOC.map(([n,tt])=>`<tr><td class="n">${n}</td><td class="t">${e(tt)}<span clas
   <div class="kicker">Section 04</div>
   <h2>Scope of Work</h2>
   <table class="scope"><colgroup><col class="c1"><col class="c2"><col class="c3"><col class="c4"></colgroup>
-    <thead><tr><th colspan="2">Sr.<br>No.</th><th>Particulars</th><th>Frequency</th></tr></thead>
+    <thead><tr><th colspan="2">Sr.<br>No.</th><th>Roles and Responsibilities</th><th>Frequency</th></tr></thead>
     <tbody>
 ${scopeHTML(scopeRows)}
     </tbody>
@@ -224,12 +226,14 @@ ${scopeHTML(scopeRows)}
 
 <!-- ============ 05 FEES ============ -->
 <div class="section flow wide" id="sec-05">
+  <div class="keep">
   <div class="kicker">Section 05</div>
   <h2>Fees &amp; Invoice Terms</h2>
   <p class="fees-intro">We propose to charge <span class="ul">fortnightly </span>to complete all tasks as outlined in the defined scope of work, as set out below.</p>
 ${feeHTML(feeTables)}
+  </div>
 
-  <div class="ct newpage">
+  <div class="ct">
   <div class="ct-title">COMMERCIAL TERMS</div>
   <p>The proposed commercial structure is designed to provide ${e(c.short_name)} with a <strong>predictable and transparent managed services cost base</strong>, while allowing the service model to evolve in line with organisational growth, workload and performance requirements.</p>
   <ul>
@@ -248,7 +252,7 @@ ${feeHTML(feeTables)}
   <p class="crp-text">The objective of the commercial model is to maintain an appropriate alignment between <strong>service capacity, organisational requirements, performance and commercial value</strong>.</p>
   </div>
   <span id="end-05"></span>
-  <div class="ct newpage"><p>Accordingly, the engagement will be reviewed periodically to ensure that the resources and service model remain appropriate for ${e(c.short_poss)} evolving requirements, while providing PNRC with a sustainable basis to continue delivering a high-quality managed finance function.</p></div>
+  <div class="ct"><p>Accordingly, the engagement will be reviewed periodically to ensure that the resources and service model remain appropriate for ${e(c.short_poss)} evolving requirements, while providing PNRC with a sustainable basis to continue delivering a high-quality managed finance function.</p></div>
 </div>
 
 <!-- ============ 06 TERMS & CONDITIONS ============ -->
@@ -272,7 +276,7 @@ ${feeHTML(feeTables)}
   <p style="margin-bottom:0">Invoices are payable within <strong>seven days</strong> of issue.</p>
   <p>Where an invoice remains outstanding beyond the applicable payment period, PNRC may apply interest at a rate of <strong>10% per annum</strong> on overdue amounts and, where appropriate, suspend or reduce services until outstanding amounts are brought up to date.</p>
   <p>Any suspension of services will not affect the client's obligation to pay fees for services already delivered.</p>
-  <h4 class="newpage" style="margin-top:0; margin-bottom:0">4. Resource Allocation &amp; Service Performance</h4>
+  <h4>4. Resource Allocation &amp; Service Performance</h4>
   <p>PNRC will manage the allocation of its resources to support efficient delivery of the agreed services.</p>
   <p>The service model is designed around <strong>capacity, accountability, service quality and continuous improvement</strong>, rather than a rigid allocation of individual tasks.</p>
   <p>PNRC will monitor the operational requirements of the engagement and may adjust internal resource allocation where reasonably required to maintain service continuity and performance.</p>
@@ -290,7 +294,7 @@ ${feeHTML(feeTables)}
   <p>To the maximum extent permitted by law, PNRC's aggregate liability arising from or in connection with the engagement will be limited to the total fees paid by ${e(c.short_name)} to PNRC during the <strong>12 months preceding the event giving rise to the claim</strong>.</p>
   <p>PNRC will not be liable for indirect, consequential, special or exemplary loss, including loss of profits, revenue, business opportunity, goodwill or data, except to the extent such limitation is prohibited by law.</p>
   <p>Nothing in these terms is intended to exclude or limit any liability that cannot lawfully be excluded or limited.</p>
-  <h4 class="newpage gaptop">8. Intellectual Property</h4>
+  <h4>8. Intellectual Property</h4>
   <p style="margin-bottom:0">${e(c.short_name)} retains ownership of all information, records, data and materials provided to PNRC.</p>
   <p>Subject to full payment of all applicable fees, deliverables specifically developed for ${e(c.short_name)} as part of the engagement will belong to the client.</p>
   <p>PNRC retains ownership of its pre-existing intellectual property, methodologies, processes, systems, know-how, templates, frameworks and generic tools developed or used in delivering the services.</p>
@@ -310,7 +314,7 @@ ${feeHTML(feeTables)}
   <p>Certificates of Currency and relevant policy information can be provided upon request, subject to applicable confidentiality requirements.</p>
   <h4>11. Dispute Resolution</h4>
   <p>The parties will seek to resolve any dispute promptly and commercially through good-faith discussions between appropriate representatives.</p>
-  <p class="newpage" style="margin-bottom:0">Where a matter cannot be resolved through negotiation, the parties will consider mediation with an independent mediator mutually agreed by the parties before commencing formal proceedings, except where urgent legal or protective action is required.</p>
+  <p>Where a matter cannot be resolved through negotiation, the parties will consider mediation with an independent mediator mutually agreed by the parties before commencing formal proceedings, except where urgent legal or protective action is required.</p>
   <h4>12. Force Majeure</h4>
   <p>Neither party will be liable for delay or failure to perform its obligations to the extent caused by circumstances beyond its reasonable control.</p>
   <p>Such circumstances may include natural disasters, government action, significant technology or system failures, cyber incidents, telecommunications disruptions, pandemics or other events materially affecting the ability to perform the services.</p>
@@ -326,7 +330,7 @@ ${feeHTML(feeTables)}
   <p>PNRC does not independently verify the completeness or accuracy of all information provided unless such verification is expressly included within the agreed scope.</p>
   <p>Where material inconsistencies, historical issues or data-quality concerns are identified, PNRC will bring these to management's attention.</p>
   <p>Any substantial remediation, reconstruction, historical reconciliation or rectification work will be assessed separately and may be subject to additional fees.</p>
-  <h4 class="newpage gaptop">15. Continuous Improvement &amp; Review</h4>
+  <h4>15. Continuous Improvement &amp; Review</h4>
   <p style="margin-bottom:0">The managed services model is intended to evolve with ${e(c.short_name)}.</p>
   <p>PNRC and management may periodically review:</p>
   <ul>
