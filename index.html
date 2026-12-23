@@ -69,7 +69,7 @@ body:not(.eng) .t-eng{display:none!important}
 <header>
   <img src="assets/logo.png" alt="PNRC">
   <h1>Proposal Generator</h1>
-  <select id="tpl" aria-label="Proposal template" title="Choose which proposal format to make"><option value="pnrc">PNRC Proposal – Classic</option><option value="modern">PNRC Proposal – Modern</option><option value="detailed">PNRC Proposal – Detailed</option><option value="eng">Engagement Proposal</option></select>
+  <select id="tpl" aria-label="Proposal template" title="Choose which proposal format to make"><option value="pnrc">PNRC Proposal – Classic</option><option value="modern">PNRC Proposal – Modern</option><option value="detailed">PNRC Proposal – Detailed</option></select>
   <select id="saved" aria-label="Saved proposals"></select>
   <button class="btn ghost" id="bNew">New</button>
   <button class="btn ghost" id="bSample" title="Load the Koiop Connect sample proposal">Sample</button>
@@ -308,7 +308,7 @@ function fillForm(){
   FIELDS.forEach(f=>{$(f).value=state.client[f]??""});
   if(!Array.isArray(state.timeline)) state.timeline=[];
   if(!state.eng) state.eng=clone(KOIOP.eng);
-  if(!state.template) state.template="pnrc";
+  if(!state.template||state.template==="eng") state.template="pnrc";
   EF.forEach(f=>{$("e_"+f).value=state.eng[f]??""});
   $("tpl").value=state.template; document.body.classList.toggle("eng",state.template==="eng");
   renderScope(); renderFees(); renderTl();
