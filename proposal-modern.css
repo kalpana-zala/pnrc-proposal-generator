@@ -1,0 +1,148 @@
+/* PNRC Proposal – "Modern" design. Same content as the classic proposal, new look.
+   Loaded after proposal.css and overrides it. Designed and developed by Kalpana Zala */
+
+:root { --navy: #0b2545; --sky: #1aa0dc; --sky-d: #1e7fc7; --tint: #eef6fb; --line: #dbe5ee; --ink: #26313b; --mute: #6b7783; }
+
+@page {
+  margin: 72pt 56pt 62pt 56pt;
+  @top-left { content: element(hdr); width: 100%; vertical-align: bottom; padding-bottom: 14pt; }
+  @bottom-left  { content: "PNRC Pty Ltd  ·  Confidential Proposal"; width: 300pt; vertical-align: middle; padding-top: 0;
+                  font-family: "Calibri", "PNRCFallback", sans-serif; font-size: 8pt; color: #6b7783; letter-spacing: 0.3pt; }
+  @bottom-right { content: counter(page) " / " counter(pages); width: 120pt; vertical-align: middle; padding: 0; text-align: right;
+                  font-family: "Calibri", "PNRCFallback", sans-serif; font-weight: 700; font-size: 9pt; color: #0b2545; }
+}
+@page wide { margin-right: 56pt; @bottom-right { padding-right: 0; width: 120pt; } }
+.pagedjs_page:not(.pagedjs_cover_page):not(.pagedjs_back_page) .pagedjs_margin-bottom { border-top: 0; }
+.pagedjs_page:not(.pagedjs_cover_page):not(.pagedjs_back_page) .pagedjs_margin-top::before {
+  content: ""; position: absolute; left: 0; top: 0; width: 100%; height: 6pt; background: linear-gradient(90deg, #0b2545 0 70%, #1aa0dc 70% 100%); }
+.pagedjs_margin-top { position: relative; }
+
+html { font-family: "Calibri", "PNRCFallback", sans-serif; font-weight: 400; font-size: 10.5pt; line-height: 15pt; color: var(--ink); }
+p { margin: 0 0 10pt 0; }
+strong { font-weight: 700; color: var(--navy); }
+ul li::before { content: ""; top: 6pt; left: -14pt; width: 5pt; height: 5pt; border-radius: 50%; background: var(--sky); }
+ul { padding-left: 24pt; }
+ul.circle li::before { content: ""; background: none; border: 1pt solid var(--sky); width: 4pt; height: 4pt; }
+
+/* header */
+.hdr { font-size: 8pt; color: var(--mute); border-bottom: 0; padding: 0; margin: 0; letter-spacing: 0.3pt; }
+.hdr .brand { display: inline-block; background: var(--navy); color: #fff; padding: 1.5pt 6pt; border-radius: 2pt; letter-spacing: 1pt; }
+.pagedjs_wide_page .hdr { padding-right: 0; }
+
+/* section headings */
+.kicker { display: inline-block; font-size: 8pt; line-height: 10pt; font-weight: 700; color: var(--sky-d); background: var(--tint); padding: 3pt 8pt; border-radius: 10pt; letter-spacing: 1.6pt; }
+h2 { font-weight: 300; font-size: 24pt; line-height: 28pt; color: var(--navy); border-bottom: 0; padding-bottom: 0; margin: 8pt 0 20pt 0; position: relative; }
+h2::after { content: ""; display: block; width: 46pt; height: 3pt; background: var(--sky); margin-top: 9pt; border-radius: 2pt; }
+.lead { font-style: normal; font-size: 13pt; line-height: 17pt; color: var(--sky-d); margin-bottom: 14pt; }
+
+.callout { background: var(--tint); border: 0; border-left: 4pt solid var(--sky); border-radius: 0 6pt 6pt 0; padding: 12pt 16pt 12pt 16pt; }
+.callout .title { font-weight: 700; color: var(--navy); font-size: 11pt; margin-bottom: 4pt; }
+.callout p { font-size: 10.2pt; line-height: 14.5pt; color: var(--ink); }
+
+/* cover – white page with a navy side panel */
+.cover { background: #fff; }
+.cover .band { left: 0; top: 0; width: 200pt; height: 841.9pt; background: var(--navy); }
+.cover .band::after { content: ""; position: absolute; left: 200pt; top: 0; width: 8pt; height: 841.9pt; background: var(--sky); }
+.cover .logo { left: 62pt; top: 62pt; width: 76pt; height: auto; }
+.cover .eyebrow { left: 244pt; top: 250pt; color: var(--sky-d); font-weight: 700; font-size: 9.5pt; letter-spacing: 3pt; }
+.cover h1 { left: 244pt; top: 272pt; width: 310pt; white-space: normal; color: var(--navy); font-weight: 300; font-size: 30pt; line-height: 36pt; }
+.cover h1::after { content: ""; display: block; width: 60pt; height: 4pt; background: var(--sky); margin-top: 18pt; border-radius: 2pt; }
+.cover .vline { display: none; }
+.cover .lab { color: var(--sky-d); font-weight: 700; font-size: 8pt; letter-spacing: 2pt; }
+.cover .val { color: var(--navy); font-size: 13pt; line-height: 17pt; white-space: normal; width: 300pt; }
+.cover .l2 { left: 244pt; top: 470pt; } .cover .v2 { left: 244pt; top: 486pt; font-size: 16pt; line-height: 20pt; }
+.cover .l1 { left: 30pt; top: 700pt; color: #7fc4ec; } .cover .v1 { left: 30pt; top: 716pt; color: #fff; }
+.cover .foot { left: 244pt; width: 300pt; top: 700pt; text-align: left; color: var(--mute); font-size: 9pt; line-height: 15pt; }
+.cover .foot .gap { display: block; width: 0; height: 0; }
+.cover .foot .pc { display: inline-block; margin-top: 6pt; font-size: 7.5pt; font-weight: 700; letter-spacing: 1.6pt; text-transform: uppercase; color: var(--sky-d); }
+
+/* contents */
+.toc-title { font-size: 26pt; line-height: 30pt; margin: 8pt 0 22pt 0; }
+.toc { width: 100%; }
+.toc tr { height: 30pt; }
+.toc td { height: 30pt; line-height: 30pt; font-size: 11.5pt; border-bottom: 0.5pt solid var(--line); }
+.toc col.cn { width: 34pt; } .toc col.cp { width: 60pt; }
+.toc td.n { width: 34pt; font-weight: 700; color: var(--sky); }
+.toc td.t { text-transform: none; }
+.toc td.t .dots { display: none; }
+.toc td.p { font-weight: 700; color: var(--navy); }
+.toc-foot { border-top: 0; margin-top: 26pt; padding: 10pt 14pt; background: var(--tint); border-radius: 6pt; color: var(--navy); }
+
+/* letter */
+.ref { color: var(--mute); }
+.addr { border-left: 3pt solid var(--sky); padding-left: 10pt; margin-bottom: 4pt; }
+.addr p { line-height: 15pt; }
+.subject { font-weight: 700; color: var(--navy); }
+.sig .nm { font-weight: 700; }
+
+/* approach / team */
+#sec-02 > p:not(.lead), #sec-02 .pillars li { font-size: 10.8pt; line-height: 15.5pt; color: var(--ink); }
+.pillars li { background: #fff; border: 0.6pt solid var(--line); border-radius: 6pt; padding: 9pt 12pt 9pt 14pt; margin-bottom: 9pt; break-inside: avoid; }
+.pillars li::before { display: none; }
+.pillars { padding-left: 0; }
+.pillars .pt { font-weight: 700; color: var(--navy); }
+.team { padding-left: 0; }
+.team h3 { font-weight: 700; font-size: 12.5pt; color: var(--navy); }
+.team p, .team ul li { color: var(--ink); }
+
+/* scope table */
+table.scope { width: 100%; font-size: 10.2pt; line-height: 13.6pt; color: var(--ink); }
+table.scope col.c1 { width: 24pt; } table.scope col.c2 { width: 22pt; } table.scope col.c3 { width: auto; } table.scope col.c4 { width: 72pt; }
+table.scope td.sr { width: 24pt; } table.scope td.it { width: 22pt; } table.scope td.pa { width: auto; } table.scope td.fq { width: 72pt; }
+table.scope th { background: var(--navy); border: 0; height: 26pt; font-size: 10pt; }
+table.scope td { border: 0; border-bottom: 0.5pt solid var(--line); padding: 3pt 6pt; height: 18pt; }
+table.scope tr.sec td { background: var(--tint); color: var(--navy); border-bottom: 0.5pt solid #c9dceb; }
+table.scope tr.sec td.sr { color: var(--sky-d); }
+table.scope tr.gap td { border: 0; height: 4pt; padding: 0; }
+table.scope td.fq { color: var(--sky-d); font-size: 9.5pt; }
+.divider { border-top: 0.6pt solid var(--line); }
+
+/* fees */
+table.fees, table.tl { width: 100%; margin: 0; }
+table.fees caption { background: var(--navy); border: 0; border-radius: 6pt 6pt 0 0; font-weight: 700; padding: 6pt 10pt 0 10pt; }
+table.fees th, table.tl th { background: var(--tint); color: var(--navy); font-weight: 700; font-size: 9.5pt; border: 0; border-bottom: 0.6pt solid #c9dceb; }
+table.fees td, table.tl td { border: 0; border-bottom: 0.5pt solid var(--line); font-size: 10pt; }
+table.fees td .hn { font-size: 9pt; color: var(--mute); }
+table.tl th { text-align: left; }
+.ct-title { font-weight: 700; font-size: 12pt; color: var(--navy); letter-spacing: 1pt; margin-top: 26pt; }
+.ct p, .ct ul li { color: var(--ink); }
+
+/* terms */
+.tc-title { font-weight: 300; font-size: 24pt; line-height: 28pt; color: var(--navy); text-transform: none; }
+.tc h4 { font-weight: 700; font-size: 11.5pt; color: var(--navy); margin: 4pt 0 6pt 0; padding-left: 9pt; border-left: 3pt solid var(--sky); }
+.tc p { font-size: 10.5pt; line-height: 15pt; color: var(--ink); margin: 0 0 10pt 0; }
+.tc p.blk { color: var(--ink); }
+.tc ul li { font-size: 10.5pt; line-height: 15pt; color: var(--ink); }
+.tc .gaptop { margin-top: 0; }
+
+/* acceptance */
+.accept p { font-size: 10.8pt; line-height: 15.5pt; color: var(--ink); }
+.sign-grid { width: 100%; border-collapse: separate; border-spacing: 12pt 0; margin-left: -12pt; }
+.sign-grid td.a, .sign-grid td.b { background: var(--tint); border-radius: 6pt; padding: 12pt 14pt; width: 50%; }
+.sign-grid .org { font-weight: 700; }
+
+/* back page */
+.back { background: var(--navy); }
+.back::after { content: ""; position: absolute; left: 0; bottom: 0; width: 100%; height: 10pt; background: var(--sky); }
+.back .kick, .back .lbl { color: #7fc4ec; }
+
+/* fit: tighter rhythm so sections keep the classic page count */
+html { line-height: 14pt; }
+p { margin-bottom: 8.5pt; }
+#sec-01 ul { margin: 6pt 0 8pt 0; }
+#sec-01 ul li { line-height: 13.5pt; }
+.sig img { margin-top: 2pt; }
+#sec-02 > p:not(.lead), #sec-02 .pillars li { line-height: 14.2pt; }
+.pillars li { padding: 7pt 12pt; margin-bottom: 7pt; }
+.team h3 { margin: 12pt 0 6pt 0; }
+.team ul { margin: 6pt 0 8pt 0; }
+.team ul li { line-height: 13.5pt; }
+.callout { padding: 10pt 14pt; }
+.tc p, .tc ul li { line-height: 14pt; }
+.accept p { line-height: 14.2pt; }
+/* certificates sized for the modern margins */
+img.cert-slot.cert-first { height: 560pt; width: auto; } img.cert-slot.cert-next { height: 620pt; width: auto; }
+#sec-02 > p:not(.lead), #sec-02 .pillars li { font-size: 10.4pt; line-height: 13.6pt; }
+#sec-02 .callout { margin-bottom: 16pt; }
+#sec-02 .pillars li { padding: 6pt 11pt; margin-bottom: 6pt; }
+.ct .crp { break-after: avoid; }

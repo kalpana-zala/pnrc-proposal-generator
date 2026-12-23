@@ -69,7 +69,7 @@ body:not(.eng) .t-eng{display:none!important}
 <header>
   <img src="assets/logo.png" alt="PNRC">
   <h1>Proposal Generator</h1>
-  <select id="tpl" aria-label="Proposal template" title="Choose which proposal format to make"><option value="pnrc">PNRC Proposal</option><option value="eng">Engagement Proposal</option></select>
+  <select id="tpl" aria-label="Proposal template" title="Choose which proposal format to make"><option value="pnrc">PNRC Proposal – Classic</option><option value="modern">PNRC Proposal – Modern</option><option value="eng">Engagement Proposal</option></select>
   <select id="saved" aria-label="Saved proposals"></select>
   <button class="btn ghost" id="bNew">New</button>
   <button class="btn ghost" id="bSample" title="Load the Koiop Connect sample proposal">Sample</button>
@@ -369,7 +369,7 @@ function refreshSaved(){
   const s=allSaved(), ids=Object.keys(s).sort((a,b)=>(s[b].updated||0)-(s[a].updated||0));
   $("saved").innerHTML=`<option value="">— Saved proposals (${ids.length}) —</option>`+ids.map(id=>`<option value="${esc(id)}" ${id===currentId?"selected":""}>${esc(s[id].name)}</option>`).join("");
 }
-function nameOf(){const c=state.client;return `${state.template==="eng"?"[Engagement] ":""}${c.short_name||c.legal_name||"Untitled"}${c.ref_no&&state.template!=="eng"?" · "+c.ref_no:""}`}
+function nameOf(){const c=state.client;return `${state.template==="eng"?"[Engagement] ":state.template==="modern"?"[Modern] ":""}${c.short_name||c.legal_name||"Untitled"}${c.ref_no&&state.template!=="eng"?" · "+c.ref_no:""}`}
 $("bSave").onclick=()=>{readForm(); const s=allSaved(); currentId=currentId||("p"+Date.now()); s[currentId]={name:nameOf(),data:clone(state),updated:Date.now()}; store.set(KEY,s); store.set(CUR+"_id",currentId); refreshSaved(); flash("Saved in this browser");};
 $("saved").onchange=()=>{const id=$("saved").value; if(!id) return; const s=allSaved(); state=clone(s[id].data); currentId=id; store.set(CUR+"_id",id); fillForm(); changed(true);};
 $("bDel").onclick=()=>{if(!currentId) return flash("Nothing selected to delete"); const s=allSaved(); const n=s[currentId]?.name; delete s[currentId]; store.set(KEY,s); currentId=null; store.set(CUR+"_id",null); refreshSaved(); flash(`Deleted “${n||""}”`);};
@@ -399,7 +399,7 @@ function render(){
   const isEng=state.template==="eng";
   const body=isEng?window.buildEngagementBody(state):window.buildProposalBody(state);
   const doc=`<!DOCTYPE html><html spellcheck="false"><head><meta charset="utf-8"><base href="${base}"><title>${esc(fileName())}</title>
-<link rel="stylesheet" href="${isEng?"engagement.css":"proposal.css"}">
+<link rel="stylesheet" href="${isEng?"engagement.css":"proposal.css"}">${state.template==="modern"?'<link rel="stylesheet" href="proposal-modern.css">':""}
 <style data-pagedjs-ignore>@media screen{html{background:#e9eef4}body{margin:0}.pagedjs_pages{zoom:var(--z,1);padding:18px 0}.pagedjs_page{background:#fff;margin:0 auto 18px;box-shadow:0 2px 14px #0b254526}}</style>
 <script>window.PagedConfig={auto:true,after:function(flow){try{
   var pg=function(id){var el=document.getElementById(id);if(!el)return null;var p=el.closest('.pagedjs_page');return p?+p.dataset.pageNumber:null};
