@@ -33,6 +33,9 @@ b, strong { font-weight: 700; }
 .cv-for { top: 47pt; font-family: "Calibri", "PNRCFallback", sans-serif; font-size: 22pt; line-height: 26pt; color: #4471c4; }
 .cv-rule { top: 220pt; border-top: 1pt solid #4471c4; left: -2pt !important; }
 .cv-name { top: 223pt; font-family: "Times New Roman", "Liberation Serif", Times, serif; font-size: 36pt; line-height: 41pt; color: #4471c4; }
+.cv-orn { top: 149pt; }
+.cv-orn img { height: 60pt; width: auto; }
+.cv-name img.orn-b { display: block; height: 37pt; width: auto; margin: 22pt auto 0 auto; }
 .cv-date { top: 469pt; font-family: Arial, sans-serif; font-size: 12pt; line-height: 14pt; color: #3e3c39; }
 .cv-copy { top: 645pt; font-family: Verdana, "DejaVu Sans", sans-serif; font-size: 10pt; line-height: 12pt; color: #555; }
 

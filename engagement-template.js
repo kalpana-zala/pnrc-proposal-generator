@@ -36,8 +36,9 @@ window.buildEngagementBody = function(data){
   <div class="logo-run"><img src="assets/logo.png" alt="PNRC"></div>
   <div class="ftr-run"><div class="bar">${e(copy)}</div></div>
   <div class="cv-for">Proposal for</div>
+  <div class="cv-orn"><img src="assets/flourish-top.svg" alt=""></div>
   <div class="cv-rule"></div>
-  <div class="cv-name">${C}${abnCover ? `<br>${abnCover}` : ""}</div>
+  <div class="cv-name">${C}${abnCover ? `<br>${abnCover}` : ""}<img class="orn-b" src="assets/flourish-bottom.svg" alt=""></div>
   <div class="cv-date">Effective Date: ${dt.us}</div>
   <div class="cv-copy">${e(copy)}</div>
 </div>
