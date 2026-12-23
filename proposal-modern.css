@@ -146,3 +146,24 @@ img.cert-slot.cert-first { height: 560pt; width: auto; } img.cert-slot.cert-next
 #sec-02 .callout { margin-bottom: 16pt; }
 #sec-02 .pillars li { padding: 6pt 11pt; margin-bottom: 6pt; }
 .ct .crp { break-after: avoid; }
+
+/* ---------- Proposal at a Glance (executive summary) ---------- */
+.glance .g-intro { font-size: 11.5pt; line-height: 16pt; color: var(--ink); margin-bottom: 18pt; }
+.g-stats { display: flex; gap: 10pt; margin-bottom: 18pt; }
+.g-stat { flex: 1; background: var(--navy); color: #fff; border-radius: 8pt; padding: 12pt 12pt 11pt; border-bottom: 4pt solid var(--sky); }
+.g-v { font-size: 15pt; line-height: 18pt; font-weight: 700; }
+.g-l { font-size: 8pt; line-height: 10pt; color: #a9cfe8; letter-spacing: 1pt; text-transform: uppercase; margin-top: 4pt; }
+.g-cols { display: flex; gap: 12pt; margin-bottom: 16pt; }
+.g-box { flex: 1; border: 0.6pt solid var(--line); border-radius: 8pt; padding: 12pt 14pt; }
+.g-h { font-size: 8.5pt; font-weight: 700; color: var(--sky-d); letter-spacing: 1.6pt; text-transform: uppercase; margin-bottom: 8pt; }
+ol.g-areas { margin: 0; padding-left: 18pt; font-size: 10.2pt; line-height: 15pt; color: var(--navy); }
+ol.g-areas li::before { display: none; }
+ol.g-areas li::marker { color: var(--sky); font-weight: 700; }
+.g-why { margin-bottom: 9pt; padding-left: 10pt; border-left: 3pt solid var(--sky); }
+.g-why b { display: block; color: var(--navy); font-size: 10.4pt; line-height: 13pt; }
+.g-why span { display: block; font-size: 9.4pt; line-height: 12.5pt; color: var(--mute); }
+.g-next { background: var(--tint); border-radius: 8pt; padding: 12pt 14pt; }
+.g-steps { display: flex; gap: 12pt; }
+.g-steps div { flex: 1; font-size: 10pt; line-height: 13pt; color: var(--navy); display: flex; align-items: center; gap: 8pt; }
+.g-steps span { flex: none; width: 20pt; height: 20pt; border-radius: 50%; background: var(--sky); color: #fff; font-weight: 700; text-align: center; line-height: 20pt; }
+.g-for { margin-top: 14pt; font-size: 8.5pt; color: var(--mute); }

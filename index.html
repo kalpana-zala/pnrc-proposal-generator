@@ -198,6 +198,7 @@ body:not(.eng) .t-eng{display:none!important}
 
 <script src="proposal-template.js"></script>
 <script src="engagement-template.js"></script>
+<script src="modern-extras.js"></script>
 <script>
 {
 const KOIOP = {
@@ -397,7 +398,8 @@ function render(){
   readForm();
   const base=location.href.replace(/[^/]*$/,"");
   const isEng=state.template==="eng";
-  const body=isEng?window.buildEngagementBody(state):window.buildProposalBody(state);
+  let body=isEng?window.buildEngagementBody(state):window.buildProposalBody(state);
+  if(state.template==="modern"&&window.buildGlanceHTML){const mk='<div class="section" id="sec-01">'; const i=body.indexOf(mk); if(i>=0) body=body.slice(0,i)+window.buildGlanceHTML(state)+body.slice(i);}
   const doc=`<!DOCTYPE html><html spellcheck="false"><head><meta charset="utf-8"><base href="${base}"><title>${esc(fileName())}</title>
 <link rel="stylesheet" href="${isEng?"engagement.css":"proposal.css"}">${state.template==="modern"?'<link rel="stylesheet" href="proposal-modern.css">':""}
 <style data-pagedjs-ignore>@media screen{html{background:#e9eef4}body{margin:0}.pagedjs_pages{zoom:var(--z,1);padding:18px 0}.pagedjs_page{background:#fff;margin:0 auto 18px;box-shadow:0 2px 14px #0b254526}}</style>
