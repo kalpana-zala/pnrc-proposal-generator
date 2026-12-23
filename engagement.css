@@ -1,0 +1,87 @@
+/* PNRC engagement proposal – print layout (US Letter). Designed and developed by Kalpana Zala */
+@font-face { font-family: "PNRCFallback"; src: local("Carlito"), url("fonts/Carlito-Regular.ttf") format("truetype"); font-weight: 400; }
+@font-face { font-family: "PNRCFallback"; src: local("Carlito Bold"), url("fonts/Carlito-Bold.ttf") format("truetype"); font-weight: 700; }
+
+@page {
+  size: 612pt 792pt;
+  margin: 112pt 48pt 64pt 51pt;
+  @top-left { content: element(logo); vertical-align: top; padding-top: 34pt; }
+  @bottom-center { content: element(ftr); vertical-align: top; }
+}
+@page cover { @top-left { content: element(logo); } @bottom-center { content: none; } }
+
+html, body { margin: 0; padding: 0; }
+body { font-family: Arial, "Liberation Sans", Helvetica, sans-serif; font-size: 10pt; line-height: 15pt; color: #403d3c; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+p { margin: 0 0 10pt 5pt; text-align: justify; }
+b, strong { font-weight: 700; }
+
+/* running logo + footer bar */
+.logo-run { position: running(logo); }
+.logo-run img { height: 62pt; width: auto; display: block; }
+.ftr-run { position: running(ftr); }
+.ftr-run .bar { position: relative; left: -33pt; width: 577pt; height: 30pt; margin-top: 13pt; background: #4471c4; color: #e8eefa;
+  font-family: Verdana, "DejaVu Sans", sans-serif; font-size: 10pt; line-height: 30pt; text-align: center; }
+
+/* page breaks */
+.pg, .cover { break-before: page; }
+.cover { break-before: auto; page: cover; }
+
+/* cover (positions measured from the reference) */
+@page cover { margin-bottom: 18pt; }
+.cover { text-align: center; position: relative; height: 660pt; }
+.cover > div:not(.logo-run):not(.ftr-run) { position: absolute; left: 0; right: 0; }
+.cv-for { top: 47pt; font-family: "Calibri", "PNRCFallback", sans-serif; font-size: 22pt; line-height: 26pt; color: #4471c4; }
+.cv-rule { top: 220pt; border-top: 1pt solid #4471c4; left: -2pt !important; }
+.cv-name { top: 223pt; font-family: "Times New Roman", "Liberation Serif", Times, serif; font-size: 36pt; line-height: 41pt; color: #4471c4; }
+.cv-date { top: 469pt; font-family: Arial, sans-serif; font-size: 12pt; line-height: 14pt; color: #3e3c39; }
+.cv-copy { top: 645pt; font-family: Verdana, "DejaVu Sans", sans-serif; font-size: 10pt; line-height: 12pt; color: #555; }
+
+/* contents */
+.toc-box { border-top: 2pt solid #4b9ecc; border-left: 0.5pt solid #d0d0d0; border-right: 0.5pt solid #d0d0d0; border-bottom: 0.5pt solid #d0d0d0; width: 508pt; margin-top: 6pt; padding: 0 0 4pt 0; }
+.toc-title { font-weight: 700; font-size: 20pt; line-height: 26pt; color: #4b9ecc; border-bottom: 0.5pt solid #eaeae8; padding: 0 0 2pt 0; }
+.toc-item { display: block; font-weight: 700; font-size: 14pt; line-height: 30pt; color: #4b9ecc; text-decoration: none; }
+
+/* section titles */
+h2.st { font-family: Arial, sans-serif; font-weight: 400; font-size: 16pt; line-height: 20pt; letter-spacing: 1.2pt; color: #4b9ecc; margin: 6pt 0 26pt 0; }
+h2.st.ps { margin-top: 30pt; }
+
+/* service summary */
+.parties { font-family: "Calibri", "PNRCFallback", sans-serif; font-size: 12pt; line-height: 25pt; color: #000; border: 0.5pt solid #f2f2c0; padding: 0 2pt; margin: 0 -2pt 16pt -2pt; }
+.parties .abn { font-size: 14pt; color: #403d3c; }
+.scope-h { font-family: "Calibri", "PNRCFallback", sans-serif; font-weight: 700; font-size: 11pt; line-height: 13pt; color: #000; margin: 0 0 24pt 0; text-align: left; }
+.svc-h { font-family: Arial, sans-serif; font-weight: 700; font-size: 10pt; line-height: 13pt; color: #4471c4; text-decoration: underline; margin: 0 0 14pt -6pt; text-align: left; }
+ul.svc, ul.notes { margin: 0; padding: 0 0 0 36pt; list-style: none; font-family: "Calibri", "PNRCFallback", sans-serif; font-size: 11pt; line-height: 20pt; color: #000; }
+ul.svc li, ul.notes li { position: relative; }
+ul.svc li::before, ul.notes li::before { content: "•"; position: absolute; left: -18pt; }
+.monthly { font-family: "Calibri", "PNRCFallback", sans-serif; font-weight: 700; font-size: 10.6pt; color: #000; margin: 28pt 0 0 18pt; text-align: left; }
+.add-h { font-family: Arial, sans-serif; font-weight: 700; font-size: 10pt; color: #4471c4; text-decoration: underline; margin: -6pt 0 14pt -7pt; text-align: left; }
+ul.notes { padding-left: 29pt; line-height: 21pt; }
+
+/* payment schedule */
+.past { font-family: "Calibri", "PNRCFallback", sans-serif; font-size: 12pt; line-height: 22pt; color: #7e7e7e; margin: 0 0 22pt 0; text-align: left; }
+.past .ico { display: inline-block; width: 12pt; height: 12pt; border: 0.8pt solid #9a9a9a; border-radius: 50%; font-family: Georgia, serif; font-size: 9pt; line-height: 12pt; text-align: center; color: #9a9a9a; margin: 0 9pt 0 7pt; vertical-align: 1pt; }
+table.pay { width: 492pt; border-collapse: collapse; border: 0.75pt solid #000; font-size: 9pt; line-height: 11pt; }
+table.pay td { padding: 0 1pt; border: 0; color: #3e3c39; }
+table.pay tr.r1 td { background: #e8f1f7; height: 21pt; border-bottom: 0.5pt solid #9b9b9b; }
+table.pay tr.r2 td { height: 25pt; border-bottom: 0.5pt solid #9b9b9b; }
+table.pay tr.r3 td { height: 49pt; vertical-align: middle; }
+table.pay .gst { color: #9e9b95; }
+
+/* terms */
+.tc .addr { margin: 0 0 26pt 5pt; line-height: 15pt; }
+.tc .dear { margin-bottom: 25pt; }
+.tc .el { font-family: "Calibri", "PNRCFallback", sans-serif; font-size: 12pt; margin-bottom: 15pt; text-align: left; }
+h3 { font-family: "Calibri Light", "Calibri", "PNRCFallback", sans-serif; font-weight: 300; font-size: 20pt; line-height: 24pt; color: #403d3c; margin: 16pt 0 9pt 0; break-after: avoid; }
+p.tight { margin-bottom: 4pt; }
+ul.dots { margin: 0 0 10pt 5pt; padding: 0 0 0 16pt; }
+ul.dots li { margin: 0; }
+.tc p { orphans: 2; widows: 2; }
+
+/* confirmation */
+.conf h3.first { margin-top: 10pt; }
+.conf .sig { display: block; height: 40pt; width: auto; margin: 14pt 0 6pt 3pt; }
+.conf .who { font-size: 14pt; line-height: 16pt; margin: 0 0 40pt 0; }
+.conf .sign-line { border-bottom: 0.75pt solid #403d3c; width: 220pt; height: 70pt; margin: 0 0 6pt 0; }
+.conf .who.client { margin-bottom: 0; }
+
+@media screen { .pagedjs_page { background: #fff; } }

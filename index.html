@@ -59,6 +59,9 @@ dialog .row{display:flex;gap:8px;justify-content:flex-end;margin-top:12px}
 #edbar input[type=color]{width:34px;height:28px;padding:1px;border:1px solid #c9d3de;border-radius:5px}
 #edbar .note{font-size:11.5px;color:var(--muted)}
 #bEdit.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+#tpl{font-weight:600}
+body.eng .t-pnrc{display:none!important}
+body:not(.eng) .t-eng{display:none!important}
 @media (max-width:1000px){main{grid-template-columns:1fr;overflow:auto}#form{border-right:0}#pv{height:80vh}body{overflow:auto;height:auto}}
 </style>
 </head>
@@ -66,6 +69,7 @@ dialog .row{display:flex;gap:8px;justify-content:flex-end;margin-top:12px}
 <header>
   <img src="assets/logo.png" alt="PNRC">
   <h1>Proposal Generator</h1>
+  <select id="tpl" aria-label="Proposal template" title="Choose which proposal format to make"><option value="pnrc">PNRC Proposal</option><option value="eng">Engagement Proposal</option></select>
   <select id="saved" aria-label="Saved proposals"></select>
   <button class="btn ghost" id="bNew">New</button>
   <button class="btn ghost" id="bSample" title="Load the Koiop Connect sample proposal">Sample</button>
@@ -84,14 +88,33 @@ dialog .row{display:flex;gap:8px;justify-content:flex-end;margin-top:12px}
     <legend>Client details</legend>
     <div class="grid">
       <div class="f"><label for="legal_name">Client legal name</label><input id="legal_name" placeholder="Koiop Connect Services Pty. Ltd."><div class="hint">Used everywhere: cover, page header, letter, team page and acceptance – type it exactly as registered</div></div>
-      <div><label for="short_name">Short name (used in paragraphs)</label><input id="short_name"></div>
+      <div class="t-pnrc"><label for="short_name">Short name (used in paragraphs)</label><input id="short_name"></div>
       <div><label for="contact_title">Contact title</label><input id="contact_title"></div>
       <div class="f"><label for="contact_names">Contact person(s)</label><input id="contact_names"></div>
-      <div class="f"><label for="address">Client address</label><textarea id="address" rows="2"></textarea><div class="hint">One line per address line</div></div>
+      <div class="f t-pnrc"><label for="address">Client address</label><textarea id="address" rows="2"></textarea><div class="hint">One line per address line</div></div>
     </div>
   </fieldset>
 
-  <fieldset>
+  <fieldset class="t-eng">
+    <legend>Engagement proposal</legend>
+    <div class="grid">
+      <div><label for="e_abn">Client ABN</label><input id="e_abn" placeholder="49 626 719 757"></div>
+      <div><label for="e_effective_date">Effective date</label><input id="e_effective_date" type="date"></div>
+      <div><label for="e_salutation">Salutation (Dear …)</label><input id="e_salutation" placeholder="auto: first names of contact person(s)"></div>
+      <div><label for="e_fy">Financial year</label><input id="e_fy" placeholder="2026-27"></div>
+      <div class="f"><label for="e_service_heading">Service type line (blue, underlined)</label><input id="e_service_heading"></div>
+      <div class="f"><label for="e_services">Scope of services</label><textarea id="e_services" rows="7"></textarea><div class="hint">One service per line – each line becomes a bullet. Wrap text in **double stars** for bold</div></div>
+      <div class="f"><label for="e_monthly_line">Invoicing line (bold, under the services)</label><input id="e_monthly_line"></div>
+      <div class="f"><label for="e_notes_heading">Additional conditions heading</label><input id="e_notes_heading"></div>
+      <div class="f"><label for="e_notes">Additional conditions</label><textarea id="e_notes" rows="4"></textarea><div class="hint">One per line. Leave blank to remove that page</div></div>
+      <div class="f"><label for="e_past_note">Payment schedule note (grey, with ⓘ icon)</label><textarea id="e_past_note" rows="2"></textarea><div class="hint">Leave blank to hide</div></div>
+      <div><label for="e_amount">Total amount</label><input id="e_amount" placeholder="$11,000.00"></div>
+      <div><label for="e_gst_text">GST text</label><input id="e_gst_text" placeholder="including GST"></div>
+      <div class="f"><label for="e_billing">Billing basis</label><input id="e_billing" placeholder="Billed on monthly basis."></div>
+    </div>
+  </fieldset>
+
+  <fieldset class="t-pnrc">
     <legend>Proposal</legend>
     <div class="grid">
       <div><label for="ref_no">Ref no.</label><input id="ref_no"></div>
@@ -104,21 +127,21 @@ dialog .row{display:flex;gap:8px;justify-content:flex-end;margin-top:12px}
     </div>
   </fieldset>
 
-  <fieldset>
+  <fieldset class="t-pnrc">
     <legend>Scope of work</legend>
     <div class="edwrap"><table class="ed" id="scopeT"><thead><tr><th style="width:42px">Sec</th><th>Section title</th><th>Sub-heading</th><th style="width:38px">Item</th><th style="width:34%">Particulars</th><th style="width:86px">Frequency</th><th></th></tr></thead><tbody></tbody></table></div>
     <div class="tools"><button class="btn sm" id="addScope">+ Add row</button><button class="btn sm" id="pasteScope">Paste from Excel</button></div>
     <div class="hint">Rows with the same Sec number form one section; a new Sub-heading starts a sub-group. Leave Frequency blank to merge that row into the frequency cell of the row above. A section with no items (leave Item and Particulars blank) shows its frequency on the section row.</div>
   </fieldset>
 
-  <fieldset>
+  <fieldset class="t-pnrc">
     <legend>Fees</legend>
     <div class="edwrap"><table class="ed" id="feeT"><thead><tr><th>Table title</th><th style="width:34px">Sr</th><th>Particulars</th><th style="width:56px">Hours</th><th style="width:84px">Hours note</th><th style="width:56px">Rate $</th><th style="width:64px">Week $</th><th style="width:72px">Fortnight $</th><th></th></tr></thead><tbody></tbody></table></div>
     <div class="tools"><button class="btn sm" id="addFee">+ Add row</button></div>
     <div class="hint">Leave Week / Fortnight blank to calculate Hours × Rate and Week × 2. Rows with the same table title appear in one table.</div>
   </fieldset>
 
-  <fieldset>
+  <fieldset class="t-pnrc">
     <legend>Delivery timeline (below Fees)</legend>
     <div class="grid">
       <div class="f"><label for="timeline_title">Heading</label><input id="timeline_title" placeholder="Delivery Timeline"></div>
@@ -174,6 +197,7 @@ dialog .row{display:flex;gap:8px;justify-content:flex-end;margin-top:12px}
 </dialog>
 
 <script src="proposal-template.js"></script>
+<script src="engagement-template.js"></script>
 <script>
 {
 const KOIOP = {
@@ -243,6 +267,17 @@ const KOIOP = {
     [10, "Invoices Mailbox Monitoring", "", "a", "Monitor and address all emails relating to claiming and aged receivables", "Daily"],
     [10, "Invoices Mailbox Monitoring", "", "b", "Communicate exceptional matters to the respective team member", "Daily"]
   ].map(([sec,title,sub,item,text,freq])=>({sec,title,sub,item,text,freq})),
+  template:"pnrc",
+  eng:{
+    abn:"49 626 719 757", effective_date:"2027-01-01", salutation:"", fy:"2026-27",
+    service_heading:"(Type A) Monthly / Quarterly / Annual Service (to invoice Monthly $10,000 Excluding GST):",
+    services:"Monthly bookkeeping i.e. reviewing and identifying each bank transaction (entries) and classifying same to income head and expenses head.\nWorking for Quarterly / Monthly Business Activity Statements (BAS) LODGEMENT (GST).\nCompany Tax Return (CTR).\nIncome Tax Return (ITR) for two directors.\nTax Planning and year-end adjustments to reduce liability and Account review.\nASIC Renewal Invoice.",
+    monthly_line:"Monthly invoicing of $916.67 with GST for the above service.",
+    notes_heading:"Additional Services and Conditions:",
+    notes:"This pricing does not include the signed financial statements.\nAn interest of 8% will be applicable if the payment is not made within the due date.\nThere will be an annual CPI increase in our fees.",
+    past_note:"The proposal contains services that started in the past and may be subject to billing on acceptance of this proposal.",
+    amount:"$11,000.00", gst_text:"including GST", billing:"Billed on monthly basis."
+  },
   timeline:[
     ["Days 1–10","Cash, payroll, liabilities and financial records","Immediate financial position established"],
     ["Days 11–20","Receivables, claims integrity and revenue recovery","Recoverable revenue and exposures identified"],
@@ -257,7 +292,8 @@ const KOIOP = {
 
 const $=id=>document.getElementById(id);
 const FIELDS=["legal_name","short_name","contact_names","contact_title","address","ref_no","date","services_title","subject","systems","commencement","resourcing_note","timeline_title","timeline_intro"];
-const KEY="pnrc_proposals_v1", CUR="pnrc_current_v6";
+const EF=["abn","effective_date","salutation","fy","service_heading","services","monthly_line","notes_heading","notes","past_note","amount","gst_text","billing"];
+const KEY="pnrc_proposals_v1", CUR="pnrc_current_v7";
 const clone=o=>JSON.parse(JSON.stringify(o));
 const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -270,9 +306,14 @@ let currentId=store.get(CUR+"_id",null);
 function fillForm(){
   FIELDS.forEach(f=>{$(f).value=state.client[f]??""});
   if(!Array.isArray(state.timeline)) state.timeline=[];
+  if(!state.eng) state.eng=clone(KOIOP.eng);
+  if(!state.template) state.template="pnrc";
+  EF.forEach(f=>{$("e_"+f).value=state.eng[f]??""});
+  $("tpl").value=state.template; document.body.classList.toggle("eng",state.template==="eng");
   renderScope(); renderFees(); renderTl();
 }
-function readForm(){FIELDS.forEach(f=>{state.client[f]=$(f).value});}
+function readForm(){FIELDS.forEach(f=>{state.client[f]=$(f).value}); if(!state.eng) state.eng={}; EF.forEach(f=>{state.eng[f]=$("e_"+f).value}); state.template=$("tpl").value;}
+$("tpl").onchange=()=>{state.template=$("tpl").value; document.body.classList.toggle("eng",state.template==="eng"); changed(true);};
 
 const SC=["sec","title","sub","item","text","freq"];
 function renderScope(){
@@ -298,6 +339,7 @@ document.addEventListener("input",ev=>{
   const t=ev.target;
   if(t.dataset.t){state[t.dataset.t][+t.dataset.i][t.dataset.k]=t.value}
   else if(FIELDS.includes(t.id)){state.client[t.id]=t.value}
+  else if(t.id&&t.id.startsWith("e_")&&EF.includes(t.id.slice(2))){if(!state.eng) state.eng={}; state.eng[t.id.slice(2)]=t.value}
   else return;
   changed();
 });
@@ -327,20 +369,20 @@ function refreshSaved(){
   const s=allSaved(), ids=Object.keys(s).sort((a,b)=>(s[b].updated||0)-(s[a].updated||0));
   $("saved").innerHTML=`<option value="">— Saved proposals (${ids.length}) —</option>`+ids.map(id=>`<option value="${esc(id)}" ${id===currentId?"selected":""}>${esc(s[id].name)}</option>`).join("");
 }
-function nameOf(){const c=state.client;return `${c.short_name||c.legal_name||"Untitled"}${c.ref_no?" · "+c.ref_no:""}`}
+function nameOf(){const c=state.client;return `${state.template==="eng"?"[Engagement] ":""}${c.short_name||c.legal_name||"Untitled"}${c.ref_no&&state.template!=="eng"?" · "+c.ref_no:""}`}
 $("bSave").onclick=()=>{readForm(); const s=allSaved(); currentId=currentId||("p"+Date.now()); s[currentId]={name:nameOf(),data:clone(state),updated:Date.now()}; store.set(KEY,s); store.set(CUR+"_id",currentId); refreshSaved(); flash("Saved in this browser");};
 $("saved").onchange=()=>{const id=$("saved").value; if(!id) return; const s=allSaved(); state=clone(s[id].data); currentId=id; store.set(CUR+"_id",id); fillForm(); changed(true);};
 $("bDel").onclick=()=>{if(!currentId) return flash("Nothing selected to delete"); const s=allSaved(); const n=s[currentId]?.name; delete s[currentId]; store.set(KEY,s); currentId=null; store.set(CUR+"_id",null); refreshSaved(); flash(`Deleted “${n||""}”`);};
 $("bNew").onclick=()=>{
-  const keep={scope:clone(state.scope),fees:clone(state.fees)};
-  state=clone(KOIOP); state.scope=keep.scope; state.fees=keep.fees;
+  const keep={scope:clone(state.scope),fees:clone(state.fees),eng:clone(state.eng||KOIOP.eng),template:state.template||"pnrc"};
+  state=clone(KOIOP); state.scope=keep.scope; state.fees=keep.fees; state.eng=keep.eng; state.eng.abn=""; state.eng.salutation=""; state.template=keep.template;
   ["legal_name","short_name","contact_names","contact_title","address","ref_no","subject"].forEach(k=>state.client[k]="");
   const d=new Date(); state.client.date=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
   state.client.commencement="PNRC is available to commence services from **[date]**. The final commencement date will be mutually agreed upon by both parties.";
   currentId=null; store.set(CUR+"_id",null); fillForm(); refreshSaved(); changed(true); $("legal_name").focus();
   flash("New proposal: scope & fees copied from the last one, edit as needed");
 };
-$("bSample").onclick=()=>{state=clone(KOIOP); currentId=null; store.set(CUR+"_id",null); fillForm(); refreshSaved(); changed(true); flash("Sample (Koiop Connect) loaded");};
+$("bSample").onclick=()=>{const tp=state.template||"pnrc"; state=clone(KOIOP); state.template=tp; currentId=null; store.set(CUR+"_id",null); fillForm(); refreshSaved(); changed(true); flash("Sample (Koiop Connect) loaded");};
 $("bExp").onclick=()=>{readForm(); const blob=new Blob([JSON.stringify({version:1,data:state},null,2)],{type:"application/json"}); const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download=`Proposal_${(state.client.short_name||"client").replace(/[^A-Za-z0-9]+/g,"_")}.json`; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),2000);};
 $("bImp").onclick=()=>$("fImp").click();
 $("fImp").onchange=async()=>{const f=$("fImp").files[0]; if(!f) return; try{const j=JSON.parse(await f.text()); state=j.data||j; currentId=null; fillForm(); changed(true); flash("Imported – click Save to keep it");}catch{flash("That file could not be read")} $("fImp").value="";};
@@ -348,15 +390,16 @@ $("fImp").onchange=async()=>{const f=$("fImp").files[0]; if(!f) return; try{cons
 /* ---------- preview ---------- */
 let timer=null, rendering=false;
 function changed(now){store.set(CUR,state); clearTimeout(timer); $("status").textContent="Changes pending…"; timer=setTimeout(render, now?10:900);}
-function fileName(){const n=(state.client.short_name||state.client.legal_name||"Client").replace(/[^A-Za-z0-9]+/g,"_").replace(/^_|_$/g,""); return `Proposal_${n}_and_PNRC_Partnership`;}
+function fileName(){const n=(state.client.short_name||state.client.legal_name||"Client").replace(/[^A-Za-z0-9]+/g,"_").replace(/^_|_$/g,""); return state.template==="eng"?`Engagement_Proposal_${n}_PNRC`:`Proposal_${n}_and_PNRC_Partnership`;}
 function render(){
   if(pageEdited && !confirm("You have formatting edits on the page. Rebuilding the preview will remove them. Continue?")){$("status").textContent="Preview not rebuilt – your page edits are kept"; return;}
   pageEdited=false; if(editing) setEdit(false);
   readForm();
   const base=location.href.replace(/[^/]*$/,"");
-  const body=window.buildProposalBody(state);
+  const isEng=state.template==="eng";
+  const body=isEng?window.buildEngagementBody(state):window.buildProposalBody(state);
   const doc=`<!DOCTYPE html><html spellcheck="false"><head><meta charset="utf-8"><base href="${base}"><title>${esc(fileName())}</title>
-<link rel="stylesheet" href="proposal.css">
+<link rel="stylesheet" href="${isEng?"engagement.css":"proposal.css"}">
 <style data-pagedjs-ignore>@media screen{html{background:#e9eef4}body{margin:0}.pagedjs_pages{zoom:var(--z,1);padding:18px 0}.pagedjs_page{background:#fff;margin:0 auto 18px;box-shadow:0 2px 14px #0b254526}}</style>
 <script>window.PagedConfig={auto:true,after:function(flow){try{
   var pg=function(id){var el=document.getElementById(id);if(!el)return null;var p=el.closest('.pagedjs_page');return p?+p.dataset.pageNumber:null};
@@ -373,7 +416,7 @@ addEventListener("message",ev=>{
   if(ev.data.pnrc==="done"){$("status").textContent=`Preview ready · ${ev.data.pages} pages`; fitZoom();}
   else $("status").textContent="Preview error: "+ev.data.msg;
 });
-function fitZoom(){try{const d=$("frame").contentDocument; const w=$("frame").clientWidth-40; d.documentElement.style.setProperty("--z",Math.min(1,w/794).toFixed(3));}catch{}}
+function fitZoom(){try{const d=$("frame").contentDocument; const w=$("frame").clientWidth-40; d.documentElement.style.setProperty("--z",Math.min(1,w/(state.template==="eng"?816:794)).toFixed(3));}catch{}}
 new ResizeObserver(fitZoom).observe($("frame"));
 $("bRef").onclick=()=>render();
 
