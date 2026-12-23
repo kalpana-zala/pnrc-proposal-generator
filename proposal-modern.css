@@ -167,3 +167,4 @@ ol.g-areas li::marker { color: var(--sky); font-weight: 700; }
 .g-steps div { flex: 1; font-size: 10pt; line-height: 13pt; color: var(--navy); display: flex; align-items: center; gap: 8pt; }
 .g-steps span { flex: none; width: 20pt; height: 20pt; border-radius: 50%; background: var(--sky); color: #fff; font-weight: 700; text-align: center; line-height: 20pt; }
 .g-for { margin-top: 14pt; font-size: 8.5pt; color: var(--mute); }
+table.scope tr.noterow td { border: 0; background: none; padding-top: 18pt; font-family: "Calibri", "PNRCFallback", sans-serif; font-weight: 400; }

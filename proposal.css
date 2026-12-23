@@ -218,3 +218,10 @@ table.scope td.sr { width: 19.7pt; } table.scope td.it { width: 20.3pt; } table.
 /* never split a paragraph, bullet or box across pages – move it whole to the next page */
 p, li, .callout, .addr, .sig, .g-box, .g-why { break-inside: avoid; }
 h2, h3, h4, .kicker, .ct-title, .tc-title, .title, .lead { break-after: avoid; }
+
+/* scope: keep each section's rows together, and the resourcing note with the last section */
+table.scope { break-inside: avoid; }
+table.scope.grpt { margin-top: -0.5pt; }
+table.scope tr.noterow td { border: 0; height: auto; padding: 25pt 0 0 0; font-family: "Calibri Light", "PNRCFallback", sans-serif; font-weight: 300; font-size: 10.6pt; line-height: 12.8pt; color: #222b33; }
+table.scope tr.noterow .callout { margin: 0; }
+.clause { break-inside: avoid; }

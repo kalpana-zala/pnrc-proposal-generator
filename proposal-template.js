@@ -27,7 +27,7 @@ function buildScope(rows){
 }
 function scopeHTML(rows){
   return rows.map(r=>{
-    if(r.k==="gap") return '<tr class="gap"><td></td><td></td><td></td><td></td></tr>';
+    if(r.k==="gap") return '</tbody></table><table class="scope grpt"><colgroup><col class="c1"><col class="c2"><col class="c3"><col class="c4"></colgroup><tbody><tr class="gap"><td></td><td></td><td></td><td></td></tr>';
     if(r.k==="sec") return `<tr class="sec"><td class="sr">${e(r.no)}</td><td class="it"></td><td class="pa">${e(r.text)}</td><td class="fq">${e(r.freq||"")}</td></tr>`;
     if(r.k==="sub") return `<tr class="sub"><td class="sr"></td><td class="it"></td><td class="pa">${e(r.text)}</td><td class="fq"></td></tr>`;
     return `<tr><td class="sr"></td><td class="it">${e(r.item)}</td><td class="pa">${e(r.text)}</td>${r.span>0?`<td class="fq" rowspan="${r.span}">${e(r.freq)}</td>`:""}</tr>`;
@@ -226,13 +226,10 @@ ${TOC.map(([n,tt])=>`<tr><td class="n">${n}</td><td class="t">${e(tt)}<span clas
     <thead><tr><th colspan="2"></th><th>Roles and Responsibilities</th><th>Frequency</th></tr></thead>
     <tbody>
 ${scopeHTML(scopeRows)}
+${c.resourcing_note ? `<tr class="noterow"><td colspan="4"><div class="callout"><div class="title">Resourcing note</div><p>${e(c.resourcing_note)}</p></div></td></tr>` : ""}
     </tbody>
   </table>
   ${c.resourcing_note ? `
-  <div class="callout">
-    <div class="title">Resourcing note</div>
-    <p>${e(c.resourcing_note)}</p>
-  </div>
   <div class="divider"></div>` : ""}
   <span id="end-04"></span>
 </div>
@@ -276,10 +273,10 @@ ${feeHTML(feeTables)}
   <div class="tc-title">Terms &amp; Conditions</div>
   <h4>1. Engagement &amp; Scope</h4>
   <p>PNRC Pty Ltd will provide the managed finance services and related operational support described in this proposal, together with any services subsequently agreed in writing by both parties.</p>
-  </div>
   <p>The engagement is structured as an ongoing managed services arrangement, with PNRC providing dedicated resources, operational oversight and professional support aligned to ${e(c.short_poss)} requirements.</p>
   <p>The scope is intended to provide flexibility in how resources are allocated across the agreed service requirements. Specific activities may therefore evolve over time as operational priorities, participant volumes, systems and business requirements change, provided they remain within the overall scope of the engagement.</p>
   <p>Services that materially extend beyond the agreed scope will be subject to prior discussion, approval and, where applicable, additional fees.</p>
+  </div>
   <h4>2. Service Commencement &amp; Term</h4>
   <p class="blk">${c.commencement_html}</p>
   <p>The engagement is intended to operate as an ongoing managed services relationship, allowing PNRC and ${e(c.short_name)} to progressively refine processes, resource allocation and service delivery as the organisation evolves.</p>

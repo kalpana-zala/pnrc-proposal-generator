@@ -92,3 +92,4 @@ ul.dots li { margin: 0; }
 /* never split a paragraph, bullet or box across pages – move it whole to the next page */
 p, li, .callout, .addr, .sig, .g-box, .g-why { break-inside: avoid; }
 h2, h3, h4, .kicker, .ct-title, .tc-title, .title, .lead { break-after: avoid; }
+.clause { break-inside: avoid; }

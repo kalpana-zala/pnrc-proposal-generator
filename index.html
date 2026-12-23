@@ -392,6 +392,21 @@ $("fImp").onchange=async()=>{const f=$("fImp").files[0]; if(!f) return; try{cons
 let timer=null, rendering=false;
 function changed(now){store.set(CUR,state); clearTimeout(timer); $("status").textContent="Changes pending…"; timer=setTimeout(render, now?10:900);}
 function fileName(){const n=(state.client.short_name||state.client.legal_name||"Client").replace(/[^A-Za-z0-9]+/g,"_").replace(/^_|_$/g,""); return state.template==="eng"?`Engagement_Proposal_${n}_PNRC`:`Proposal_${n}_and_PNRC_Partnership`;}
+/* keep each clause (heading + its paragraphs/lists) together on one page */
+function keepClauses(html){
+  try{
+    const doc=new DOMParser().parseFromString(`<body>${html}</body>`,"text/html");
+    doc.querySelectorAll(".tc, .team").forEach(box=>{
+      const kids=[...box.children]; let grp=null;
+      kids.forEach(k=>{
+        if(/^H[34]$/.test(k.tagName)&&!k.classList.contains("np")){grp=doc.createElement("div"); grp.className="clause"; box.insertBefore(grp,k); grp.appendChild(k);}
+        else if(grp&&(k.tagName==="P"||k.tagName==="UL"||k.tagName==="OL")){grp.appendChild(k);}
+        else grp=null;
+      });
+    });
+    return doc.body.innerHTML;
+  }catch{return html}
+}
 function render(){
   if(pageEdited && !confirm("You have formatting edits on the page. Rebuilding the preview will remove them. Continue?")){$("status").textContent="Preview not rebuilt – your page edits are kept"; return;}
   pageEdited=false; if(editing) setEdit(false);
@@ -399,6 +414,7 @@ function render(){
   const base=location.href.replace(/[^/]*$/,"");
   const isEng=state.template==="eng";
   let body=isEng?window.buildEngagementBody(state):window.buildProposalBody(state);
+  body=keepClauses(body);
   if(state.template==="modern"&&window.buildGlanceHTML){const mk='<div class="section" id="sec-01">'; const i=body.indexOf(mk); if(i>=0) body=body.slice(0,i)+window.buildGlanceHTML(state)+body.slice(i);}
   const doc=`<!DOCTYPE html><html spellcheck="false"><head><meta charset="utf-8"><base href="${base}"><title>${esc(fileName())}</title>
 <link rel="stylesheet" href="${isEng?"engagement.css":"proposal.css"}">${state.template==="modern"?'<link rel="stylesheet" href="proposal-modern.css">':""}
