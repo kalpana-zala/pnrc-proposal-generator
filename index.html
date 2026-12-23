@@ -393,6 +393,7 @@ let timer=null, rendering=false;
 function changed(now){store.set(CUR,state); clearTimeout(timer); $("status").textContent="Changes pending…"; timer=setTimeout(render, now?10:900);}
 function fileName(){const n=(state.client.short_name||state.client.legal_name||"Client").replace(/[^A-Za-z0-9]+/g,"_").replace(/^_|_$/g,""); return state.template==="eng"?`Engagement_Proposal_${n}_PNRC`:`Proposal_${n}_and_PNRC_Partnership`;}
 /* keep each clause (heading + its paragraphs/lists) together on one page */
+const e2=t=>String(t).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
 function keepClauses(html){
   try{
     const doc=new DOMParser().parseFromString(`<body>${html}</body>`,"text/html");
@@ -404,6 +405,8 @@ function keepClauses(html){
         else grp=null;
       });
     });
+    if(state.template==="detailed") doc.querySelectorAll(".kicker").forEach(k=>{const n=k.nextElementSibling; if(n&&(n.tagName==="H2"||n.classList.contains("toc-title")||n.classList.contains("tc-title"))){const w=doc.createElement("div"); w.className="opener"; k.parentNode.insertBefore(w,k); w.appendChild(k); w.appendChild(n);}});
+    if(state.template==="detailed") doc.querySelectorAll(".kicker").forEach(k=>{const m=/^\s*Section\s+(\d+)(.*)$/i.exec(k.textContent); if(m) k.innerHTML=`<span class="klab">Section${e2(m[2])}</span><span class="knum">${m[1]}</span>`;});
     return doc.body.innerHTML;
   }catch{return html}
 }
@@ -426,7 +429,7 @@ function render(){
   if(isModern&&window.buildGlanceHTML){const mk='<div class="section" id="sec-01">'; const i=body.indexOf(mk); if(i>=0) body=body.slice(0,i)+window.buildGlanceHTML(state)+body.slice(i);
     const tk='<table class="toc">'; const j=body.indexOf(tk); if(j>=0){const k=body.indexOf('<tr>',j); if(k>=0) body=body.slice(0,k)+`<tr><td class="n">00</td><td class="t">Proposal at a Glance<span class="dots"> ${".".repeat(160)}</span></td><td class="p"><span id="toc-00">00</span></td></tr>`+body.slice(k);}}
   const doc=`<!DOCTYPE html><html spellcheck="false"><head><meta charset="utf-8"><base href="${base}"><title>${esc(fileName())}</title>
-<link rel="stylesheet" href="${isEng?"engagement.css":"proposal.css"}">${(state.template==="modern"||state.template==="detailed")?'<link rel="stylesheet" href="proposal-modern.css">':""}
+<link rel="stylesheet" href="${isEng?"engagement.css":"proposal.css"}">${(state.template==="modern"||state.template==="detailed")?'<link rel="stylesheet" href="proposal-modern.css">':""}${state.template==="detailed"?'<link rel="stylesheet" href="proposal-detailed.css">':""}
 <style data-pagedjs-ignore>@media screen{html{background:#e9eef4}body{margin:0}.pagedjs_pages{zoom:var(--z,1);padding:18px 0}.pagedjs_page{background:#fff;margin:0 auto 18px;box-shadow:0 2px 14px #0b254526}}</style>
 <script>window.PagedConfig={auto:true,after:function(flow){try{
   var pg=function(id){var el=document.getElementById(id);if(!el)return null;var p=el.closest('.pagedjs_page');return p?+p.dataset.pageNumber:null};

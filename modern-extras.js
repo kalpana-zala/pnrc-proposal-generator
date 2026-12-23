@@ -31,8 +31,8 @@ window.buildGlanceHTML = function(data){
   const stat = (v, l) => `<div class="g-stat"><div class="g-v">${e(v)}</div><div class="g-l">${e(l)}</div></div>`;
   return `
 <div class="section glance" id="sec-00">
-  <div class="kicker">Executive Summary</div>
-  <h2>Proposal at a Glance</h2>
+  <div class="opener"><div class="kicker">Executive Summary</div>
+  <h2>Proposal at a Glance</h2></div>
   <p class="g-intro">PNRC Pty Ltd proposes to provide <strong>${e(legal)}</strong> with a managed finance operations service for <strong>${e(c.services_title || "finance operations")}</strong>${c.systems ? `, delivered across <strong>${e(c.systems)}</strong>` : ""}. This page summarises the engagement; full details follow in the sections of this proposal.</p>
   <div class="g-stats">
     ${stat(areas.length || "–", "Service areas")}
@@ -69,8 +69,8 @@ const li = a => a.map(x => `<li>${x}</li>`).join("");
 window.buildWhyHTML = function(){
   return `
 <div class="section why" id="sec-03a">
-  <div class="kicker">Credentials</div>
-  <h2>Why PNRC</h2>
+  <div class="opener"><div class="kicker">Credentials</div>
+  <h2>Why PNRC</h2></div>
   <p class="g-intro">A managed finance partner built around security, accountability and continuity – the safeguards below apply from day one of the engagement.</p>
   <div class="w-grid">
     <div class="w-card"><div class="w-ic">ISO</div><div class="w-t">Certified information security &amp; privacy</div>
@@ -100,12 +100,12 @@ window.buildBoundariesHTML = function(data){
   for (const r of scope){ const s = String(r.sec ?? "").trim(); if (s && !seen.has(s)){ seen.add(s); areas.push(e(String(r.title||"").replace(/[:\s]+$/,"").replace(/,?\s*including$/i,"").trim())); } }
   return `
 <div class="section wide bnd" id="sec-04a">
-  <div class="kicker">Scope Boundaries</div>
-  <h2>What's Included, What's Not</h2>
-  <p class="g-intro">A clear view of the engagement boundaries, so expectations are agreed upfront. Full detail is in Section 04 (Scope of Work), Section 05 (Commercial Terms) and Section 06 (Terms &amp; Conditions).</p>
+  <div class="opener"><div class="kicker">Scope Boundaries</div>
+  <h2>What's Included</h2></div>
+  <p class="g-intro">A clear view of the engagement boundaries, so expectations are agreed upfront. Full detail is in Section 04 (Scope of Work) and Section 05 (Commercial Terms).</p>
   <div class="b-cols">
-    <div class="b-col in"><div class="b-h">Included</div><ul>${li(areas)}</ul></div>
-    <div class="b-col out"><div class="b-h">Not included unless agreed in writing</div><ul>${li(["External audit or assurance services","Guarantees of financial statement accuracy","Guarantees of NDIS claiming outcomes or regulatory decisions","Specialist legal advice","Specialist tax advice","Independent valuation or forensic services","Specialist clinical advice","Services requiring a regulated professional outside the agreed scope","Remediation, reconstruction or historical reconciliation work outside the agreed scope (assessed and charged separately)"])}</ul></div>
+    <div class="b-col in wide1"><div class="b-h">Included in this engagement</div><ul>${li(areas)}</ul></div>
+    
   </div>
   <div class="b-cols">
     <div class="b-col need"><div class="b-h">What we need from ${who}</div><ul>${li(["Relevant systems and platforms","Accurate and complete financial and participant information","Required documentation and supporting records","Appropriate approvals and authorisations","Relevant personnel and management contacts","Timely responses to queries and exceptions"])}</ul></div>

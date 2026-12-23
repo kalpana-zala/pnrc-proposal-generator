@@ -193,3 +193,4 @@ ul.w-list li::before { top: 5.5pt; left: -11pt; width: 4pt; height: 4pt; }
 .b-col ul li { margin-bottom: 3pt; }
 .b-col.in ul li::before { content: "✓"; background: none; color: #2e9e5b; font-weight: 700; width: auto; height: auto; top: 0; left: -13pt; }
 .b-col.out ul li::before { content: "✕"; background: none; color: #c8503f; font-weight: 700; width: auto; height: auto; top: 0; left: -13pt; }
+.b-col.wide1 ul { columns: 2; column-gap: 22pt; } .b-col.wide1 ul li { break-inside: avoid; }
