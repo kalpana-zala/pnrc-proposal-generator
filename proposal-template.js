@@ -53,6 +53,18 @@ function feeHTML(tables){
     ${t.total?`<tr class="total"><td></td><td class="l">Total</td><td></td><td></td><td>${usd(t.tw)}</td><td>${usd(t.tf)}</td></tr>`:""}
   </table>`).join("");
 }
+function timelineHTML(cl, rows){
+  rows=(rows||[]).filter(r=>String(r.period||"").trim()||String(r.focus||"").trim()||String(r.outcome||"").trim());
+  if(!rows.length) return "";
+  const title=String(cl.timeline_title||"Delivery Timeline").trim(), intro=String(cl.timeline_intro||"").trim();
+  return `<div class="tlw">
+  <div class="ct-title">${e(title.toUpperCase())}</div>
+  ${intro?`<p class="tl-intro">${rich(intro)}</p>`:""}
+  <table class="tl"><colgroup><col class="t1"><col class="t2"><col class="t3"></colgroup>
+    <tr><th>Period</th><th>Principal Focus</th><th>Intended Outcome</th></tr>
+    ${rows.map(r=>`<tr><td class="c">${e(r.period)}</td><td>${e(r.focus)}</td><td>${e(r.outcome)}</td></tr>`).join("")}
+  </table></div>`;
+}
 function certHTML(){
   return CERTS.map((src,i)=>{
     const first=i===0, last=i===CERTS.length-1;
@@ -233,6 +245,7 @@ ${scopeHTML(scopeRows)}
   <p class="fees-intro">We propose to charge <span class="ul">fortnightly </span>to complete all tasks as outlined in the defined scope of work, as set out below.</p>
 ${feeHTML(feeTables)}
   </div>
+  ${timelineHTML(data.client||{}, data.timeline||[])}
 
   <div class="ct">
   <div class="ct-title">COMMERCIAL TERMS</div>
