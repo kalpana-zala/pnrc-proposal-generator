@@ -323,7 +323,7 @@ function render(){
   readForm();
   const base=location.href.replace(/[^/]*$/,"");
   const body=window.buildProposalBody(state);
-  const doc=`<!DOCTYPE html><html><head><meta charset="utf-8"><base href="${base}"><title>${esc(fileName())}</title>
+  const doc=`<!DOCTYPE html><html spellcheck="false"><head><meta charset="utf-8"><base href="${base}"><title>${esc(fileName())}</title>
 <link rel="stylesheet" href="proposal.css">
 <style data-pagedjs-ignore>@media screen{html{background:#e9eef4}body{margin:0}.pagedjs_pages{zoom:var(--z,1);padding:18px 0}.pagedjs_page{background:#fff;margin:0 auto 18px;box-shadow:0 2px 14px #0b254526}}</style>
 <script>window.PagedConfig={auto:true,after:function(flow){try{
@@ -351,7 +351,7 @@ const fdoc=()=>$("frame").contentDocument;
 function setEdit(on){
   editing=on; $("bEdit").classList.toggle("on",on); $("edbar").classList.toggle("on",on);
   $("bEdit").textContent=on?"✓ Done editing":"✎ Edit on page";
-  try{const d=fdoc(); d.designMode=on?"on":"off"; if(on){d.execCommand("styleWithCSS",false,true); d.addEventListener("input",()=>{pageEdited=true},{once:false});}}catch{}
+  try{const d=fdoc(); d.documentElement.spellcheck=false; d.body.spellcheck=false; d.designMode=on?"on":"off"; if(on){d.execCommand("styleWithCSS",false,true); d.addEventListener("input",()=>{pageEdited=true},{once:false});}}catch{}
 }
 $("bEdit").onclick=()=>setEdit(!editing);
 function cmd(c,v){const d=fdoc(); $("frame").contentWindow.focus(); d.execCommand("styleWithCSS",false,true); d.execCommand(c,false,v); pageEdited=true;}
