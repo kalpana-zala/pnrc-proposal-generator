@@ -132,3 +132,20 @@ img.cert-slot.cert-next { height: 560pt; }
 .back .tag { color: #fff; }
 .back img { filter: brightness(0) invert(1); }
 strong, b { font-family: inherit; }
+
+/* angled blue + navy band at the foot of every inner page (matches the cover) */
+.pagedjs_page:not(.pagedjs_cover_page):not(.pagedjs_back_page) .pagedjs_pagebox { position: relative; }
+.pagedjs_page:not(.pagedjs_cover_page):not(.pagedjs_back_page) .pagedjs_pagebox::before {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 44pt; background: #008fe1; z-index: 0;
+  clip-path: polygon(0 55%, 100% 0, 100% 100%, 0 100%); }
+.pagedjs_page:not(.pagedjs_cover_page):not(.pagedjs_back_page) .pagedjs_pagebox::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 18pt; background: #0b2545; z-index: 0;
+  clip-path: polygon(0 45%, 100% 0, 100% 100%, 0 100%); }
+.pagedjs_margin-bottom, .pagedjs_margin-bottom-left, .pagedjs_margin-bottom-right { position: relative; z-index: 1; }
+@page {
+  @bottom-left { content: counter(page); width: 60pt; vertical-align: top; padding-top: 4pt; font-family: Arial, "Liberation Sans", sans-serif; font-weight: 700; font-size: 9pt; color: #008fe1; }
+  @bottom-right { content: "© PNRC Pty Ltd. Private and confidential."; width: 300pt; vertical-align: top; padding: 4pt 0 0 0; text-align: right;
+                  font-family: Arial, "Liberation Sans", sans-serif; font-weight: 400; font-size: 7.5pt; color: #6b7580; }
+}
+@page wide { @bottom-right { content: "© PNRC Pty Ltd. Private and confidential."; width: 300pt; vertical-align: top; padding: 4pt 0 0 0; text-align: right;
+                  font-family: Arial, "Liberation Sans", sans-serif; font-size: 7.5pt; color: #6b7580; } }
