@@ -1,54 +1,54 @@
 /* PNRC Proposal – "Detailed" design (Executive: charcoal + gold, serif headings).
    Loaded after proposal.css and proposal-modern.css and overrides both. Designed and developed by Kalpana Zala */
 
-:root { --navy: #1f2a37; --sky: #b08d57; --sky-d: #8a6a3a; --tint: #f7f3ec; --line: #e7e0d4; --ink: #2b2f36; --mute: #7a7468; }
+:root { --navy: #0b2545; --sky: #008fe1; --sky-d: #1e7fc7; --tint: #eef5fb; --line: #d6e2ee; --ink: #26313b; --mute: #5b6570; }
 .serif, h2, .toc-title, .tc-title, .cover h1, .back h2, .g-v, .w-t, .team h3 { font-family: Cambria, Georgia, "Times New Roman", serif; }
 
 /* page furniture */
 @page {
   margin: 74pt 58pt 64pt 58pt;
-  @bottom-left  { content: "PNRC Pty Ltd  —  Private & Confidential"; font-family: Cambria, Georgia, serif; font-style: italic; font-size: 8pt; color: #7a7468; }
-  @bottom-right { content: "Page " counter(page); font-family: Cambria, Georgia, serif; font-weight: 400; font-size: 8.5pt; color: #8a6a3a; }
+  @bottom-left  { content: "PNRC Pty Ltd  —  Private & Confidential"; font-family: Cambria, Georgia, serif; font-style: italic; font-size: 8pt; color: #5b6570; }
+  @bottom-right { content: "Page " counter(page); font-family: Cambria, Georgia, serif; font-weight: 400; font-size: 8.5pt; color: #1e7fc7; }
 }
 @page wide { margin-right: 58pt; }
 .pagedjs_page:not(.pagedjs_cover_page):not(.pagedjs_back_page) .pagedjs_margin-top::before {
-  height: 0; background: none; border-top: 0.8pt solid #b08d57; top: 34pt; left: 0; width: 100%; }
-.pagedjs_page:not(.pagedjs_cover_page):not(.pagedjs_back_page) .pagedjs_margin-bottom { border-top: 0.5pt solid #e7e0d4; }
-.hdr { color: #7a7468; font-family: Cambria, Georgia, serif; font-style: italic; }
-.hdr .brand { background: none; color: #1f2a37; font-style: normal; font-weight: 700; letter-spacing: 2.5pt; padding: 0; border-radius: 0; }
+  height: 0; background: none; border-top: 0.8pt solid #008fe1; top: 34pt; left: 0; width: 100%; }
+.pagedjs_page:not(.pagedjs_cover_page):not(.pagedjs_back_page) .pagedjs_margin-bottom { border-top: 0.5pt solid #d6e2ee; }
+.hdr { color: #5b6570; font-family: Cambria, Georgia, serif; font-style: italic; }
+.hdr .brand { background: none; color: #0b2545; font-style: normal; font-weight: 700; letter-spacing: 2.5pt; padding: 0; border-radius: 0; }
 
 html { color: var(--ink); }
-strong { color: #1f2a37; }
+strong { color: #0b2545; }
 ul li::before { background: none; content: "—"; color: var(--sky); width: auto; height: auto; top: 0; left: -16pt; border-radius: 0; font-family: Cambria, Georgia, serif; }
 ul.circle li::before { content: "◇"; border: 0; color: var(--sky); width: auto; height: auto; top: 0; }
 
 /* section headings: gold small-caps label with rule, large serif title */
 .kicker { display: block; background: none; padding: 0; border-radius: 0; color: var(--sky-d); font-size: 8.5pt; letter-spacing: 3pt; }
 .kicker::after { content: ""; display: inline-block; width: 40pt; height: 0; border-top: 0.8pt solid var(--sky); vertical-align: middle; margin-left: 8pt; }
-h2 { font-weight: 400; font-size: 27pt; line-height: 31pt; color: #1f2a37; margin: 6pt 0 22pt 0; }
+h2 { font-weight: 400; font-size: 27pt; line-height: 31pt; color: #0b2545; margin: 6pt 0 22pt 0; }
 h2::after { width: 100%; height: 0; border-top: 0.6pt solid var(--line); background: none; margin-top: 12pt; border-radius: 0; }
 .lead { font-family: Cambria, Georgia, serif; font-style: italic; color: var(--sky-d); }
 .callout { background: var(--tint); border-left: 0; border-top: 2pt solid var(--sky); border-radius: 0; }
-.callout .title { font-family: Cambria, Georgia, serif; font-size: 12pt; color: #1f2a37; }
+.callout .title { font-family: Cambria, Georgia, serif; font-size: 12pt; color: #0b2545; }
 
 /* cover: full charcoal page with gold frame */
-.cover { background: #1f2a37; }
-.cover .band { width: 100%; height: 841.9pt; background: #1f2a37; }
-.cover .band::after { left: 26pt; top: 26pt; width: auto; height: auto; right: 26pt; bottom: 26pt; background: none; border: 0.8pt solid #b08d57; }
+.cover { background: #0b2545; }
+.cover .band { width: 100%; height: 841.9pt; background: #0b2545; }
+.cover .band::after { left: 26pt; top: 26pt; width: auto; height: auto; right: 26pt; bottom: 26pt; background: none; border: 0.8pt solid #008fe1; }
 .cover .logo { left: 62pt; top: 66pt; width: 54pt; }
-.cover .eyebrow { left: 62pt; top: 300pt; color: #d6b98a; font-weight: 400; letter-spacing: 4pt; }
+.cover .eyebrow { left: 62pt; top: 300pt; color: #7fc4ec; font-weight: 400; letter-spacing: 4pt; }
 .cover h1 { left: 62pt; top: 322pt; width: 470pt; color: #fff; font-weight: 400; font-size: 34pt; line-height: 42pt; }
-.cover h1::after { width: 70pt; height: 0; border-top: 1.2pt solid #b08d57; background: none; margin-top: 22pt; }
-.cover .lab { color: #d6b98a; font-weight: 400; letter-spacing: 3pt; }
+.cover h1::after { width: 70pt; height: 0; border-top: 1.2pt solid #008fe1; background: none; margin-top: 22pt; }
+.cover .lab { color: #7fc4ec; font-weight: 400; letter-spacing: 3pt; }
 .cover .l2 { left: 62pt; top: 560pt; } .cover .v2 { left: 62pt; top: 577pt; color: #fff; font-family: Cambria, Georgia, serif; font-size: 18pt; line-height: 22pt; width: 470pt; }
-.cover .l1 { left: 62pt; top: 690pt; color: #d6b98a; } .cover .v1 { left: 62pt; top: 706pt; color: #fff; }
-.cover .foot { left: 330pt; width: 200pt; top: 690pt; text-align: right; color: #c9c2b6; }
-.cover .foot .pc { color: #d6b98a; letter-spacing: 2.5pt; font-weight: 400; }
+.cover .l1 { left: 62pt; top: 690pt; color: #7fc4ec; } .cover .v1 { left: 62pt; top: 706pt; color: #fff; }
+.cover .foot { left: 330pt; width: 200pt; top: 690pt; text-align: right; color: #5b6570; }
+.cover .foot .pc { color: #7fc4ec; letter-spacing: 2.5pt; font-weight: 400; }
 
 /* contents */
 .toc td.n { color: var(--sky); font-family: Cambria, Georgia, serif; font-weight: 400; font-size: 13pt; }
-.toc td.p { color: #1f2a37; font-family: Cambria, Georgia, serif; font-weight: 400; }
-.toc td { border-bottom: 0.5pt dotted #cbbfa9; }
+.toc td.p { color: #0b2545; font-family: Cambria, Georgia, serif; font-weight: 400; }
+.toc td { border-bottom: 0.5pt dotted #bfd3e6; }
 .toc-foot { background: none; border-top: 0.8pt solid var(--sky); border-radius: 0; padding: 10pt 0; color: var(--mute); font-style: italic; }
 
 /* letter */
@@ -62,47 +62,47 @@ h2::after { width: 100%; height: 0; border-top: 0.6pt solid var(--line); backgro
 .team h3 { font-weight: 400; font-size: 15pt; }
 
 /* scope table */
-table.scope th { background: #1f2a37; font-family: Cambria, Georgia, serif; font-weight: 400; font-size: 10.5pt; letter-spacing: 0.5pt; }
-table.scope tr.sec td { background: var(--tint); color: #1f2a37; border-bottom: 0.5pt solid #e0d5c2; }
+table.scope th { background: #0b2545; font-family: Cambria, Georgia, serif; font-weight: 400; font-size: 10.5pt; letter-spacing: 0.5pt; }
+table.scope tr.sec td { background: var(--tint); color: #0b2545; border-bottom: 0.5pt solid #d6e2ee; }
 table.scope tr.sec td.sr { color: var(--sky-d); font-family: Cambria, Georgia, serif; }
 table.scope td.fq { color: var(--sky-d); }
 
 /* fees & timeline */
-table.fees caption { background: #1f2a37; border-radius: 0; font-family: Cambria, Georgia, serif; font-weight: 400; border-bottom: 2pt solid #b08d57; }
-table.fees th, table.tl th { background: var(--tint); color: #1f2a37; border-bottom: 0.6pt solid #d9cdb8; }
-.ct-title { font-family: Cambria, Georgia, serif; font-weight: 400; font-size: 14pt; letter-spacing: 2pt; color: #1f2a37; }
+table.fees caption { background: #0b2545; border-radius: 0; font-family: Cambria, Georgia, serif; font-weight: 400; border-bottom: 2pt solid #008fe1; }
+table.fees th, table.tl th { background: var(--tint); color: #0b2545; border-bottom: 0.6pt solid #c9dceb; }
+.ct-title { font-family: Cambria, Georgia, serif; font-weight: 400; font-size: 14pt; letter-spacing: 2pt; color: #0b2545; }
 
 /* terms */
 .tc-title { font-weight: 400; font-size: 27pt; }
-.tc h4 { font-family: Cambria, Georgia, serif; font-weight: 400; font-size: 13pt; border-left: 0; padding-left: 0; color: #1f2a37; border-bottom: 0.5pt solid var(--line); padding-bottom: 3pt; }
+.tc h4 { font-family: Cambria, Georgia, serif; font-weight: 400; font-size: 13pt; border-left: 0; padding-left: 0; color: #0b2545; border-bottom: 0.5pt solid var(--line); padding-bottom: 3pt; }
 
 /* acceptance */
-.sign-grid td.a, .sign-grid td.b { background: none; border: 0.6pt solid #d9cdb8; border-radius: 0; border-top: 2pt solid #b08d57; }
+.sign-grid td.a, .sign-grid td.b { background: none; border: 0.6pt solid #c9dceb; border-radius: 0; border-top: 2pt solid #008fe1; }
 
 /* glance / why / boundaries in the executive palette */
-.g-stat { background: #1f2a37; border-radius: 0; border-bottom: 3pt solid #b08d57; }
+.g-stat { background: #0b2545; border-radius: 0; border-bottom: 3pt solid #008fe1; }
 .g-v { font-weight: 400; font-size: 17pt; }
-.g-l { color: #d6b98a; }
-.g-box, .w-card { border-radius: 0; border-color: #e0d5c2; }
+.g-l { color: #7fc4ec; }
+.g-box, .w-card { border-radius: 0; border-color: #d6e2ee; }
 .g-next { border-radius: 0; }
-.g-steps span { background: #b08d57; border-radius: 0; font-family: Cambria, Georgia, serif; }
-.g-why { border-left-color: #b08d57; }
-.w-ic { background: none; color: #b08d57; border: 1pt solid #b08d57; border-bottom-width: 1pt; border-radius: 50%; font-family: Cambria, Georgia, serif; }
-.w-chips span { background: none; border: 0.6pt solid #d9cdb8; border-radius: 0; }
+.g-steps span { background: #008fe1; border-radius: 0; font-family: Cambria, Georgia, serif; }
+.g-why { border-left-color: #008fe1; }
+.w-ic { background: none; color: #008fe1; border: 1pt solid #008fe1; border-bottom-width: 1pt; border-radius: 50%; font-family: Cambria, Georgia, serif; }
+.w-chips span { background: none; border: 0.6pt solid #c9dceb; border-radius: 0; }
 ul.w-list li::before { content: "—"; }
 .b-col { border-radius: 0; }
-.b-col.in { background: #f3f6f1; border-top-color: #5b7f4a; }
-.b-col.out { background: #f8f1ee; border-top-color: #9c4a3a; }
-.b-col.need { background: var(--tint); border-top-color: #b08d57; }
-.b-col.asm { background: #f4f4f2; border-top-color: #1f2a37; }
-.b-col.in ul li::before { content: "✓"; color: #5b7f4a; }
-.b-col.out ul li::before { content: "✕"; color: #9c4a3a; }
+.b-col.in { background: #eef8f1; border-top-color: #2e9e5b; }
+.b-col.out { background: #fdf1f0; border-top-color: #c8503f; }
+.b-col.need { background: var(--tint); border-top-color: #008fe1; }
+.b-col.asm { background: #f4f7fa; border-top-color: #0b2545; }
+.b-col.in ul li::before { content: "✓"; color: #2e9e5b; }
+.b-col.out ul li::before { content: "✕"; color: #c8503f; }
 .b-h { font-family: Cambria, Georgia, serif; font-weight: 400; font-size: 12pt; }
 
 /* back page */
-.back { background: #1f2a37; }
-.back::after { background: #b08d57; height: 4pt; }
-.back .kick, .back .lbl { color: #d6b98a; }
+.back { background: #0b2545; }
+.back::after { background: #008fe1; height: 4pt; }
+.back .kick, .back .lbl { color: #7fc4ec; }
 
 /* =====================================================================
    STRUCTURAL LAYOUT (different from Classic and Modern)
@@ -112,51 +112,51 @@ ul.w-list li::before { content: "—"; }
 @page {
   margin: 70pt 54pt 66pt 88pt;
   @left-middle { content: "PNRC   ·   PROPOSAL"; writing-mode: vertical-rl; transform: rotate(180deg); font-family: Cambria, Georgia, serif;
-                 font-size: 7.5pt; letter-spacing: 4pt; color: #b08d57; text-align: center; vertical-align: middle; width: 40pt; }
+                 font-size: 7.5pt; letter-spacing: 4pt; color: #008fe1; text-align: center; vertical-align: middle; width: 40pt; }
   @bottom-left { content: none; }
-  @bottom-center { content: counter(page, decimal-leading-zero); width: auto; font-family: Cambria, Georgia, serif; font-size: 10pt; color: #1f2a37; vertical-align: middle; }
-  @bottom-right { content: "Private & Confidential"; width: 160pt; font-family: Cambria, Georgia, serif; font-style: italic; font-size: 7.5pt; color: #7a7468; }
+  @bottom-center { content: counter(page, decimal-leading-zero); width: auto; font-family: Cambria, Georgia, serif; font-size: 10pt; color: #0b2545; vertical-align: middle; }
+  @bottom-right { content: "Private & Confidential"; width: 160pt; font-family: Cambria, Georgia, serif; font-style: italic; font-size: 7.5pt; color: #5b6570; }
 }
 @page wide { margin-right: 54pt; }
 .pagedjs_page:not(.pagedjs_cover_page):not(.pagedjs_back_page) .pagedjs_margin-left::before {
-  content: ""; position: absolute; top: 0; bottom: 0; right: 22pt; border-right: 0.6pt solid #e0d5c2; }
+  content: ""; position: absolute; top: 0; bottom: 0; right: 22pt; border-right: 0.6pt solid #d6e2ee; }
 .pagedjs_margin-left { position: relative; }
 .pagedjs_page:not(.pagedjs_cover_page):not(.pagedjs_back_page) .pagedjs_margin-top::before { display: none; }
 .pagedjs_page:not(.pagedjs_cover_page):not(.pagedjs_back_page) .pagedjs_margin-bottom { border-top: 0; }
 
 /* section opener: full-width charcoal banner with a big section number */
 .section > .kicker, .glance > .kicker, .why > .kicker, .bnd > .kicker {
-  position: relative; display: block; background: #1f2a37; color: #d6b98a; margin: 0 -54pt 0 -88pt; padding: 22pt 54pt 0 88pt;
+  position: relative; display: block; background: #0b2545; color: #7fc4ec; margin: 0 -54pt 0 -88pt; padding: 22pt 54pt 0 88pt;
   font-size: 8pt; letter-spacing: 3.5pt; min-height: 12pt; }
 .section > .kicker::after, .glance > .kicker::after, .why > .kicker::after, .bnd > .kicker::after { display: none; }
 .section > .kicker + h2, .section > .kicker + .toc-title, .section > .kicker + .tc-title,
 .glance > .kicker + h2, .why > .kicker + h2, .bnd > .kicker + h2 {
-  background: #1f2a37; color: #fff; margin: 0 -54pt 26pt -88pt; padding: 6pt 140pt 24pt 88pt; border: 0; border-bottom: 3pt solid #b08d57; }
+  background: #0b2545; color: #fff; margin: 0 -54pt 26pt -88pt; padding: 6pt 140pt 24pt 88pt; border: 0; border-bottom: 3pt solid #008fe1; }
 .section > .kicker + h2::after, .glance > .kicker + h2::after, .why > .kicker + h2::after, .bnd > .kicker + h2::after { display: none; }
-.kicker .knum { position: absolute; right: 54pt; top: 10pt; font-family: Cambria, Georgia, serif; font-size: 54pt; line-height: 60pt; letter-spacing: 0; color: #b08d57; opacity: 0.85; }
+.kicker .knum { position: absolute; right: 54pt; top: 10pt; font-family: Cambria, Georgia, serif; font-size: 54pt; line-height: 60pt; letter-spacing: 0; color: #008fe1; opacity: 0.85; }
 .kicker .klab { display: inline; }
-.tc .keep > .kicker { position: relative; display: block; background: #1f2a37; color: #d6b98a; margin: 0 -54pt 0 -88pt; padding: 22pt 54pt 0 88pt; }
+.tc .keep > .kicker { position: relative; display: block; background: #0b2545; color: #7fc4ec; margin: 0 -54pt 0 -88pt; padding: 22pt 54pt 0 88pt; }
 .tc .keep > .kicker::after { display: none; }
-.tc .keep > .tc-title { background: #1f2a37; color: #fff; margin: 0 -54pt 22pt -88pt; padding: 6pt 140pt 24pt 88pt; border-bottom: 3pt solid #b08d57; text-transform: none; }
+.tc .keep > .tc-title { background: #0b2545; color: #fff; margin: 0 -54pt 22pt -88pt; padding: 6pt 140pt 24pt 88pt; border-bottom: 3pt solid #008fe1; text-transform: none; }
 
 /* contents as tiles */
 .toc, .toc tbody { display: block; width: 100%; }
 .toc colgroup { display: none; }
 .toc tbody { display: grid; grid-template-columns: 1fr 1fr; gap: 9pt; }
-.toc tr { display: flex; flex-direction: column; height: auto; border: 0.6pt solid #e0d5c2; border-top: 2.5pt solid #b08d57; padding: 9pt 12pt 10pt; background: #fff; }
+.toc tr { display: flex; flex-direction: column; height: auto; border: 0.6pt solid #d6e2ee; border-top: 2.5pt solid #008fe1; padding: 9pt 12pt 10pt; background: #fff; }
 .toc td { display: block; height: auto; max-height: none; line-height: 15pt; border: 0; overflow: visible; white-space: normal; width: auto !important; padding: 0; }
-.toc td.n { font-size: 20pt; line-height: 24pt; color: #b08d57; }
-.toc td.t { font-family: Cambria, Georgia, serif; font-size: 12pt; color: #1f2a37; }
-.toc td.p { text-align: left; font-size: 8.5pt; color: #7a7468; letter-spacing: 1pt; margin-top: 4pt; }
+.toc td.n { font-size: 20pt; line-height: 24pt; color: #008fe1; }
+.toc td.t { font-family: Cambria, Georgia, serif; font-size: 12pt; color: #0b2545; }
+.toc td.p { text-align: left; font-size: 8.5pt; color: #5b6570; letter-spacing: 1pt; margin-top: 4pt; }
 .toc td.p::before { content: "PAGE "; }
 
 /* covering letter: address block as a card */
-.addr { background: #f7f3ec; padding: 10pt 14pt; border-left: 3pt solid #b08d57; }
+.addr { background: #eef5fb; padding: 10pt 14pt; border-left: 3pt solid #008fe1; }
 .ref { text-align: right; font-style: italic; }
 
 /* approach: pillars as a 2 × 3 card grid */
 .pillars { display: grid; grid-template-columns: 1fr 1fr; gap: 10pt; }
-.pillars li { border: 0.6pt solid #e0d5c2; border-bottom: 0.6pt solid #e0d5c2; padding: 34pt 12pt 11pt 12pt; background: #fff; break-inside: avoid; }
+.pillars li { border: 0.6pt solid #d6e2ee; border-bottom: 0.6pt solid #d6e2ee; padding: 34pt 12pt 11pt 12pt; background: #fff; break-inside: avoid; }
 .pillars li::before { top: 8pt; left: 12pt; font-size: 18pt; }
 #sec-02 > p:not(.lead), #sec-02 .pillars li { font-size: 9.9pt; line-height: 13.2pt; }
 
@@ -165,53 +165,53 @@ ul.w-list li::before { content: "—"; }
 
 /* scope table: zebra rows, section rows as gold-numbered bands */
 table.scope td { border-bottom: 0; }
-table.scope tbody tr:not(.sec):not(.gap):not(.sub):not(.noterow):nth-child(even) td { background: #faf8f4; }
-table.scope tr.sec td { background: #1f2a37 !important; color: #fff; border: 0; }
-table.scope tr.sec td.sr { color: #d6b98a; }
-table.scope tr.sec td.fq { color: #d6b98a; }
-table.scope th { background: #fff; color: #1f2a37; border-bottom: 1.5pt solid #1f2a37; height: 22pt; }
+table.scope tbody tr:not(.sec):not(.gap):not(.sub):not(.noterow):nth-child(even) td { background: #f5f9fc; }
+table.scope tr.sec td { background: #0b2545 !important; color: #fff; border: 0; }
+table.scope tr.sec td.sr { color: #7fc4ec; }
+table.scope tr.sec td.fq { color: #7fc4ec; }
+table.scope th { background: #fff; color: #0b2545; border-bottom: 1.5pt solid #0b2545; height: 22pt; }
 
 /* fees: caption as a heading line */
-table.fees caption { background: none; color: #1f2a37; font-size: 13pt; padding: 0 0 6pt 0; border: 0; border-bottom: 1.5pt solid #1f2a37; height: auto; }
-table.fees td { border-bottom: 0.5pt solid #e7e0d4; }
-table.fees tbody tr:last-child td { font-family: Cambria, Georgia, serif; font-size: 11pt; color: #1f2a37; }
+table.fees caption { background: none; color: #0b2545; font-size: 13pt; padding: 0 0 6pt 0; border: 0; border-bottom: 1.5pt solid #0b2545; height: auto; }
+table.fees td { border-bottom: 0.5pt solid #d6e2ee; }
+table.fees tbody tr:last-child td { font-family: Cambria, Georgia, serif; font-size: 11pt; color: #0b2545; }
 
 /* T&C: clause headings in a numbered side style */
 .tc h4 { display: flex; gap: 8pt; border-bottom: 0; padding: 0; margin-top: 6pt; }
-.tc h4::before { content: ""; flex: none; width: 14pt; border-top: 1.5pt solid #b08d57; margin-top: 9pt; }
+.tc h4::before { content: ""; flex: none; width: 14pt; border-top: 1.5pt solid #008fe1; margin-top: 9pt; }
 
 /* glance stats as a single band */
 .g-stats { gap: 0; }
-.g-stat { border-radius: 0; border-bottom: 0; border-right: 0.6pt solid #3a4656; text-align: center; padding: 14pt 8pt; }
+.g-stat { border-radius: 0; border-bottom: 0; border-right: 0.6pt solid #23406a; text-align: center; padding: 14pt 8pt; }
 .g-stat:last-child { border-right: 0; }
 
 /* cover: light, centred, double frame */
-.cover { background: #f7f3ec; }
-.cover .band { background: #f7f3ec; }
-.cover .band::after { border: 3pt double #1f2a37; left: 28pt; right: 28pt; top: 28pt; bottom: 28pt; }
+.cover { background: #eef5fb; }
+.cover .band { background: #eef5fb; }
+.cover .band::after { border: 3pt double #0b2545; left: 28pt; right: 28pt; top: 28pt; bottom: 28pt; }
 .cover .logo { left: 0; right: 0; margin: 0 auto; top: 120pt; width: 60pt; }
-.cover .eyebrow { left: 0; width: 100%; text-align: center; top: 250pt; color: #8a6a3a; }
-.cover h1 { left: 60pt; width: 475pt; top: 272pt; text-align: center; color: #1f2a37; font-size: 32pt; line-height: 40pt; white-space: normal; }
-.cover h1::after { margin: 24pt auto 0 auto; border-top-color: #b08d57; }
-.cover .l2 { left: 0; width: 100%; text-align: center; top: 500pt; color: #8a6a3a; }
-.cover .v2 { left: 60pt; width: 475pt; text-align: center; top: 518pt; color: #1f2a37; font-size: 19pt; }
-.cover .l1 { left: 0; width: 100%; text-align: center; top: 640pt; color: #8a6a3a; }
-.cover .v1 { left: 0; width: 100%; text-align: center; top: 656pt; color: #1f2a37; }
-.cover .foot { left: 0; width: 100%; text-align: center; top: 730pt; color: #7a7468; }
+.cover .eyebrow { left: 0; width: 100%; text-align: center; top: 250pt; color: #1e7fc7; }
+.cover h1 { left: 60pt; width: 475pt; top: 272pt; text-align: center; color: #0b2545; font-size: 32pt; line-height: 40pt; white-space: normal; }
+.cover h1::after { margin: 24pt auto 0 auto; border-top-color: #008fe1; }
+.cover .l2 { left: 0; width: 100%; text-align: center; top: 500pt; color: #1e7fc7; }
+.cover .v2 { left: 60pt; width: 475pt; text-align: center; top: 518pt; color: #0b2545; font-size: 19pt; }
+.cover .l1 { left: 0; width: 100%; text-align: center; top: 640pt; color: #1e7fc7; }
+.cover .v1 { left: 0; width: 100%; text-align: center; top: 656pt; color: #0b2545; }
+.cover .foot { left: 0; width: 100%; text-align: center; top: 730pt; color: #5b6570; }
 .cover .foot .gap { display: inline-block; width: 18pt; height: auto; }
 
 /* acceptance: signature boxes stacked side by side with gold heads */
-.sign-grid td.a, .sign-grid td.b { background: #f7f3ec; border: 0; border-top: 3pt solid #b08d57; }
+.sign-grid td.a, .sign-grid td.b { background: #eef5fb; border: 0; border-top: 3pt solid #008fe1; }
 
 /* ---- fixes: one banner rule for every section opener ---- */
 @page { margin: 66pt 50pt 60pt 76pt; }
 @page wide { margin-right: 50pt; }
-.kicker { position: relative !important; display: block !important; background: #1f2a37 !important; color: #d6b98a !important;
+.kicker { position: relative !important; display: block !important; background: #0b2545 !important; color: #7fc4ec !important;
   margin: 0 -50pt 0 -76pt !important; padding: 18pt 140pt 0 76pt !important; border-radius: 0 !important; font-size: 8pt; letter-spacing: 3.5pt; }
 .kicker::after { display: none !important; }
 .kicker + h2, .kicker + .toc-title, .kicker + .tc-title {
-  position: relative; z-index: 0; background: #1f2a37 !important; color: #fff !important; text-transform: none;
-  margin: 0 -50pt 22pt -76pt !important; padding: 4pt 140pt 20pt 76pt !important; border: 0 !important; border-bottom: 3pt solid #b08d57 !important;
+  position: relative; z-index: 0; background: #0b2545 !important; color: #fff !important; text-transform: none;
+  margin: 0 -50pt 22pt -76pt !important; padding: 4pt 140pt 20pt 76pt !important; border: 0 !important; border-bottom: 3pt solid #008fe1 !important;
   font-family: Cambria, Georgia, serif; font-weight: 400; font-size: 25pt; line-height: 30pt; }
 .kicker + h2::after { display: none !important; }
 .kicker .knum { z-index: 2; right: 50pt; top: 8pt; font-size: 50pt; line-height: 56pt; }
