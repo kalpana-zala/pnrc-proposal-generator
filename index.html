@@ -427,7 +427,7 @@ function render(){
   }
   if(isModern&&window.buildGlanceHTML){const mk='<div class="section" id="sec-01">'; const i=body.indexOf(mk); if(i>=0) body=body.slice(0,i)+window.buildGlanceHTML(state)+body.slice(i);
     const tk='<table class="toc">'; const j=body.indexOf(tk); if(j>=0){const k=body.indexOf('<tr>',j); if(k>=0) body=body.slice(0,k)+`<tr><td class="n">00</td><td class="t">Proposal at a Glance<span class="dots"> ${".".repeat(160)}</span></td><td class="p"><span id="toc-00">00</span></td></tr>`+body.slice(k);}}
-  const doc=`<!DOCTYPE html><html spellcheck="false"><head><meta charset="utf-8"><base href="${base}"><title>${esc(fileName())}</title>
+  const doc=`<!DOCTYPE html><html lang="en-AU" spellcheck="false"><head><meta charset="utf-8"><base href="${base}"><title>${esc(fileName())}</title>
 <link rel="stylesheet" href="${isEng?"engagement.css":"proposal.css"}">${(state.template==="modern"||state.template==="detailed")?'<link rel="stylesheet" href="proposal-modern.css">':""}${state.template==="detailed"?'<link rel="stylesheet" href="proposal-detailed.css">':""}
 <style data-pagedjs-ignore>@media screen{html{background:#e9eef4}body{margin:0}.pagedjs_pages{zoom:var(--z,1);padding:18px 0}.pagedjs_page{background:#fff;margin:0 auto 18px;box-shadow:0 2px 14px #0b254526}}</style>
 <script>window.PagedConfig={auto:true,after:function(flow){try{
