@@ -168,3 +168,28 @@ ol.g-areas li::marker { color: var(--sky); font-weight: 700; }
 .g-steps span { flex: none; width: 20pt; height: 20pt; border-radius: 50%; background: var(--sky); color: #fff; font-weight: 700; text-align: center; line-height: 20pt; }
 .g-for { margin-top: 14pt; font-size: 8.5pt; color: var(--mute); }
 table.scope tr.noterow td { border: 0; background: none; padding-top: 18pt; font-family: "Calibri", "PNRCFallback", sans-serif; font-weight: 400; }
+
+/* ---------- Detailed template: Why PNRC ---------- */
+.w-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12pt; margin-bottom: 14pt; }
+.w-card { border: 0.6pt solid var(--line); border-radius: 8pt; padding: 12pt 14pt; position: relative; break-inside: avoid; }
+.w-ic { width: 26pt; height: 26pt; border-radius: 6pt; background: var(--navy); color: #fff; font-weight: 700; font-size: 9pt; line-height: 26pt; text-align: center; margin-bottom: 8pt; border-bottom: 2.5pt solid var(--sky); box-sizing: content-box; }
+.w-t { font-weight: 700; font-size: 11.5pt; line-height: 14pt; color: var(--navy); margin-bottom: 5pt; }
+.w-d { font-size: 9.8pt; line-height: 13.5pt; color: var(--ink); }
+ul.w-list { padding-left: 14pt; margin: 0; font-size: 9.8pt; line-height: 14pt; }
+ul.w-list li::before { top: 5.5pt; left: -11pt; width: 4pt; height: 4pt; }
+.w-values { margin-bottom: 14pt; }
+.w-chips { display: flex; flex-wrap: wrap; gap: 6pt; }
+.w-chips span { background: var(--tint); color: var(--navy); font-size: 9.5pt; padding: 3pt 9pt; border-radius: 10pt; }
+
+/* ---------- Detailed template: Scope Boundaries ---------- */
+.b-cols { display: flex; gap: 12pt; margin-bottom: 12pt; }
+.b-col { flex: 1; border-radius: 8pt; padding: 12pt 14pt; break-inside: avoid; }
+.b-col.in { background: #eef8f1; border-top: 4pt solid #2e9e5b; }
+.b-col.out { background: #fdf1f0; border-top: 4pt solid #c8503f; }
+.b-col.need { background: var(--tint); border-top: 4pt solid var(--sky); }
+.b-col.asm { background: #f6f7f9; border-top: 4pt solid var(--navy); }
+.b-h { font-weight: 700; font-size: 10.5pt; color: var(--navy); margin-bottom: 7pt; }
+.b-col ul { padding-left: 16pt; margin: 0; font-size: 9.6pt; line-height: 13.2pt; }
+.b-col ul li { margin-bottom: 3pt; }
+.b-col.in ul li::before { content: "✓"; background: none; color: #2e9e5b; font-weight: 700; width: auto; height: auto; top: 0; left: -13pt; }
+.b-col.out ul li::before { content: "✕"; background: none; color: #c8503f; font-weight: 700; width: auto; height: auto; top: 0; left: -13pt; }

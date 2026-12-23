@@ -69,7 +69,7 @@ body:not(.eng) .t-eng{display:none!important}
 <header>
   <img src="assets/logo.png" alt="PNRC">
   <h1>Proposal Generator</h1>
-  <select id="tpl" aria-label="Proposal template" title="Choose which proposal format to make"><option value="pnrc">PNRC Proposal – Classic</option><option value="modern">PNRC Proposal – Modern</option><option value="eng">Engagement Proposal</option></select>
+  <select id="tpl" aria-label="Proposal template" title="Choose which proposal format to make"><option value="pnrc">PNRC Proposal – Classic</option><option value="modern">PNRC Proposal – Modern</option><option value="detailed">PNRC Proposal – Detailed</option><option value="eng">Engagement Proposal</option></select>
   <select id="saved" aria-label="Saved proposals"></select>
   <button class="btn ghost" id="bNew">New</button>
   <button class="btn ghost" id="bSample" title="Load the Koiop Connect sample proposal">Sample</button>
@@ -370,7 +370,7 @@ function refreshSaved(){
   const s=allSaved(), ids=Object.keys(s).sort((a,b)=>(s[b].updated||0)-(s[a].updated||0));
   $("saved").innerHTML=`<option value="">— Saved proposals (${ids.length}) —</option>`+ids.map(id=>`<option value="${esc(id)}" ${id===currentId?"selected":""}>${esc(s[id].name)}</option>`).join("");
 }
-function nameOf(){const c=state.client;return `${state.template==="eng"?"[Engagement] ":state.template==="modern"?"[Modern] ":""}${c.short_name||c.legal_name||"Untitled"}${c.ref_no&&state.template!=="eng"?" · "+c.ref_no:""}`}
+function nameOf(){const c=state.client;return `${state.template==="eng"?"[Engagement] ":state.template==="modern"?"[Modern] ":state.template==="detailed"?"[Detailed] ":""}${c.short_name||c.legal_name||"Untitled"}${c.ref_no&&state.template!=="eng"?" · "+c.ref_no:""}`}
 $("bSave").onclick=()=>{readForm(); const s=allSaved(); currentId=currentId||("p"+Date.now()); s[currentId]={name:nameOf(),data:clone(state),updated:Date.now()}; store.set(KEY,s); store.set(CUR+"_id",currentId); refreshSaved(); flash("Saved in this browser");};
 $("saved").onchange=()=>{const id=$("saved").value; if(!id) return; const s=allSaved(); state=clone(s[id].data); currentId=id; store.set(CUR+"_id",id); fillForm(); changed(true);};
 $("bDel").onclick=()=>{if(!currentId) return flash("Nothing selected to delete"); const s=allSaved(); const n=s[currentId]?.name; delete s[currentId]; store.set(KEY,s); currentId=null; store.set(CUR+"_id",null); refreshSaved(); flash(`Deleted “${n||""}”`);};
@@ -415,15 +415,23 @@ function render(){
   const isEng=state.template==="eng";
   let body=isEng?window.buildEngagementBody(state):window.buildProposalBody(state);
   body=keepClauses(body);
-  if(state.template==="modern"&&window.buildGlanceHTML){const mk='<div class="section" id="sec-01">'; const i=body.indexOf(mk); if(i>=0) body=body.slice(0,i)+window.buildGlanceHTML(state)+body.slice(i);
+  const isModern=state.template==="modern"||state.template==="detailed";
+  if(state.template==="detailed"&&window.buildWhyHTML){
+    body=body.replace('<div class="section wide" id="sec-04">', window.buildWhyHTML(state)+'<div class="section wide" id="sec-04">');
+    body=body.replace('<div class="section flow wide" id="sec-05">', window.buildBoundariesHTML(state)+'<div class="section wide" id="sec-05">');
+    const row=(n,t)=>`<tr><td class="n">${n.toUpperCase()}</td><td class="t">${t}<span class="dots"> ${".".repeat(160)}</span></td><td class="p"><span id="toc-${n}">00</span></td></tr>`;
+    body=body.replace(/(<span id="toc-03">00<\/span><\/td><\/tr>)/, '$1'+row("03a","Why PNRC"));
+    body=body.replace(/(<span id="toc-04">00<\/span><\/td><\/tr>)/, '$1'+row("04a","Scope Boundaries"));
+  }
+  if(isModern&&window.buildGlanceHTML){const mk='<div class="section" id="sec-01">'; const i=body.indexOf(mk); if(i>=0) body=body.slice(0,i)+window.buildGlanceHTML(state)+body.slice(i);
     const tk='<table class="toc">'; const j=body.indexOf(tk); if(j>=0){const k=body.indexOf('<tr>',j); if(k>=0) body=body.slice(0,k)+`<tr><td class="n">00</td><td class="t">Proposal at a Glance<span class="dots"> ${".".repeat(160)}</span></td><td class="p"><span id="toc-00">00</span></td></tr>`+body.slice(k);}}
   const doc=`<!DOCTYPE html><html spellcheck="false"><head><meta charset="utf-8"><base href="${base}"><title>${esc(fileName())}</title>
-<link rel="stylesheet" href="${isEng?"engagement.css":"proposal.css"}">${state.template==="modern"?'<link rel="stylesheet" href="proposal-modern.css">':""}
+<link rel="stylesheet" href="${isEng?"engagement.css":"proposal.css"}">${(state.template==="modern"||state.template==="detailed")?'<link rel="stylesheet" href="proposal-modern.css">':""}
 <style data-pagedjs-ignore>@media screen{html{background:#e9eef4}body{margin:0}.pagedjs_pages{zoom:var(--z,1);padding:18px 0}.pagedjs_page{background:#fff;margin:0 auto 18px;box-shadow:0 2px 14px #0b254526}}</style>
 <script>window.PagedConfig={auto:true,after:function(flow){try{
   var pg=function(id){var el=document.getElementById(id);if(!el)return null;var p=el.closest('.pagedjs_page');return p?+p.dataset.pageNumber:null};
   var two=function(n){return (n<10?'0':'')+n};
-  ${JSON.stringify((state.template==="modern"?["00"]:[]).concat(window.PROPOSAL_TOC.map(t=>t[0])))}.forEach(function(n){var s=pg('sec-'+n),e=pg('end-'+n),t=document.getElementById('toc-'+n);if(!t||!s)return;t.textContent=(e&&e!==s)?two(s)+' \u2013 '+two(e):two(s);});
+  ${JSON.stringify((state.template==="modern"?["00"]:state.template==="detailed"?["00","03a","04a"]:[]).concat(window.PROPOSAL_TOC.map(t=>t[0])))}.forEach(function(n){var s=pg('sec-'+n),e=pg('end-'+n),t=document.getElementById('toc-'+n);if(!t||!s)return;t.textContent=(e&&e!==s)?two(s)+' \u2013 '+two(e):two(s);});
   parent.postMessage({pnrc:'done',pages:flow.total},'*');}catch(err){parent.postMessage({pnrc:'error',msg:String(err)},'*')}}};<\/script>
 <script src="vendor/paged.polyfill.min.js"><\/script></head><body>${body}</body></html>`;
   rendering=true; $("status").textContent="Building preview…";
