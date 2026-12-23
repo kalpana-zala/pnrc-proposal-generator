@@ -52,6 +52,13 @@ dialog{border:0;border-radius:10px;padding:20px 22px;max-width:560px;width:92vw;
 dialog h3{margin:0 0 8px;color:var(--navy)}
 dialog ol{padding-left:20px;margin:8px 0 14px}
 dialog .row{display:flex;gap:8px;justify-content:flex-end;margin-top:12px}
+#edbar{display:none;gap:6px;align-items:center;padding:6px 14px;border-bottom:1px solid var(--line);background:#f4f8fc;flex-wrap:wrap}
+#edbar.on{display:flex}
+#edbar select{padding:4px 6px;border:1px solid #c9d3de;border-radius:5px;min-height:28px;font-size:12.5px}
+#edbar .btn.sm{min-width:30px}
+#edbar input[type=color]{width:34px;height:28px;padding:1px;border:1px solid #c9d3de;border-radius:5px}
+#edbar .note{font-size:11.5px;color:var(--muted)}
+#bEdit.on{background:var(--blue);color:#fff;border-color:var(--blue)}
 @media (max-width:1000px){main{grid-template-columns:1fr;overflow:auto}#form{border-right:0}#pv{height:80vh}body{overflow:auto;height:auto}}
 </style>
 </head>
@@ -115,9 +122,22 @@ dialog .row{display:flex;gap:8px;justify-content:flex-end;margin-top:12px}
 <section id="pv">
   <div id="pvbar">
     <button class="btn sm" id="bRef">Refresh preview</button>
+    <button class="btn sm" id="bEdit" title="Edit text, font and size directly on the page">✎ Edit on page</button>
     <span id="status">Preparing preview…</span>
     <span class="sp" style="flex:1"></span>
     <span class="badge" id="fontBadge">Checking fonts…</span>
+  </div>
+  <div id="edbar" role="toolbar" aria-label="Text formatting">
+    <select id="eFont" title="Font"><option value="">Font</option><option>Calibri Light</option><option>Calibri</option><option>Arial</option><option>Cambria</option><option>Times New Roman</option><option>Georgia</option><option>Verdana</option></select>
+    <select id="eSize" title="Font size"><option value="">Size</option><option>8</option><option>9</option><option>10</option><option>10.5</option><option>11</option><option>12</option><option>14</option><option>16</option><option>18</option><option>20</option><option>24</option><option>28</option></select>
+    <button class="btn sm" data-c="bold" title="Bold (Ctrl+B)"><b>B</b></button>
+    <button class="btn sm" data-c="italic" title="Italic (Ctrl+I)"><i>I</i></button>
+    <button class="btn sm" data-c="underline" title="Underline (Ctrl+U)"><u>U</u></button>
+    <input type="color" id="eColor" value="#0b2545" title="Text colour">
+    <button class="btn sm" data-c="removeFormat" title="Clear formatting">Clear</button>
+    <button class="btn sm" data-c="undo" title="Undo (Ctrl+Z)">↶</button>
+    <button class="btn sm" data-c="redo" title="Redo (Ctrl+Y)">↷</button>
+    <span class="note">Select text on the page, then pick a font, size or style. Do page edits last: changing the form rebuilds the preview.</span>
   </div>
   <iframe id="frame" title="Proposal preview"></iframe>
 </section>
@@ -210,12 +230,12 @@ const KOIOP = {
     [10, "Invoices Mailbox Monitoring", "", "a", "Monitor and address all emails relating to claiming and aged receivables", "Daily"],
     [10, "Invoices Mailbox Monitoring", "", "b", "Communicate exceptional matters to the respective team member", "Daily"]
   ].map(([sec,title,sub,item,text,freq])=>({sec,title,sub,item,text,freq})),
-  fees:[{table:"For the First Six Fortnights",sr:"1",particulars:"Dedicated Team Member",hours:"16",hours_note:"(Estimated)",rate:"25",week:"",fortnight:""}]
+  fees:[{table:"For the First 12 Weeks",sr:"1",particulars:"Dedicated Team Member",hours:"16",hours_note:"(Estimated)",rate:"25",week:"",fortnight:""}]
 };
 
 const $=id=>document.getElementById(id);
 const FIELDS=["legal_name","short_name","contact_names","contact_title","address","ref_no","date","services_title","subject","systems","commencement","resourcing_note"];
-const KEY="pnrc_proposals_v1", CUR="pnrc_current_v4";
+const KEY="pnrc_proposals_v1", CUR="pnrc_current_v5";
 const clone=o=>JSON.parse(JSON.stringify(o));
 const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -260,7 +280,7 @@ document.addEventListener("click",ev=>{
   b.dataset.t==="scope"?renderScope():renderFees(); changed();
 });
 $("addScope").onclick=()=>{const last=state.scope[state.scope.length-1]||{}; state.scope.push({sec:last.sec||"1",title:last.title||"",sub:last.sub||"",item:"",text:"",freq:""}); renderScope(); changed();};
-$("addFee").onclick=()=>{const last=state.fees[state.fees.length-1]||{}; state.fees.push({table:last.table||"For the First Six Fortnights",sr:String((+last.sr||0)+1),particulars:"",hours:"",hours_note:"",rate:"",week:"",fortnight:""}); renderFees(); changed();};
+$("addFee").onclick=()=>{const last=state.fees[state.fees.length-1]||{}; state.fees.push({table:last.table||"For the First 12 Weeks",sr:String((+last.sr||0)+1),particulars:"",hours:"",hours_note:"",rate:"",week:"",fortnight:""}); renderFees(); changed();};
 
 /* paste from Excel */
 $("pasteScope").onclick=()=>{$("pasteBox").value="";$("dPaste").showModal()};
@@ -298,6 +318,8 @@ let timer=null, rendering=false;
 function changed(now){store.set(CUR,state); clearTimeout(timer); $("status").textContent="Changes pending…"; timer=setTimeout(render, now?10:900);}
 function fileName(){const n=(state.client.short_name||state.client.legal_name||"Client").replace(/[^A-Za-z0-9]+/g,"_").replace(/^_|_$/g,""); return `Proposal_${n}_and_PNRC_Partnership`;}
 function render(){
+  if(pageEdited && !confirm("You have formatting edits on the page. Rebuilding the preview will remove them. Continue?")){$("status").textContent="Preview not rebuilt – your page edits are kept"; return;}
+  pageEdited=false; if(editing) setEdit(false);
   readForm();
   const base=location.href.replace(/[^/]*$/,"");
   const body=window.buildProposalBody(state);
@@ -323,10 +345,32 @@ function fitZoom(){try{const d=$("frame").contentDocument; const w=$("frame").cl
 new ResizeObserver(fitZoom).observe($("frame"));
 $("bRef").onclick=()=>render();
 
+/* ---------- edit on page (Word-style formatting) ---------- */
+let editing=false, pageEdited=false;
+const fdoc=()=>$("frame").contentDocument;
+function setEdit(on){
+  editing=on; $("bEdit").classList.toggle("on",on); $("edbar").classList.toggle("on",on);
+  $("bEdit").textContent=on?"✓ Done editing":"✎ Edit on page";
+  try{const d=fdoc(); d.designMode=on?"on":"off"; if(on){d.execCommand("styleWithCSS",false,true); d.addEventListener("input",()=>{pageEdited=true},{once:false});}}catch{}
+}
+$("bEdit").onclick=()=>setEdit(!editing);
+function cmd(c,v){const d=fdoc(); $("frame").contentWindow.focus(); d.execCommand("styleWithCSS",false,true); d.execCommand(c,false,v); pageEdited=true;}
+document.querySelectorAll("#edbar [data-c]").forEach(b=>{b.onmousedown=ev=>ev.preventDefault(); b.onclick=()=>cmd(b.dataset.c);});
+$("eFont").onchange=()=>{if($("eFont").value) cmd("fontName",$("eFont").value); $("eFont").value="";};
+$("eColor").oninput=()=>cmd("foreColor",$("eColor").value);
+$("eSize").onchange=()=>{
+  const pt=$("eSize").value; $("eSize").value=""; if(!pt) return;
+  const d=fdoc(); $("frame").contentWindow.focus();
+  d.execCommand("styleWithCSS",false,false); d.execCommand("fontSize",false,"7");
+  d.querySelectorAll('font[size="7"]').forEach(f=>{f.removeAttribute("size"); f.style.fontSize=pt+"pt"; f.style.lineHeight="normal"; f.querySelectorAll("*").forEach(x=>x.style.fontSize="")});
+  d.querySelectorAll("span").forEach(sp=>{if(sp.style.fontSize==="xxx-large"){sp.style.fontSize=pt+"pt"}});
+  d.execCommand("styleWithCSS",false,true); pageEdited=true;
+};
+
 /* ---------- PDF ---------- */
-function doPrint(){const w=$("frame").contentWindow; w.focus(); w.print();}
+function doPrint(){const was=editing; try{fdoc().designMode="off"}catch{} const w=$("frame").contentWindow; w.focus(); w.print(); if(was) try{fdoc().designMode="on"}catch{}}
 $("bPdf").onclick=()=>{
-  if(rendering||timer&&$("status").textContent.startsWith("Changes")){clearTimeout(timer); render(); flash("Preview updated – click Download PDF again in a moment"); return;}
+  if(!pageEdited&&(rendering||timer&&$("status").textContent.startsWith("Changes"))){clearTimeout(timer); render(); flash("Preview updated – click Download PDF again in a moment"); return;}
   if(store.get("pnrc_noPrintTip",false)) return doPrint();
   $("dPdf").showModal();
 };

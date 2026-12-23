@@ -5,6 +5,7 @@ const rich = s => e(s).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
 const TOC = [["01","Covering Letter"],["02","Approach & Methodology"],["03","Our Team"],["04","Scope of Work"],["05","Fees & Invoice Terms"],["06","Terms & Conditions"],["07","ISO Certification"],["08","Conclusion & Acceptance"],["09","Contact Us"]];
 const CERTS = ["assets/cert1.svg","assets/cert2.svg"];
 const num = v => { const n = parseFloat(String(v ?? "").replace(/,/g,"")); return isNaN(n) ? null : n; };
+const usd = v => { const m = money(v); return m ? m + "$" : ""; };
 const money = v => { if (v === null || v === undefined || v === "") return ""; const n = num(v); if (n === null) return e(v); return Number.isInteger(n) ? n.toLocaleString("en-AU") : n.toLocaleString("en-AU",{minimumFractionDigits:2,maximumFractionDigits:2}); };
 
 function buildScope(rows){
@@ -48,8 +49,8 @@ function feeHTML(tables){
   return tables.map(t=>`<table class="fees"><caption>${e(t.title)}</caption>
     <colgroup><col class="f1"><col class="f2"><col class="f3"><col class="f4"><col class="f5"><col class="f6"></colgroup>
     <tr><th>Sr.</th><th class="l">Particulars</th><th>No. of Hours</th><th>Rate ($)</th><th>Amount / Week ($)</th><th>Amount / Fortnight ($)</th></tr>
-    ${t.rows.map(r=>`<tr><td>${e(r.sr)}</td><td class="l">${e(r.particulars)}</td><td>${money(r.hours)}${r.hours_note?`<br><span class="hn">${e(r.hours_note)}</span>`:""}</td><td>${money(r.rate)}</td><td>${money(r.w)}</td><td>${money(r.f)}</td></tr>`).join("")}
-    ${t.total?`<tr class="total"><td></td><td class="l">Total</td><td></td><td></td><td>${money(t.tw)}</td><td>${money(t.tf)}</td></tr>`:""}
+    ${t.rows.map(r=>`<tr><td>${e(r.sr)}</td><td class="l">${e(r.particulars)}</td><td>${money(r.hours)}${r.hours_note?`<br><span class="hn">${e(r.hours_note)}</span>`:""}</td><td>${usd(r.rate)}</td><td>${usd(r.w)}</td><td>${usd(r.f)}</td></tr>`).join("")}
+    ${t.total?`<tr class="total"><td></td><td class="l">Total</td><td></td><td></td><td>${usd(t.tw)}</td><td>${usd(t.tf)}</td></tr>`:""}
   </table>`).join("");
 }
 function certHTML(){
@@ -210,7 +211,7 @@ ${TOC.map(([n,tt])=>`<tr><td class="n">${n}</td><td class="t">${e(tt)}<span clas
   <div class="kicker">Section 04</div>
   <h2>Scope of Work</h2>
   <table class="scope"><colgroup><col class="c1"><col class="c2"><col class="c3"><col class="c4"></colgroup>
-    <thead><tr><th colspan="2">Sr.<br>No.</th><th>Roles and Responsibilities</th><th>Frequency</th></tr></thead>
+    <thead><tr><th colspan="2"></th><th>Roles and Responsibilities</th><th>Frequency</th></tr></thead>
     <tbody>
 ${scopeHTML(scopeRows)}
     </tbody>

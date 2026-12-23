@@ -140,7 +140,7 @@ table.scope tr { break-inside: avoid; }
 table.fees { width: 510.1pt; border-collapse: collapse; table-layout: fixed; margin: 0 0 0 0.5pt; break-inside: avoid; }
 table.fees caption { caption-side: top; text-align: left; background: #0b2545; color: #fff; font-size: 10pt; line-height: 12pt; height: 23.8pt; box-sizing: border-box; padding: 5.95pt 7.3pt 0 7.3pt; border: 0.5pt solid #d6dee6; border-bottom: 0; }
 table.fees col.f1 { width: 34.9pt; } table.fees col.f2 { width: 160pt; } table.fees col.f3 { width: 75pt; } table.fees col.f4 { width: 65pt; } table.fees col.f5 { width: 80pt; } table.fees col.f6 { width: 95.2pt; }
-table.fees th { background: #e4eef8; color: #0b2545; font-weight: 300; font-size: 8pt; line-height: 10pt; height: 19.2pt; padding: 0 5pt; border: 0.2pt solid #d6dee6; text-align: center; vertical-align: middle; }
+table.fees th { background: #e4eef8; color: #0b2545; font-weight: 300; font-size: 10.6pt; line-height: 12.9pt; height: 21pt; padding: 2pt 4pt; border: 0.2pt solid #d6dee6; text-align: center; vertical-align: middle; }
 table.fees td { font-size: 9pt; line-height: 11pt; color: #222b33; height: 32pt; padding: 0 5pt; border: 0.2pt solid #d6dee6; border-bottom-width: 0.5pt; text-align: center; vertical-align: middle; }
 table.fees th.l, table.fees td.l { text-align: left; }
 table.fees td .hn { font-size: 10.6pt; line-height: 12.9pt; }
