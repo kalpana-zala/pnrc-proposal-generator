@@ -406,7 +406,6 @@ function keepClauses(html){
       });
     });
     if(state.template==="detailed") doc.querySelectorAll(".kicker").forEach(k=>{const n=k.nextElementSibling; if(n&&(n.tagName==="H2"||n.classList.contains("toc-title")||n.classList.contains("tc-title"))){const w=doc.createElement("div"); w.className="opener"; k.parentNode.insertBefore(w,k); w.appendChild(k); w.appendChild(n);}});
-    if(state.template==="detailed") doc.querySelectorAll(".kicker").forEach(k=>{const m=/^\s*Section\s+(\d+)(.*)$/i.exec(k.textContent); if(m) k.innerHTML=`<span class="klab">Section${e2(m[2])}</span><span class="knum">${m[1]}</span>`;});
     return doc.body.innerHTML;
   }catch{return html}
 }
