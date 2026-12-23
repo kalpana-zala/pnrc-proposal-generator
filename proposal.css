@@ -229,3 +229,6 @@ table.scope tr.noterow .callout { margin: 0; }
 /* justified body text: right edge aligned like the left; hyphenation keeps word gaps even */
 p, li { text-align: justify; text-justify: inter-word; hyphens: auto; -webkit-hyphens: auto; }
 .addr p, .ref, .subject, .toc-foot, .sig *, .sign-grid *, td p, td li, .g-steps *, .w-chips *, .g-for, .cover *, .back * { text-align: left; hyphens: manual; }
+/* force the same justified alignment on every page (overrides section-specific left alignment) */
+p, li { text-align: justify !important; hyphens: auto; -webkit-hyphens: auto; }
+.addr p, p.ref, .ref, p.subject, .subject, .toc-foot, .sig *, .sign-grid *, td p, td li, .g-steps *, .w-chips *, .g-for, .cover *, .back *, .callout .title, ol.g-areas li, .b-col li, ul.w-list li, .g-why * { text-align: left !important; }
