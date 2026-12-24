@@ -1,6 +1,6 @@
 /* Numberz Insight – "Compact" design: numbered sections, two-column terms, smallest page count.
    Loaded after engagement.css + numberz.css. Designed and developed by Kalpana Zala */
-@page { margin: 84pt 44pt 54pt 44pt; @top-left { padding-top: 24pt; } @bottom-right { content: "Page " counter(page) " of " counter(pages); font-family: Arial, sans-serif; font-size: 7.5pt; color: #7a7a7a; vertical-align: top; padding-top: 20pt; } }
+@page { margin: 84pt 44pt 54pt 44pt; @top-left { content: element(logo); vertical-align: top; padding-top: 24pt; } @bottom-right { content: "Page " counter(page) " of " counter(pages); font-family: Arial, sans-serif; font-size: 7.5pt; color: #7a7a7a; vertical-align: top; padding-top: 20pt; } }
 body { font-family: Arial, "Liberation Sans", sans-serif; font-size: 8.8pt; line-height: 12pt; color: #333; counter-reset: sec; }
 p { margin: 0 0 6pt 0; }
 .logo-run img { height: 42pt; }
@@ -64,3 +64,32 @@ ul.dots { margin: 0 0 5pt 0; padding-left: 12pt; }
 .conf .who { font-size: 10pt; line-height: 13pt; margin-bottom: 18pt; }
 .conf .sig { height: 46pt; }
 .conf .sign-space { height: 46pt; border-bottom: 0.75pt solid #333; width: 200pt; margin-bottom: 4pt; }
+
+/* ---- more breathing room ---- */
+@page { margin: 88pt 50pt 58pt 50pt; }
+body { font-size: 9.6pt; line-height: 14pt; }
+p { margin-bottom: 8pt; }
+#eng-ss { break-before: page; }
+#eng-ss > h2.st:first-child { margin-top: 0; }
+h2.st { font-size: 13.5pt; line-height: 18pt; padding: 7pt 12pt; margin: 22pt 0 14pt 0; }
+.toc-item { padding: 10pt 0; }
+.toc-t { font-size: 11.5pt; } .toc-d { font-size: 9pt; }
+.toc-note { margin-top: 14pt; }
+.parties { font-size: 10.5pt; line-height: 16pt; margin-bottom: 12pt; }
+.scope-h { font-size: 10pt; line-height: 14pt; margin-bottom: 12pt; }
+.svc-h, .add-h { margin-bottom: 8pt; }
+ul.svc, ul.notes { font-size: 10pt; line-height: 17pt; }
+.monthly { margin-top: 12pt; }
+.add-h { margin-top: 18pt; }
+.past { font-size: 10pt; line-height: 15pt; margin-bottom: 12pt; }
+table.pay { font-size: 10pt; }
+table.pay tr.r1 td { height: 28pt; } table.pay tr.r2 td { height: 26pt; } table.pay tr.r3 td { height: 28pt; }
+#eng-tc { column-gap: 28pt; }
+#eng-tc p, #eng-tc li { font-size: 9.2pt; line-height: 13.6pt; }
+#eng-tc p { margin-bottom: 8pt; }
+#eng-tc .addr { margin-bottom: 12pt; } #eng-tc .dear { margin-bottom: 10pt; } #eng-tc .el { margin-bottom: 12pt; font-size: 10.5pt; }
+h3 { font-size: 10pt; line-height: 13pt; margin: 14pt 0 6pt 0; }
+ul.dots { margin-bottom: 8pt; padding-left: 14pt; }
+.pg.conf { margin-top: 22pt; }
+.conf h3 { font-size: 11pt; }
+.conf .who { font-size: 11pt; line-height: 14pt; margin-bottom: 22pt; }

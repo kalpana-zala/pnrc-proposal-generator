@@ -1,6 +1,6 @@
 /* Numberz Insight – "Modern" design: charcoal + gold from the Numberz logo, flowing sections, tighter spacing.
    Loaded after engagement.css + numberz.css. Designed and developed by Kalpana Zala */
-@page { margin: 92pt 50pt 58pt 50pt; @top-left { padding-top: 26pt; } }
+@page { margin: 92pt 50pt 58pt 50pt; @top-left { content: element(logo); vertical-align: top; padding-top: 26pt; } }
 body { font-family: Arial, "Liberation Sans", sans-serif; font-size: 9.4pt; line-height: 13pt; color: #3a3a3a; }
 p { margin: 0 0 7pt 0; }
 .logo-run img { height: 48pt; }
@@ -59,3 +59,7 @@ ul.dots { margin-bottom: 7pt; }
 .conf .who { font-size: 11pt; line-height: 14pt; margin-bottom: 24pt; }
 .conf .sign-space { height: 60pt; border-bottom: 0.75pt solid #3d3d3d; width: 220pt; margin-bottom: 6pt; }
 #eng-ps { break-inside: avoid; }
+
+/* contents on its own page; Service Summary starts on the next page */
+#eng-ss { break-before: page; }
+#eng-ss > h2.st:first-child { margin-top: 0; }
