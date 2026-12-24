@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PNRC Engagement Proposal Generator</title>
+<meta name="robots" content="noindex, nofollow">
+<style>
+:root{--navy:#0b2545;--blue:#1e7fc7;--ink:#1d2630;--muted:#5b6570;--line:#d9e1ea;--bg:#f4f7fb;--tint:#eef4fa}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;font:14px/1.45 "Segoe UI",system-ui,-apple-system,sans-serif;color:var(--ink);background:var(--bg);height:100vh;display:flex;flex-direction:column;overflow:hidden}
+header{background:var(--navy);color:#fff;display:flex;align-items:center;gap:12px;padding:10px 18px;flex-wrap:wrap}
+header img{height:30px}
+header h1{font-size:17px;font-weight:600;margin:0 12px 0 0}
+header .sp{flex:1}
+select,input,textarea,button{font:inherit}
+.btn{border:1px solid var(--line);background:#fff;color:var(--ink);padding:7px 12px;border-radius:6px;cursor:pointer;min-height:34px}
+.btn:hover{border-color:var(--blue)}
+.btn.pri{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:600}
+.btn.pri:hover{background:#176aa8}
+.btn.ghost{background:transparent;color:#fff;border-color:#ffffff55}
+.btn.sm{padding:3px 8px;min-height:28px;font-size:12px}
+.btn.x{color:#b42318}
+header select{padding:7px 8px;border-radius:6px;border:0;min-height:34px;max-width:260px}
+main{flex:1;display:grid;grid-template-columns:minmax(0,560px) minmax(0,1fr);min-height:0}
+#form{overflow:auto;padding:16px 18px 40px;border-right:1px solid var(--line);background:#fff}
+#pv{display:flex;flex-direction:column;min-height:0}
+#pvbar{display:flex;gap:10px;align-items:center;padding:8px 14px;border-bottom:1px solid var(--line);background:#fff;flex-wrap:wrap}
+#status{color:var(--muted);font-size:12px}
+.badge{font-size:12px;padding:2px 8px;border-radius:10px;background:var(--tint);color:var(--navy)}
+.badge.warn{background:#fff4e5;color:#8a4b00}
+iframe{flex:1;border:0;width:100%;background:#e9eef4}
+fieldset{border:1px solid var(--line);border-radius:8px;margin:0 0 16px;padding:12px 14px 14px}
+legend{font-weight:600;color:var(--navy);padding:0 6px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px}
+.grid .f{grid-column:1/-1}
+label{display:block;font-size:12px;color:var(--muted);margin-bottom:3px}
+input,textarea{width:100%;padding:7px 9px;border:1px solid #c9d3de;border-radius:6px;background:#fff;color:var(--ink)}
+input:focus,textarea:focus,select:focus{outline:2px solid #1e7fc755;border-color:var(--blue)}
+textarea{resize:vertical;min-height:58px}
+.hint{font-size:11.5px;color:var(--muted);margin-top:3px}
+table.ed{width:100%;border-collapse:collapse;font-size:12.5px}
+table.ed th{background:var(--tint);color:var(--navy);text-align:left;font-weight:600;padding:5px;position:sticky;top:0}
+table.ed td{padding:3px;border-bottom:1px solid #eef1f5;vertical-align:top}
+table.ed input,table.ed textarea{padding:4px 6px;font-size:12.5px;border-radius:4px}
+table.ed textarea{min-height:30px;height:30px}
+.acts{white-space:nowrap}
+.tools{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.edwrap{max-height:420px;overflow:auto;border:1px solid var(--line);border-radius:6px}
+footer{font-size:11.5px;color:var(--muted);text-align:center;padding:6px;border-top:1px solid var(--line);background:#fff}
+dialog{border:0;border-radius:10px;padding:20px 22px;max-width:560px;width:92vw;box-shadow:0 20px 60px #0004}
+dialog h3{margin:0 0 8px;color:var(--navy)}
+dialog ol{padding-left:20px;margin:8px 0 14px}
+dialog .row{display:flex;gap:8px;justify-content:flex-end;margin-top:12px}
+#edbar{display:none;gap:6px;align-items:center;padding:6px 14px;border-bottom:1px solid var(--line);background:#f4f8fc;flex-wrap:wrap}
+#edbar.on{display:flex}
+#edbar select{padding:4px 6px;border:1px solid #c9d3de;border-radius:5px;min-height:28px;font-size:12.5px}
+#edbar .btn.sm{min-width:30px}
+#edbar input[type=color]{width:34px;height:28px;padding:1px;border:1px solid #c9d3de;border-radius:5px}
+#edbar .note{font-size:11.5px;color:var(--muted)}
+#bEdit.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+#tpl{font-weight:600}
+body.eng .t-pnrc{display:none!important}
+body:not(.eng) .t-eng{display:none!important}
+@media (max-width:1000px){main{grid-template-columns:1fr;overflow:auto}#form{border-right:0}#pv{height:80vh}body{overflow:auto;height:auto}}
+</style>
+</head>
+<body class="eng">
+<header>
+  <img src="assets/logo.png" alt="PNRC">
+  <h1>Engagement Proposal Generator</h1>
+  <select id="tpl" aria-label="Proposal template" style="display:none"><option value="eng">Engagement Proposal</option></select>
+  <select id="saved" aria-label="Saved proposals"></select>
+  <button class="btn ghost" id="bNew">New</button>
+  <button class="btn ghost" id="bSample" title="Load the Koiop Connect sample proposal">Sample</button>
+  <button class="btn ghost" id="bSave">Save</button>
+  <button class="btn ghost" id="bDel">Delete</button>
+  <button class="btn ghost" id="bExp">Export</button>
+  <button class="btn ghost" id="bImp">Import</button>
+  <input type="file" id="fImp" accept=".json" hidden>
+  <span class="sp"></span>
+  <button class="btn pri" id="bPdf">Download PDF</button>
+</header>
+
+<main>
+<section id="form">
+  <fieldset>
+    <legend>Client details</legend>
+    <div class="grid">
+      <div class="f"><label for="legal_name">Client legal name</label><input id="legal_name" placeholder="Koiop Connect Services Pty. Ltd."><div class="hint">Used everywhere: cover, page header, letter, team page and acceptance – type it exactly as registered</div></div>
+      <div class="t-pnrc"><label for="short_name">Short name (used in paragraphs)</label><input id="short_name"></div>
+      <div><label for="contact_title">Contact title</label><input id="contact_title"></div>
+      <div class="f"><label for="contact_names">Contact person(s)</label><input id="contact_names"></div>
+      <div class="f t-pnrc"><label for="address">Client address</label><textarea id="address" rows="2"></textarea><div class="hint">One line per address line</div></div>
+    </div>
+  </fieldset>
+
+  <fieldset class="t-eng">
+    <legend>Engagement proposal</legend>
+    <div class="grid">
+      <div><label for="e_abn">Client ABN</label><input id="e_abn" placeholder="49 626 719 757"></div>
+      <div><label for="e_effective_date">Effective date</label><input id="e_effective_date" type="date"></div>
+      <div><label for="e_salutation">Salutation (Dear …)</label><input id="e_salutation" placeholder="auto: first names of contact person(s)"></div>
+      <div><label for="e_fy">Financial year</label><input id="e_fy" placeholder="2026-27"></div>
+      <div class="f"><label for="e_service_heading">Service type line (blue, underlined)</label><input id="e_service_heading"></div>
+      <div class="f"><label for="e_services">Scope of services</label><textarea id="e_services" rows="7"></textarea><div class="hint">One service per line – each line becomes a bullet. Wrap text in **double stars** for bold</div></div>
+      <div class="f"><label for="e_monthly_line">Invoicing line (bold, under the services)</label><input id="e_monthly_line"></div>
+      <div class="f"><label for="e_notes_heading">Additional conditions heading</label><input id="e_notes_heading"></div>
+      <div class="f"><label for="e_notes">Additional conditions</label><textarea id="e_notes" rows="4"></textarea><div class="hint">One per line. Leave blank to remove that page</div></div>
+      <div class="f"><label for="e_past_note">Payment schedule note (grey, with ⓘ icon)</label><textarea id="e_past_note" rows="2"></textarea><div class="hint">Leave blank to hide</div></div>
+      <div><label for="e_amount">Total amount</label><input id="e_amount" placeholder="$11,000.00"></div>
+      <div><label for="e_gst_text">GST text</label><input id="e_gst_text" placeholder="including GST"></div>
+      <div class="f"><label for="e_billing">Billing basis</label><input id="e_billing" placeholder="Billed on monthly basis."></div>
+    </div>
+  </fieldset>
+
+  <fieldset class="t-pnrc">
+    <legend>Proposal</legend>
+    <div class="grid">
+      <div><label for="ref_no">Ref no.</label><input id="ref_no"></div>
+      <div><label for="date">Proposal date</label><input id="date" type="date"></div>
+      <div class="f"><label for="services_title">Proposal title (cover &amp; page header)</label><textarea id="services_title" rows="2"></textarea><div class="hint">Each line here is one line on the cover</div></div>
+      <div class="f"><label for="subject">Letter subject</label><input id="subject"></div>
+      <div class="f"><label for="systems">Systems used (Approach page, shown bold)</label><input id="systems"></div>
+      <div class="f"><label for="commencement">Service commencement paragraph (T&amp;C clause 2)</label><textarea id="commencement" rows="4"></textarea><div class="hint">Wrap text in **double stars** to make it bold</div></div>
+      <div class="f"><label for="resourcing_note">Resourcing note (box under Scope of Work)</label><textarea id="resourcing_note" rows="3"></textarea><div class="hint">Leave blank to hide the box</div></div>
+    </div>
+  </fieldset>
+
+  <fieldset class="t-pnrc">
+    <legend>Scope of work</legend>
+    <div class="edwrap"><table class="ed" id="scopeT"><thead><tr><th style="width:42px">Sec</th><th>Section title</th><th>Sub-heading</th><th style="width:38px">Item</th><th style="width:34%">Particulars</th><th style="width:86px">Frequency</th><th></th></tr></thead><tbody></tbody></table></div>
+    <div class="tools"><button class="btn sm" id="addScope">+ Add row</button><button class="btn sm" id="pasteScope">Paste from Excel</button></div>
+    <div class="hint">Rows with the same Sec number form one section; a new Sub-heading starts a sub-group. Leave Frequency blank to merge that row into the frequency cell of the row above. A section with no items (leave Item and Particulars blank) shows its frequency on the section row.</div>
+  </fieldset>
+
+  <fieldset class="t-pnrc">
+    <legend>Fees</legend>
+    <div class="edwrap"><table class="ed" id="feeT"><thead><tr><th>Table title</th><th style="width:34px">Sr</th><th>Particulars</th><th style="width:56px">Hours</th><th style="width:84px">Hours note</th><th style="width:56px">Rate $</th><th style="width:64px">Week $</th><th style="width:72px">Fortnight $</th><th></th></tr></thead><tbody></tbody></table></div>
+    <div class="tools"><button class="btn sm" id="addFee">+ Add row</button></div>
+    <div class="hint">Leave Week / Fortnight blank to calculate Hours × Rate and Week × 2. Rows with the same table title appear in one table.</div>
+  </fieldset>
+
+  <fieldset class="t-pnrc">
+    <legend>Delivery timeline (below Fees)</legend>
+    <div class="grid">
+      <div class="f"><label for="timeline_title">Heading</label><input id="timeline_title" placeholder="Delivery Timeline"></div>
+      <div class="f"><label for="timeline_intro">Intro line</label><textarea id="timeline_intro" rows="2"></textarea></div>
+    </div>
+    <div class="edwrap" style="margin-top:10px"><table class="ed" id="tlT"><thead><tr><th style="width:96px">Period</th><th>Principal focus</th><th>Intended outcome</th><th></th></tr></thead><tbody></tbody></table></div>
+    <div class="tools"><button class="btn sm" id="addTl">+ Add row</button></div>
+    <div class="hint">Delete all rows to hide the timeline.</div>
+  </fieldset>
+</section>
+
+<section id="pv">
+  <div id="pvbar">
+    <button class="btn sm" id="bRef">Refresh preview</button>
+    <button class="btn sm" id="bEdit" title="Edit text, font and size directly on the page">✎ Edit on page</button>
+    <span id="status">Preparing preview…</span>
+    <span class="sp" style="flex:1"></span>
+    <span class="badge" id="fontBadge">Checking fonts…</span>
+  </div>
+  <div id="edbar" role="toolbar" aria-label="Text formatting">
+    <select id="eFont" title="Font"><option value="">Font</option><option>Calibri Light</option><option>Calibri</option><option>Arial</option><option>Cambria</option><option>Times New Roman</option><option>Georgia</option><option>Verdana</option></select>
+    <select id="eSize" title="Font size"><option value="">Size</option><option>8</option><option>9</option><option>10</option><option>10.5</option><option>11</option><option>12</option><option>14</option><option>16</option><option>18</option><option>20</option><option>24</option><option>28</option></select>
+    <button class="btn sm" data-c="bold" title="Bold (Ctrl+B)"><b>B</b></button>
+    <button class="btn sm" data-c="italic" title="Italic (Ctrl+I)"><i>I</i></button>
+    <button class="btn sm" data-c="underline" title="Underline (Ctrl+U)"><u>U</u></button>
+    <input type="color" id="eColor" value="#0b2545" title="Text colour">
+    <button class="btn sm" data-c="removeFormat" title="Clear formatting">Clear</button>
+    <button class="btn sm" data-c="undo" title="Undo (Ctrl+Z)">↶</button>
+    <button class="btn sm" data-c="redo" title="Redo (Ctrl+Y)">↷</button>
+    <span class="note">Select text on the page, then pick a font, size or style. Do page edits last: changing the form rebuilds the preview.</span>
+  </div>
+  <iframe id="frame" title="Proposal preview"></iframe>
+</section>
+</main>
+<footer>Designed and developed by Kalpana Zala</footer>
+
+<dialog id="dPdf">
+  <h3>Save as PDF</h3>
+  <p>The print window will open. Choose these settings once:</p>
+  <ol>
+    <li><b>Destination / Printer:</b> Save as PDF (or Microsoft Print to PDF)</li>
+    <li><b>Paper size:</b> A4 &nbsp;·&nbsp; <b>Margins:</b> Default</li>
+    <li>Under <b>More settings</b>: tick <b>Background graphics</b>, untick <b>Headers and footers</b></li>
+  </ol>
+  <div class="row"><label style="margin-right:auto;display:flex;gap:6px;align-items:center"><input type="checkbox" id="dontShow" style="width:auto"> Don't show again</label><button class="btn" id="dCancel">Cancel</button><button class="btn pri" id="dGo">Open print window</button></div>
+</dialog>
+
+<dialog id="dPaste">
+  <h3>Paste scope rows from Excel</h3>
+  <p class="hint">Copy columns in this order: Sec · Section title · Sub-heading · Item · Particulars · Frequency</p>
+  <textarea id="pasteBox" rows="10" style="font-family:Consolas,monospace;font-size:12px"></textarea>
+  <div class="row"><button class="btn" id="pCancel">Cancel</button><button class="btn" id="pAppend">Append rows</button><button class="btn pri" id="pReplace">Replace all rows</button></div>
+</dialog>
+
+<script src="proposal-template.js"></script>
+<script src="engagement-template.js"></script>
+<script src="modern-extras.js"></script>
+<script>
+{
+const KOIOP = {
+  client:{
+    legal_name:"Koiop Connect Pty Ltd", short_name:"Koiop Connect",
+    
+    contact_names:"Jake Chatfield", contact_title:"Director",
+    address:"1/72 Mitchell Street Mereweather NSW 2291.", ref_no:"IC20260988", date:"2026-12-17",
+    services_title:"Proposal for NDIS Financial Administration,\nPayroll and Operational Support Services", subject:"Outsourcing NDIS Claiming, Payroll and Other Services",
+    systems:"FlowLogic, Xero, PRODA and PACE",
+    commencement:"PNRC is available to commence services from **21 December 2026**. However, we acknowledge that a commencement date in **January 2027** was also discussed at our last meeting. The final commencement date will be mutually agreed upon by both parties.",
+    timeline_title:"Delivery Timeline",
+    timeline_intro:"The following timeline establishes the intended sequence of work.",
+    resourcing_note:"We estimate that completing the defined scope of work requires one dedicated team member. During the first few weeks, senior team members will also help smooth and streamline processes; fees for their time are not included."
+  },
+  scope:[
+    [1, "Claiming", "", "a", "Export input data to prepare claim files from FlowLogic", "Fortnightly"],
+    [1, "Claiming", "", "b", "Prepare claim files for NDIA-managed participants", "Fortnightly"],
+    [1, "Claiming", "", "c", "Create invoice files for NDIA-managed participant invoices", "Fortnightly"],
+    [1, "Claiming", "", "d", "Create invoice files for plan-managed participant invoices and send them to plan managers", "Fortnightly"],
+    [1, "Claiming", "", "e", "Submit claims on the PRODA portal", "Fortnightly"],
+    [1, "Claiming", "", "f", "Check the status of claim files on the PRODA portal and resolve errors", "Fortnightly"],
+    [1, "Claiming", "", "g", "Reclaim rejected claims after resolving errors", "Fortnightly"],
+    [1, "Claiming", "", "h", "Address errors on the PRODA portal or respond to plan manager queries", "Fortnightly"],
+    [1, "Claiming", "", "i", "Reconcile payments received from the NDIA and plan managers against invoices", "Daily"],
+    [1, "Claiming", "", "j", "Follow up with plan managers regarding overdue invoices", "Weekly"],
+    [1, "Claiming", "", "k", "Handle the billing mailbox", "Daily"],
+    [1, "Claiming", "", "l", "Review weekly claiming of NDIA-managed and plan-managed participants", "Weekly"],
+    [2, "Accounts Receivable Management", "", "a", "Reconcile payments received from the NDIA and plan managers against invoices", "Daily"],
+    [2, "Accounts Receivable Management", "", "b", "Prepare an aged receivables report, including commentary on exceptions", "Fortnightly"],
+    [2, "Accounts Receivable Management", "", "c", "Aged receivables follow-up", "Fortnightly"],
+    [3, "Accounts Payable and Budgetly Card Management", "", "a", "Record all invoices received from suppliers", "Weekly"],
+    [3, "Accounts Payable and Budgetly Card Management", "", "b", "Prepare batch files for all approved invoices and submit ABA files", "Weekly"],
+    [3, "Accounts Payable and Budgetly Card Management", "", "c", "Reconcile bank feeds", "Weekly"],
+    [3, "Accounts Payable and Budgetly Card Management", "", "d", "Record expenses incurred on the Budgetly card", "Weekly"],
+    [4, "Payroll", "", "a", "Confirm that all timesheets have been approved", "Fortnightly"],
+    [4, "Payroll", "", "b", "Process payroll as per the SCHADS Award", "Fortnightly"],
+    [4, "Payroll", "", "c", "Resolve payroll queries (if any)", "Fortnightly"],
+    [4, "Payroll", "", "d", "Process superannuation", "Fortnightly"],
+    [4, "Payroll", "", "e", "Submit Single Touch Payroll (STP) reports for each payroll cycle", "Fortnightly"],
+    [4, "Payroll", "", "f", "Submit the Single Touch Payroll (STP) report for the respective year", "Yearly"],
+    [4, "Payroll", "", "g", "Review questions raised by team members related to payroll", "Fortnightly"],
+    [4, "Payroll", "", "h", "Answer any queries or emails received related to Fair Work", "As required"],
+    [5, "Finance Report", "", "a", "General ledger review", "Monthly"],
+    [5, "Finance Report", "", "b", "Post month-end journal entries", "Monthly"],
+    [5, "Finance Report", "", "c", "Prepare variance reports comparing past periods", "Monthly"],
+    [5, "Finance Report", "", "d", "Prepare the Payroll versus Claiming Report", "Monthly"],
+    [5, "Finance Report", "", "e", "Finalise the finance report with comments on significant variances", "Monthly"],
+    [5, "Finance Report", "", "f", "Prepare various charts for management analysis", "Monthly"],
+    [5, "Finance Report", "", "g", "Prepare dashboard reports", "Monthly"],
+    [5, "Finance Report", "", "h", "Analyse the finance report and write comments on major variances", "Monthly"],
+    [6, "Cost versus Claims Report", "", "a", "Download timesheets and reports from the rostering software", "Fortnightly"],
+    [6, "Cost versus Claims Report", "", "b", "Determine payroll expenses for each participant over the fortnight", "Fortnightly"],
+    [6, "Cost versus Claims Report", "", "c", "Compute the claim amount for each participant during the same period", "Fortnightly"],
+    [6, "Cost versus Claims Report", "", "d", "Analyse the cost and claim differences", "Fortnightly"],
+    [6, "Cost versus Claims Report", "", "e", "Create charts to visualise the data", "Fortnightly"],
+    [6, "Cost versus Claims Report", "", "f", "Review the Cost versus Claims Report and suggest measures to bring costs down", "Fortnightly"],
+    [7, "Assist in the New Participant Onboarding Review Process", "", "a", "Review the NDIS-approved plan and Roster of Care", "As required"],
+    [7, "Assist in the New Participant Onboarding Review Process", "", "b", "Review service agreements and Schedule of Supports (SOS)", "As required"],
+    [8, "Submit Long Service Leave Returns", "", "", "", "Quarterly"],
+    [9, "Assist the Team with Various Tasks, Including:", "", "a", "Prepare annual budgets and financial forecasts", "Yearly"],
+    [9, "Assist the Team with Various Tasks, Including:", "", "b", "Prepare fortnightly and monthly cashflow forecasts", "Fortnightly"],
+    [9, "Assist the Team with Various Tasks, Including:", "", "c", "Analyse support worker costs against NDIS claims and revenue", "Fortnightly"],
+    [9, "Assist the Team with Various Tasks, Including:", "", "d", "Prepare workings for lodgement of the Business Activity Statement (BAS)", "Quarterly"],
+    [9, "Assist the Team with Various Tasks, Including:", "", "e", "Prepare other required reports", "As required"],
+    [9, "Assist the Team with Various Tasks, Including:", "", "f", "Guide the team on new work and review it before finalising", "As required"],
+    [10, "Invoices Mailbox Monitoring", "", "a", "Monitor and address all emails relating to claiming and aged receivables", "Daily"],
+    [10, "Invoices Mailbox Monitoring", "", "b", "Communicate exceptional matters to the respective team member", "Daily"]
+  ].map(([sec,title,sub,item,text,freq])=>({sec,title,sub,item,text,freq})),
+  template:"eng",
+  eng:{
+    abn:"49 626 719 757", effective_date:"2027-01-01", salutation:"", fy:"2026-27",
+    service_heading:"(Type A) Monthly / Quarterly / Annual Service (to invoice Monthly $10,000 Excluding GST):",
+    services:"Monthly bookkeeping i.e. reviewing and identifying each bank transaction (entries) and classifying same to income head and expenses head.\nWorking for Quarterly / Monthly Business Activity Statements (BAS) LODGEMENT (GST).\nCompany Tax Return (CTR).\nIncome Tax Return (ITR) for two directors.\nTax Planning and year-end adjustments to reduce liability and Account review.\nASIC Renewal Invoice.",
+    monthly_line:"Monthly invoicing of $916.67 with GST for the above service.",
+    notes_heading:"Additional Services and Conditions:",
+    notes:"This pricing does not include the signed financial statements.\nAn interest of 8% will be applicable if the payment is not made within the due date.\nThere will be an annual CPI increase in our fees.",
+    past_note:"The proposal contains services that started in the past and may be subject to billing on acceptance of this proposal.",
+    amount:"$11,000.00", gst_text:"including GST", billing:"Billed on monthly basis."
+  },
+  timeline:[
+    ["Days 1–10","Cash, payroll, liabilities and financial records","Immediate financial position established"],
+    ["Days 11–20","Receivables, claims integrity and revenue recovery","Recoverable revenue and exposures identified"],
+    ["Days 21–30","Financial assurance, operational risks and executive review","Stabilisation priorities and action plan agreed"],
+    ["Days 31–60","Financial controls and operational improvements","Improved processes and accountability"],
+    ["Days 61–90","Reporting, workforce and governance","Stronger management oversight"],
+    ["Days 91–120","Consolidation of financial and operational improvements","Recovery measures embedded and performance assessed"],
+    ["Days 121–150","Financial sustainability, final consolidation and forward planning","Recovery outcomes reviewed and forward roadmap established"]
+  ].map(([period,focus,outcome])=>({period,focus,outcome})),
+  fees:[{table:"For the First 12 Weeks",sr:"1",particulars:"Dedicated Team Member",hours:"16",hours_note:"(Estimated)",rate:"25",week:"",fortnight:""}]
+};
+
+const $=id=>document.getElementById(id);
+const FIELDS=["legal_name","short_name","contact_names","contact_title","address","ref_no","date","services_title","subject","systems","commencement","resourcing_note","timeline_title","timeline_intro"];
+const EF=["abn","effective_date","salutation","fy","service_heading","services","monthly_line","notes_heading","notes","past_note","amount","gst_text","billing"];
+const KEY="pnrc_eng_proposals_v1", CUR="pnrc_eng_current_v1";
+const clone=o=>JSON.parse(JSON.stringify(o));
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+let state=store.get(CUR,null);
+if(!state||!state.client||!String(state.client.legal_name||"").trim()) state=clone(KOIOP);
+let currentId=store.get(CUR+"_id",null);
+
+/* ---------- form <-> state ---------- */
+function fillForm(){
+  FIELDS.forEach(f=>{$(f).value=state.client[f]??""});
+  if(!Array.isArray(state.timeline)) state.timeline=[];
+  if(!state.eng) state.eng=clone(KOIOP.eng);
+  state.template="eng";
+  EF.forEach(f=>{$("e_"+f).value=state.eng[f]??""});
+  $("tpl").value=state.template; document.body.classList.toggle("eng",state.template==="eng");
+  renderScope(); renderFees(); renderTl();
+}
+function readForm(){FIELDS.forEach(f=>{state.client[f]=$(f).value}); if(!state.eng) state.eng={}; EF.forEach(f=>{state.eng[f]=$("e_"+f).value}); state.template=$("tpl").value;}
+$("tpl").onchange=()=>{state.template=$("tpl").value; document.body.classList.toggle("eng",state.template==="eng"); changed(true);};
+
+const SC=["sec","title","sub","item","text","freq"];
+function renderScope(){
+  $("scopeT").tBodies[0].innerHTML=state.scope.map((r,i)=>`<tr>${SC.map(k=>k==="text"
+    ?`<td><textarea data-t="scope" data-i="${i}" data-k="${k}">${esc(r[k])}</textarea></td>`
+    :`<td><input data-t="scope" data-i="${i}" data-k="${k}" value="${esc(r[k])}"></td>`).join("")}
+    <td class="acts"><button class="btn sm" data-a="up" data-t="scope" data-i="${i}" title="Move up">↑</button><button class="btn sm" data-a="ins" data-t="scope" data-i="${i}" title="Insert row below">+</button><button class="btn sm x" data-a="del" data-t="scope" data-i="${i}" title="Delete row">✕</button></td></tr>`).join("");
+}
+const FC=["table","sr","particulars","hours","hours_note","rate","week","fortnight"];
+function renderFees(){
+  $("feeT").tBodies[0].innerHTML=state.fees.map((r,i)=>`<tr>${FC.map(k=>`<td><input data-t="fees" data-i="${i}" data-k="${k}" value="${esc(r[k])}" ${k==="week"||k==="fortnight"?'placeholder="auto"':""}></td>`).join("")}
+    <td class="acts"><button class="btn sm x" data-a="del" data-t="fees" data-i="${i}" title="Delete row">✕</button></td></tr>`).join("");
+}
+
+const TC=["period","focus","outcome"];
+function renderTl(){
+  $("tlT").tBodies[0].innerHTML=state.timeline.map((r,i)=>`<tr>${TC.map(k=>k==="period"
+    ?`<td><input data-t="timeline" data-i="${i}" data-k="${k}" value="${esc(r[k])}"></td>`
+    :`<td><textarea data-t="timeline" data-i="${i}" data-k="${k}">${esc(r[k])}</textarea></td>`).join("")}
+    <td class="acts"><button class="btn sm" data-a="up" data-t="timeline" data-i="${i}" title="Move up">↑</button><button class="btn sm" data-a="ins" data-t="timeline" data-i="${i}" title="Insert row below">+</button><button class="btn sm x" data-a="del" data-t="timeline" data-i="${i}" title="Delete row">✕</button></td></tr>`).join("");
+}
+document.addEventListener("input",ev=>{
+  const t=ev.target;
+  if(t.dataset.t){state[t.dataset.t][+t.dataset.i][t.dataset.k]=t.value}
+  else if(FIELDS.includes(t.id)){state.client[t.id]=t.value}
+  else if(t.id&&t.id.startsWith("e_")&&EF.includes(t.id.slice(2))){if(!state.eng) state.eng={}; state.eng[t.id.slice(2)]=t.value}
+  else return;
+  changed();
+});
+document.addEventListener("click",ev=>{
+  const b=ev.target.closest("button[data-a]"); if(!b) return;
+  const arr=state[b.dataset.t], i=+b.dataset.i;
+  if(b.dataset.a==="del") arr.splice(i,1);
+  if(b.dataset.a==="up" && i>0) [arr[i-1],arr[i]]=[arr[i],arr[i-1]];
+  if(b.dataset.a==="ins"){const r=clone(arr[i]); r.item=""; r.text=""; if(b.dataset.t==="timeline"){r.period="";r.focus="";r.outcome="";} arr.splice(i+1,0,r);}
+  ({scope:renderScope,fees:renderFees,timeline:renderTl})[b.dataset.t](); changed();
+});
+$("addScope").onclick=()=>{const last=state.scope[state.scope.length-1]||{}; state.scope.push({sec:last.sec||"1",title:last.title||"",sub:last.sub||"",item:"",text:"",freq:""}); renderScope(); changed();};
+$("addFee").onclick=()=>{const last=state.fees[state.fees.length-1]||{}; state.fees.push({table:last.table||"For the First 12 Weeks",sr:String((+last.sr||0)+1),particulars:"",hours:"",hours_note:"",rate:"",week:"",fortnight:""}); renderFees(); changed();};
+
+$("addTl").onclick=()=>{state.timeline.push({period:"",focus:"",outcome:""}); renderTl(); changed();};
+
+/* paste from Excel */
+$("pasteScope").onclick=()=>{$("pasteBox").value="";$("dPaste").showModal()};
+$("pCancel").onclick=()=>$("dPaste").close();
+function parsePaste(){return $("pasteBox").value.split(/\r?\n/).filter(l=>l.trim()).map(l=>{const c=l.split("\t");return Object.fromEntries(SC.map((k,i)=>[k,(c[i]||"").trim()]))}).filter(r=>!/^sec$/i.test(r.sec))}
+$("pAppend").onclick=()=>{state.scope.push(...parsePaste());$("dPaste").close();renderScope();changed()};
+$("pReplace").onclick=()=>{state.scope=parsePaste();$("dPaste").close();renderScope();changed()};
+
+/* ---------- saved proposals ---------- */
+function allSaved(){return store.get(KEY,{})}
+function refreshSaved(){
+  const s=allSaved(), ids=Object.keys(s).sort((a,b)=>(s[b].updated||0)-(s[a].updated||0));
+  $("saved").innerHTML=`<option value="">— Saved proposals (${ids.length}) —</option>`+ids.map(id=>`<option value="${esc(id)}" ${id===currentId?"selected":""}>${esc(s[id].name)}</option>`).join("");
+}
+function nameOf(){const c=state.client;return `${state.template==="eng"?"[Engagement] ":state.template==="modern"?"[Modern] ":state.template==="detailed"?"[Detailed] ":""}${c.short_name||c.legal_name||"Untitled"}${c.ref_no&&state.template!=="eng"?" · "+c.ref_no:""}`}
+$("bSave").onclick=()=>{readForm(); const s=allSaved(); currentId=currentId||("p"+Date.now()); s[currentId]={name:nameOf(),data:clone(state),updated:Date.now()}; store.set(KEY,s); store.set(CUR+"_id",currentId); refreshSaved(); flash("Saved in this browser");};
+$("saved").onchange=()=>{const id=$("saved").value; if(!id) return; const s=allSaved(); state=clone(s[id].data); currentId=id; store.set(CUR+"_id",id); fillForm(); changed(true);};
+$("bDel").onclick=()=>{if(!currentId) return flash("Nothing selected to delete"); const s=allSaved(); const n=s[currentId]?.name; delete s[currentId]; store.set(KEY,s); currentId=null; store.set(CUR+"_id",null); refreshSaved(); flash(`Deleted “${n||""}”`);};
+$("bNew").onclick=()=>{
+  const keep={scope:clone(state.scope),fees:clone(state.fees),eng:clone(state.eng||KOIOP.eng),template:state.template||"pnrc"};
+  state=clone(KOIOP); state.scope=keep.scope; state.fees=keep.fees; state.eng=keep.eng; state.eng.abn=""; state.eng.salutation=""; state.template=keep.template;
+  ["legal_name","short_name","contact_names","contact_title","address","ref_no","subject"].forEach(k=>state.client[k]="");
+  const d=new Date(); state.client.date=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+  state.client.commencement="PNRC is available to commence services from **[date]**. The final commencement date will be mutually agreed upon by both parties.";
+  currentId=null; store.set(CUR+"_id",null); fillForm(); refreshSaved(); changed(true); $("legal_name").focus();
+  flash("New proposal: scope & fees copied from the last one, edit as needed");
+};
+$("bSample").onclick=()=>{const tp=state.template||"pnrc"; state=clone(KOIOP); state.template=tp; currentId=null; store.set(CUR+"_id",null); fillForm(); refreshSaved(); changed(true); flash("Sample (Koiop Connect) loaded");};
+$("bExp").onclick=()=>{readForm(); const blob=new Blob([JSON.stringify({version:1,data:state},null,2)],{type:"application/json"}); const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download=`Proposal_${(state.client.short_name||"client").replace(/[^A-Za-z0-9]+/g,"_")}.json`; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),2000);};
+$("bImp").onclick=()=>$("fImp").click();
+$("fImp").onchange=async()=>{const f=$("fImp").files[0]; if(!f) return; try{const j=JSON.parse(await f.text()); state=j.data||j; currentId=null; fillForm(); changed(true); flash("Imported – click Save to keep it");}catch{flash("That file could not be read")} $("fImp").value="";};
+
+/* ---------- preview ---------- */
+let timer=null, rendering=false;
+function changed(now){store.set(CUR,state); clearTimeout(timer); $("status").textContent="Changes pending…"; timer=setTimeout(render, now?10:900);}
+function fileName(){const n=(state.client.short_name||state.client.legal_name||"Client").replace(/[^A-Za-z0-9]+/g,"_").replace(/^_|_$/g,""); return state.template==="eng"?`Engagement_Proposal_${n}_PNRC`:`Proposal_${n}_and_PNRC_Partnership`;}
+/* keep each clause (heading + its paragraphs/lists) together on one page */
+const e2=t=>String(t).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+function keepClauses(html){
+  try{
+    const doc=new DOMParser().parseFromString(`<body>${html}</body>`,"text/html");
+    doc.querySelectorAll(".tc, .team").forEach(box=>{
+      const kids=[...box.children]; let grp=null;
+      kids.forEach(k=>{
+        if(/^H[34]$/.test(k.tagName)&&!k.classList.contains("np")){grp=doc.createElement("div"); grp.className="clause"; box.insertBefore(grp,k); grp.appendChild(k);}
+        else if(grp&&(k.tagName==="P"||k.tagName==="UL"||k.tagName==="OL")){grp.appendChild(k);}
+        else grp=null;
+      });
+    });
+    if(state.template==="detailed") doc.querySelectorAll(".kicker").forEach(k=>{const n=k.nextElementSibling; if(n&&(n.tagName==="H2"||n.classList.contains("toc-title")||n.classList.contains("tc-title"))){const w=doc.createElement("div"); w.className="opener"; k.parentNode.insertBefore(w,k); w.appendChild(k); w.appendChild(n);}});
+    return doc.body.innerHTML;
+  }catch{return html}
+}
+function render(){
+  if(pageEdited && !confirm("You have formatting edits on the page. Rebuilding the preview will remove them. Continue?")){$("status").textContent="Preview not rebuilt – your page edits are kept"; return;}
+  pageEdited=false; if(editing) setEdit(false);
+  readForm();
+  const base=location.href.replace(/[^/]*$/,"");
+  const isEng=state.template==="eng";
+  let body=isEng?window.buildEngagementBody(state):window.buildProposalBody(state);
+  body=keepClauses(body);
+  const isModern=state.template==="modern"||state.template==="detailed";
+  if(state.template==="detailed"&&window.buildWhyHTML){
+    body=body.replace('<div class="section wide" id="sec-04">', window.buildWhyHTML(state)+'<div class="section wide" id="sec-04">');
+    body=body.replace('<div class="section flow wide" id="sec-05">', window.buildBoundariesHTML(state)+'<div class="section wide" id="sec-05">');
+    const row=(n,t)=>`<tr><td class="n">${n.toUpperCase()}</td><td class="t">${t}<span class="dots"> ${".".repeat(160)}</span></td><td class="p"><span id="toc-${n}">00</span></td></tr>`;
+    body=body.replace(/(<span id="toc-03">00<\/span><\/td><\/tr>)/, '$1'+row("03a","Why PNRC"));
+    body=body.replace(/(<span id="toc-04">00<\/span><\/td><\/tr>)/, '$1'+row("04a","Scope Boundaries"));
+  }
+  if(isModern&&window.buildGlanceHTML){const mk='<div class="section" id="sec-01">'; const i=body.indexOf(mk); if(i>=0) body=body.slice(0,i)+window.buildGlanceHTML(state)+body.slice(i);
+    const tk='<table class="toc">'; const j=body.indexOf(tk); if(j>=0){const k=body.indexOf('<tr>',j); if(k>=0) body=body.slice(0,k)+`<tr><td class="n">00</td><td class="t">Proposal at a Glance<span class="dots"> ${".".repeat(160)}</span></td><td class="p"><span id="toc-00">00</span></td></tr>`+body.slice(k);}}
+  const doc=`<!DOCTYPE html><html lang="en-AU" spellcheck="false"><head><meta charset="utf-8"><base href="${base}"><title>${esc(fileName())}</title>
+<link rel="stylesheet" href="${isEng?"engagement.css":"proposal.css"}">${(state.template==="modern"||state.template==="detailed")?'<link rel="stylesheet" href="proposal-modern.css">':""}${state.template==="detailed"?'<link rel="stylesheet" href="proposal-detailed.css">':""}
+<style data-pagedjs-ignore>@media screen{html{background:#e9eef4}body{margin:0}.pagedjs_pages{zoom:var(--z,1);padding:18px 0}.pagedjs_page{background:#fff;margin:0 auto 18px;box-shadow:0 2px 14px #0b254526}}</style>
+<script>window.PagedConfig={auto:true,after:function(flow){try{
+  var pg=function(id){var el=document.getElementById(id);if(!el)return null;var p=el.closest('.pagedjs_page');return p?+p.dataset.pageNumber:null};
+  var two=function(n){return (n<10?'0':'')+n};
+  ${JSON.stringify((state.template==="modern"?["00"]:state.template==="detailed"?["00","03a","04a"]:[]).concat(window.PROPOSAL_TOC.map(t=>t[0])))}.forEach(function(n){var s=pg('sec-'+n),e=pg('end-'+n),t=document.getElementById('toc-'+n);if(!t||!s)return;t.textContent=(e&&e!==s)?two(s)+' \u2013 '+two(e):two(s);});
+  parent.postMessage({pnrc:'done',pages:flow.total},'*');}catch(err){parent.postMessage({pnrc:'error',msg:String(err)},'*')}}};<\/script>
+<script src="vendor/paged.polyfill.min.js"><\/script></head><body>${body}</body></html>`;
+  rendering=true; $("status").textContent="Building preview…";
+  $("frame").srcdoc=doc;
+}
+addEventListener("message",ev=>{
+  if(!ev.data||!ev.data.pnrc) return;
+  rendering=false;
+  if(ev.data.pnrc==="done"){$("status").textContent=`Preview ready · ${ev.data.pages} pages`; fitZoom();}
+  else $("status").textContent="Preview error: "+ev.data.msg;
+});
+function fitZoom(){try{const d=$("frame").contentDocument; const w=$("frame").clientWidth-40; d.documentElement.style.setProperty("--z",Math.min(1,w/(state.template==="eng"?816:794)).toFixed(3));}catch{}}
+new ResizeObserver(fitZoom).observe($("frame"));
+$("bRef").onclick=()=>render();
+
+/* ---------- edit on page (Word-style formatting) ---------- */
+let editing=false, pageEdited=false;
+const fdoc=()=>$("frame").contentDocument;
+function setEdit(on){
+  editing=on; $("bEdit").classList.toggle("on",on); $("edbar").classList.toggle("on",on);
+  $("bEdit").textContent=on?"✓ Done editing":"✎ Edit on page";
+  try{const d=fdoc(); d.documentElement.spellcheck=false; d.body.spellcheck=false; d.designMode=on?"on":"off"; if(on){d.execCommand("styleWithCSS",false,true); d.addEventListener("input",()=>{pageEdited=true},{once:false});}}catch{}
+}
+$("bEdit").onclick=()=>setEdit(!editing);
+function cmd(c,v){const d=fdoc(); $("frame").contentWindow.focus(); d.execCommand("styleWithCSS",false,true); d.execCommand(c,false,v); pageEdited=true;}
+document.querySelectorAll("#edbar [data-c]").forEach(b=>{b.onmousedown=ev=>ev.preventDefault(); b.onclick=()=>cmd(b.dataset.c);});
+$("eFont").onchange=()=>{if($("eFont").value) cmd("fontName",$("eFont").value); $("eFont").value="";};
+$("eColor").oninput=()=>cmd("foreColor",$("eColor").value);
+$("eSize").onchange=()=>{
+  const pt=$("eSize").value; $("eSize").value=""; if(!pt) return;
+  const d=fdoc(); $("frame").contentWindow.focus();
+  d.execCommand("styleWithCSS",false,false); d.execCommand("fontSize",false,"7");
+  d.querySelectorAll('font[size="7"]').forEach(f=>{f.removeAttribute("size"); f.style.fontSize=pt+"pt"; f.style.lineHeight="normal"; f.querySelectorAll("*").forEach(x=>x.style.fontSize="")});
+  d.querySelectorAll("span").forEach(sp=>{if(sp.style.fontSize==="xxx-large"){sp.style.fontSize=pt+"pt"}});
+  d.execCommand("styleWithCSS",false,true); pageEdited=true;
+};
+
+/* ---------- PDF ---------- */
+function doPrint(){const was=editing; try{fdoc().designMode="off"}catch{} const w=$("frame").contentWindow; w.focus(); w.print(); if(was) try{fdoc().designMode="on"}catch{}}
+$("bPdf").onclick=()=>{
+  if(!pageEdited&&(rendering||timer&&$("status").textContent.startsWith("Changes"))){clearTimeout(timer); render(); flash("Preview updated – click Download PDF again in a moment"); return;}
+  if(store.get("pnrc_noPrintTip",false)) return doPrint();
+  $("dPdf").showModal();
+};
+$("dCancel").onclick=()=>$("dPdf").close();
+$("dGo").onclick=()=>{if($("dontShow").checked) store.set("pnrc_noPrintTip",true); $("dPdf").close(); doPrint();};
+
+/* ---------- font check ---------- */
+function hasFont(name){const c=document.createElement("canvas").getContext("2d"); const t="abcdefghijklmnopqrstuvwxyz0123456789WMQ"; return ["monospace","serif"].some(b=>{c.font=`40px ${b}`;const a=c.measureText(t).width;c.font=`40px "${name}", ${b}`;return c.measureText(t).width!==a;});}
+const ok=hasFont("Calibri Light")&&hasFont("Calibri");
+$("fontBadge").textContent=ok?"Calibri fonts found ✓":"Calibri not on this computer – open on an office PC for the exact font";
+if(!ok) $("fontBadge").classList.add("warn");
+
+let flashT; function flash(m){$("status").textContent=m; clearTimeout(flashT); flashT=setTimeout(()=>{if(!rendering)$("status").textContent="Preview ready"},3500);}
+
+fillForm(); refreshSaved(); render();
+}
+</script>
+</body>
+</html>
