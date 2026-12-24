@@ -110,3 +110,6 @@ ul.dots { margin-bottom: 10pt; padding-left: 16pt; }
 ul.dots li { margin-bottom: 2pt; }
 #eng-tc .addr { margin-bottom: 14pt; } #eng-tc .dear { margin-bottom: 12pt; } #eng-tc .el { margin-bottom: 14pt; font-size: 11pt; }
 .pay-terms p { font-size: 10pt; line-height: 15pt; margin-bottom: 10pt; }
+/* Terms & Conditions always start on a new page */
+#eng-tc { break-before: page; }
+#eng-tc > h2.st:first-child { margin-top: 0; }
