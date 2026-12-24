@@ -59,7 +59,7 @@ dialog .row{display:flex;gap:8px;justify-content:flex-end;margin-top:12px}
 #edbar input[type=color]{width:34px;height:28px;padding:1px;border:1px solid #c9d3de;border-radius:5px}
 #edbar .note{font-size:11.5px;color:var(--muted)}
 #bEdit.on{background:var(--blue);color:#fff;border-color:var(--blue)}
-#tpl{font-weight:600}
+#tpl,#nzd{font-weight:600}
 body.eng .t-pnrc{display:none!important}
 body:not(.eng) .t-eng{display:none!important}
 @media (max-width:1000px){main{grid-template-columns:1fr;overflow:auto}#form{border-right:0}#pv{height:80vh}body{overflow:auto;height:auto}}
@@ -70,6 +70,7 @@ body:not(.eng) .t-eng{display:none!important}
   <img src="assets/numberz-logo.jpg" alt="Numberz Insight" style="height:36px;background:#fff;border-radius:4px;padding:2px 6px">
   <h1>Numberz Insight – Engagement Proposal</h1>
   <select id="tpl" aria-label="Proposal template" style="display:none"><option value="eng">Engagement Proposal</option></select>
+  <select id="nzd" aria-label="Design" title="Choose the proposal design"><option value="classic">Numberz – Classic</option><option value="modern">Numberz – Modern</option><option value="compact">Numberz – Compact</option></select>
   <select id="saved" aria-label="Saved proposals"></select>
   <button class="btn ghost" id="bNew">New</button>
   <button class="btn ghost" id="bSample" title="Load the Koiop Connect sample proposal">Sample</button>
@@ -309,11 +310,13 @@ function fillForm(){
   if(!Array.isArray(state.timeline)) state.timeline=[];
   if(!state.eng) state.eng=clone(KOIOP.eng);
   state.template="eng";
+  $("nzd").value=(state.eng&&state.eng.design)||"classic";
   EF.forEach(f=>{$("e_"+f).value=state.eng[f]??""});
   $("tpl").value=state.template; document.body.classList.toggle("eng",state.template==="eng");
   renderScope(); renderFees(); renderTl();
 }
-function readForm(){FIELDS.forEach(f=>{state.client[f]=$(f).value}); if(!state.eng) state.eng={}; EF.forEach(f=>{state.eng[f]=$("e_"+f).value}); state.template=$("tpl").value;}
+function readForm(){FIELDS.forEach(f=>{state.client[f]=$(f).value}); if(!state.eng) state.eng={}; EF.forEach(f=>{state.eng[f]=$("e_"+f).value}); state.eng.design=$("nzd").value; state.template="eng";}
+$("nzd").onchange=()=>{if(!state.eng) state.eng={}; state.eng.design=$("nzd").value; changed(true);};
 $("tpl").onchange=()=>{state.template=$("tpl").value; document.body.classList.toggle("eng",state.template==="eng"); changed(true);};
 
 const SC=["sec","title","sub","item","text","freq"];
@@ -428,7 +431,7 @@ function render(){
   if(isModern&&window.buildGlanceHTML){const mk='<div class="section" id="sec-01">'; const i=body.indexOf(mk); if(i>=0) body=body.slice(0,i)+window.buildGlanceHTML(state)+body.slice(i);
     const tk='<table class="toc">'; const j=body.indexOf(tk); if(j>=0){const k=body.indexOf('<tr>',j); if(k>=0) body=body.slice(0,k)+`<tr><td class="n">00</td><td class="t">Proposal at a Glance<span class="dots"> ${".".repeat(160)}</span></td><td class="p"><span id="toc-00">00</span></td></tr>`+body.slice(k);}}
   const doc=`<!DOCTYPE html><html lang="en-AU" spellcheck="false"><head><meta charset="utf-8"><base href="${base}"><title>${esc(fileName())}</title>
-<link rel="stylesheet" href="${isEng?"engagement.css":"proposal.css"}">${isEng?'<link rel="stylesheet" href="numberz.css">':""}${(state.template==="modern"||state.template==="detailed")?'<link rel="stylesheet" href="proposal-modern.css">':""}${state.template==="detailed"?'<link rel="stylesheet" href="proposal-detailed.css">':""}
+<link rel="stylesheet" href="${isEng?"engagement.css":"proposal.css"}">${isEng?'<link rel="stylesheet" href="numberz.css">':""}${isEng&&state.eng&&state.eng.design&&state.eng.design!=="classic"?`<link rel="stylesheet" href="nz-${state.eng.design}.css">`:""}${(state.template==="modern"||state.template==="detailed")?'<link rel="stylesheet" href="proposal-modern.css">':""}${state.template==="detailed"?'<link rel="stylesheet" href="proposal-detailed.css">':""}
 <style data-pagedjs-ignore>@media screen{html{background:#e9eef4}body{margin:0}.pagedjs_pages{zoom:var(--z,1);padding:18px 0}.pagedjs_page{background:#fff;margin:0 auto 18px;box-shadow:0 2px 14px #0b254526}}</style>
 <script>window.PagedConfig={auto:true,after:function(flow){try{
   var pg=function(id){var el=document.getElementById(id);if(!el)return null;var p=el.closest('.pagedjs_page');return p?+p.dataset.pageNumber:null};

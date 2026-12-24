@@ -1,0 +1,66 @@
+/* Numberz Insight – "Compact" design: numbered sections, two-column terms, smallest page count.
+   Loaded after engagement.css + numberz.css. Designed and developed by Kalpana Zala */
+@page { margin: 84pt 44pt 54pt 44pt; @top-left { padding-top: 24pt; } @bottom-right { content: "Page " counter(page) " of " counter(pages); font-family: Arial, sans-serif; font-size: 7.5pt; color: #7a7a7a; vertical-align: top; padding-top: 20pt; } }
+body { font-family: Arial, "Liberation Sans", sans-serif; font-size: 8.8pt; line-height: 12pt; color: #333; counter-reset: sec; }
+p { margin: 0 0 6pt 0; }
+.logo-run img { height: 42pt; }
+.ftr-run .bar { left: 0; width: 360pt; height: auto; margin-top: 18pt; background: none; color: #7a7a7a; font-family: Arial, sans-serif; font-size: 7.5pt; line-height: 12pt; text-align: left; }
+
+/* cover: gold band on the left, title block, details panel */
+@page cover { margin-bottom: 0; @bottom-right { content: none; } }
+.cover { height: 708pt; }
+.cover::before { content: ""; position: absolute; left: -44pt; top: -84pt; width: 18pt; height: 792pt; background: #c39a4b; }
+.cv-orn, .cover img.orn-b, .cv-rule { display: none !important; }
+.cv-for { top: 170pt; left: 0 !important; text-align: left; font-family: Arial, sans-serif; font-size: 26pt; font-weight: 300; color: #8a8a8a; }
+.cv-name { top: 206pt; left: 0 !important; text-align: left; font-family: Arial, sans-serif; font-weight: 700; font-size: 28pt; line-height: 34pt; color: #333; }
+.cv-date { top: 330pt; left: 0 !important; width: 250pt; text-align: left; font-size: 10pt; color: #333; background: #f4f1ec; padding: 10pt 12pt; border-left: 3pt solid #c39a4b; }
+.cv-copy { top: 640pt; left: 0 !important; text-align: left; font-size: 8pt; color: #8a8a8a; }
+
+/* everything flows; numbered section headings */
+.pg { break-before: auto; }
+.pg.toc { break-before: page; }
+h2.st { counter-increment: sec; font-family: Arial, sans-serif; font-weight: 700; font-size: 12.5pt; line-height: 16pt; letter-spacing: 0.3pt; color: #333;
+  background: #f4f1ec; padding: 5pt 10pt; margin: 16pt 0 10pt 0; border: 0; }
+h2.st::before { content: counter(sec) ".  "; color: #c39a4b; }
+h2.st.ps { margin-top: 16pt; }
+
+/* contents: compact, on the same page as the first section */
+.toc-title { font-size: 12.5pt; font-weight: 700; letter-spacing: 0.3pt; color: #333; border-bottom: 1.5pt solid #c39a4b; }
+.toc-item { padding: 6pt 0; }
+.toc-n { color: #c39a4b; font-weight: 700; font-size: 10.5pt; }
+.toc-t { font-size: 10.5pt; } .toc-d { font-size: 8pt; }
+.toc-note { margin-top: 8pt; }
+
+/* summary + payment */
+.parties { border: 0; padding: 0; margin: 0 0 8pt 0; font-size: 10pt; line-height: 14pt; }
+.scope-h { margin-bottom: 8pt; font-size: 9.5pt; }
+.svc-h, .add-h { margin: 0 0 6pt 0; color: #a37b2f; }
+ul.svc, ul.notes { font-size: 9.4pt; line-height: 13.5pt; padding-left: 18pt; columns: 1; }
+ul.svc li::before, ul.notes li::before { color: #c39a4b; left: -12pt; }
+.monthly { margin: 8pt 0 0 0; }
+.add-h { margin-top: 12pt; }
+.past { font-size: 9.4pt; line-height: 13pt; margin-bottom: 8pt; }
+table.pay { width: 100%; border: 0.6pt solid #ccc; font-size: 9.4pt; }
+table.pay tr.r1 td { background: #f4f1ec; height: 22pt; }
+table.pay tr.r1 .amt { font-weight: 700; color: #333; }
+table.pay tr.r2 td { height: 20pt; } table.pay tr.r3 td { height: 22pt; }
+
+/* terms in two columns */
+#eng-tc { break-before: auto; }
+#eng-ps { break-inside: avoid; }
+#eng-tc > h2.st { column-span: all; }
+#eng-tc .addr, #eng-tc .dear, #eng-tc .el { column-span: all; }
+#eng-tc { columns: 2; column-gap: 20pt; }
+#eng-tc .addr { margin-bottom: 8pt; } #eng-tc .dear { margin-bottom: 6pt; } #eng-tc .el { margin-bottom: 8pt; font-size: 10pt; }
+#eng-tc p, #eng-tc li { font-size: 8.4pt; line-height: 11.4pt; }
+#eng-tc p { margin-bottom: 5pt; }
+h3 { font-family: Arial, sans-serif; font-weight: 700; font-size: 9pt; line-height: 12pt; color: #a37b2f; margin: 8pt 0 3pt 0; letter-spacing: 0.4pt; }
+ul.dots { margin: 0 0 5pt 0; padding-left: 12pt; }
+.clause { break-inside: auto; }
+
+/* confirmation: two signature columns */
+.pg.conf { break-before: auto; margin-top: 14pt; }
+.conf h3 { font-size: 10pt; }
+.conf .who { font-size: 10pt; line-height: 13pt; margin-bottom: 18pt; }
+.conf .sig { height: 46pt; }
+.conf .sign-space { height: 46pt; border-bottom: 0.75pt solid #333; width: 200pt; margin-bottom: 4pt; }
