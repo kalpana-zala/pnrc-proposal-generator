@@ -5,15 +5,15 @@
 .conf .who { margin: 0 0 40pt 0; }
 .conf .sign-space { height: 96pt; }
 
-/* ---------- Table of Contents (beautified) ---------- */
-.toc-box { border: 0; width: 508pt; margin-top: 10pt; padding: 0; }
-.toc-title { font-weight: 700; font-size: 26pt; line-height: 30pt; color: #4b9ecc; border: 0; padding: 0 0 10pt 0; margin-bottom: 18pt; position: relative; }
-.toc-title::after { content: ""; position: absolute; left: 0; bottom: 0; width: 60pt; height: 3pt; background: #4471c4; }
-.toc-item { display: flex; align-items: center; gap: 14pt; line-height: normal; text-decoration: none; background: #f3f8fc; border-left: 4pt solid #4b9ecc; padding: 12pt 14pt; margin-bottom: 12pt; break-inside: avoid; }
-.toc-n { flex: none; width: 34pt; height: 34pt; border-radius: 50%; background: #4471c4; color: #fff; font-size: 12pt; font-weight: 700; line-height: 34pt; text-align: center; }
+/* ---------- Table of Contents: same fonts and colours as the rest of the proposal ---------- */
+.toc-box { border: 0; width: 508pt; margin-top: 6pt; padding: 0; }
+.toc-title { font-family: Arial, sans-serif; font-weight: 400; font-size: 16pt; line-height: 20pt; letter-spacing: 1.2pt; color: #4b9ecc;
+  border: 0; border-bottom: 0.75pt solid #4b9ecc; padding: 0 0 8pt 0; margin: 0 0 6pt 0; }
+.toc-item { font-weight: 400; display: flex; align-items: baseline; gap: 12pt; text-decoration: none; line-height: normal; padding: 11pt 0; border-bottom: 0.5pt solid #e3e3e3; break-inside: avoid; }
+.toc-n { flex: none; width: 22pt; font-family: Arial, sans-serif; font-size: 12pt; color: #4b9ecc; }
 .toc-txt { flex: 1; display: block; }
-.toc-t { display: block; font-size: 13pt; line-height: 16pt; font-weight: 700; color: #2f6fa8; }
-.toc-d { display: block; font-size: 9pt; line-height: 12pt; font-weight: 400; color: #6b7280; margin-top: 3pt; }
-.toc-p { flex: none; font-size: 10pt; font-weight: 700; color: #4471c4; text-align: right; min-width: 52pt; }
-.toc-p::after { content: "Page " target-counter(attr(data-ref url), page); }
-.toc-note { margin-top: 22pt; padding-top: 10pt; border-top: 0.6pt solid #d6e2ee; font-size: 9pt; color: #7a7f87; }
+.toc-t { display: block; font-family: Arial, sans-serif; font-size: 12pt; line-height: 15pt; font-weight: 400; color: #403d3c; }
+.toc-d { display: block; font-family: Arial, sans-serif; font-size: 9pt; line-height: 12pt; color: #7e7e7e; margin-top: 2pt; }
+.toc-p { flex: none; font-family: Arial, sans-serif; font-size: 10pt; color: #403d3c; text-align: right; min-width: 24pt; }
+.toc-p::after { content: target-counter(attr(data-ref url), page); }
+.toc-note { margin-top: 18pt; font-family: Arial, sans-serif; font-size: 9pt; color: #7e7e7e; }
