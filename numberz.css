@@ -4,3 +4,16 @@
 .conf .sig { height: 58pt; margin: 2pt 0 0 3pt; }
 .conf .who { margin: 0 0 40pt 0; }
 .conf .sign-space { height: 96pt; }
+
+/* ---------- Table of Contents (beautified) ---------- */
+.toc-box { border: 0; width: 508pt; margin-top: 10pt; padding: 0; }
+.toc-title { font-weight: 700; font-size: 26pt; line-height: 30pt; color: #4b9ecc; border: 0; padding: 0 0 10pt 0; margin-bottom: 18pt; position: relative; }
+.toc-title::after { content: ""; position: absolute; left: 0; bottom: 0; width: 60pt; height: 3pt; background: #4471c4; }
+.toc-item { display: flex; align-items: center; gap: 14pt; line-height: normal; text-decoration: none; background: #f3f8fc; border-left: 4pt solid #4b9ecc; padding: 12pt 14pt; margin-bottom: 12pt; break-inside: avoid; }
+.toc-n { flex: none; width: 34pt; height: 34pt; border-radius: 50%; background: #4471c4; color: #fff; font-size: 12pt; font-weight: 700; line-height: 34pt; text-align: center; }
+.toc-txt { flex: 1; display: block; }
+.toc-t { display: block; font-size: 13pt; line-height: 16pt; font-weight: 700; color: #2f6fa8; }
+.toc-d { display: block; font-size: 9pt; line-height: 12pt; font-weight: 400; color: #6b7280; margin-top: 3pt; }
+.toc-p { flex: none; font-size: 10pt; font-weight: 700; color: #4471c4; text-align: right; min-width: 52pt; }
+.toc-p::after { content: "Page " target-counter(attr(data-ref url), page); }
+.toc-note { margin-top: 22pt; padding-top: 10pt; border-top: 0.6pt solid #d6e2ee; font-size: 9pt; color: #7a7f87; }

@@ -14,7 +14,7 @@ function dates(v){
 function firstNames(names){
   return String(names || "").split(/\s*(?:,|&|\band\b)\s*/i).map(s => s.trim().split(/\s+/)[0]).filter(Boolean).join(" and ");
 }
-window.ENGAGEMENT_TOC = [["Service Summary","eng-ss"],["Payment Schedule","eng-ps"],["General Terms and Conditions Agreement Summary","eng-tc"]];
+window.ENGAGEMENT_TOC = [["Service Summary","eng-ss","Scope of services for the financial year and monthly invoicing"],["Payment Schedule","eng-ps","Total fee, GST and billing basis"],["General Terms and Conditions Agreement Summary","eng-tc","Engagement letter, terms, confirmation and acknowledgment"]];
 
 window.buildEngagementBody = function(data){
   const cl = data.client || {}, g = data.eng || {};
@@ -48,7 +48,8 @@ window.buildEngagementBody = function(data){
 <div class="pg toc">
   <div class="toc-box">
     <div class="toc-title">Table Of Contents</div>
-    ${window.ENGAGEMENT_TOC.map(t => `<a class="toc-item" href="#${t[1]}">${e(t[0])}</a>`).join("")}
+    ${window.ENGAGEMENT_TOC.map((t,i) => `<a class="toc-item" href="#${t[1]}"><span class="toc-n">${String(i+1).padStart(2,"0")}</span><span class="toc-txt"><span class="toc-t">${e(t[0])}</span><span class="toc-d">${e(t[2]||"")}</span></span><span class="toc-p" data-ref="#${t[1]}"></span></a>`).join("")}
+    <div class="toc-note">Prepared for ${C}${abn ? ` (ABN: ${e(abn)})` : ""}</div>
   </div>
 </div>
 
