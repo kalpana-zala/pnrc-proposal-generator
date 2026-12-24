@@ -125,6 +125,9 @@ window.buildEngagementBody = function(data){
   <p>Acceptance of our services in conjunction with this engagement document indicates your acceptance of the use of outsourced services as described above. Where the outsourced service requires the disclosure of personal information to an overseas recipient, a consequence of your consent is that NUMBERZ INSIGHT will be required to take reasonable steps to ensure that Australian Privacy Principles are complied with by the overseas recipients of the Personal Information.</p>
   <p>NUMBERZ INSIGHT has taken all available measures to ensure the security and privacy of your data is protected and follows the notifiable data breaches scheme as outlined in the Privacy Act 1988.</p>
 
+  <h3>USE OF ARTIFICIAL INTELLIGENCE (AI) TOOLS</h3>
+  <p>We may use secure, approved AI tools to support the delivery of our services. Your information is handled in line with the Privacy Act 1988 (Cth) and this agreement, is not entered into publicly available AI tools, and is not used to train AI models. All AI-assisted work is reviewed by our team.</p>
+
   <h3>LIMITATION OF LIABILITY</h3>
   <p>Our liability is limited by a scheme approved under Professional Standards Legislation. Further information on the scheme is available from the Professional Standards Council's website: https://www.psc.gov.au/.</p>
 

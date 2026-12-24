@@ -321,31 +321,34 @@ ${feeHTML(feeTables)}
     <li>With appropriate authorisation</li><li>Where required by law or regulatory obligation</li><li>Where disclosure is reasonably necessary to professional advisers or service providers subject to appropriate confidentiality obligations</li>
   </ul>
   <p>PNRC will maintain appropriate professional safeguards relating to the handling and protection of client information.</p>
-  <h4>10. Insurance &amp; Risk Management</h4>
+  <h4>10. Use of Artificial Intelligence (AI) Tools</h4>
+  <p>We may use secure, approved AI tools to support the delivery of our services. Your information is handled in line with the Privacy Act 1988 (Cth) and this agreement, is not entered into publicly available AI tools, and is not used to train AI models. All AI-assisted work is reviewed by our team.</p>
+
+  <h4>11. Insurance &amp; Risk Management</h4>
   <p>PNRC maintains insurance coverage appropriate to the nature and scale of the services provided, including:</p>
   <ul>
     <li><strong>Public Liability:</strong> $20 million</li><li><strong>Professional Indemnity:</strong> $5 million</li><li><strong>Cyber Insurance:</strong> $2 million</li>
   </ul>
   <p>Certificates of Currency and relevant policy information can be provided upon request, subject to applicable confidentiality requirements.</p>
-  <h4>11. Dispute Resolution</h4>
+  <h4>12. Dispute Resolution</h4>
   <p>The parties will seek to resolve any dispute promptly and commercially through good-faith discussions between appropriate representatives.</p>
   <p>Where a matter cannot be resolved through negotiation, the parties will consider mediation with an independent mediator mutually agreed by the parties before commencing formal proceedings, except where urgent legal or protective action is required.</p>
-  <h4>12. Force Majeure</h4>
+  <h4>13. Force Majeure</h4>
   <p>Neither party will be liable for delay or failure to perform its obligations to the extent caused by circumstances beyond its reasonable control.</p>
   <p>Such circumstances may include natural disasters, government action, significant technology or system failures, cyber incidents, telecommunications disruptions, pandemics or other events materially affecting the ability to perform the services.</p>
-  <h4>13. Professional &amp; Operational Limitations</h4>
+  <h4>14. Professional &amp; Operational Limitations</h4>
   <p>The engagement is intended to provide managed finance operations and related professional support.</p>
   <p>Unless expressly agreed in writing, PNRC does not provide:</p>
   <ul>
     <li>External audit or assurance services</li><li>Guarantees of financial statement accuracy</li><li>Guarantees of NDIS claiming outcomes or regulatory decisions</li><li>Specialist legal advice</li><li>Specialist tax advice</li><li>Independent valuation or forensic services</li><li>Specialist clinical advice</li><li>Services requiring a regulated professional outside the agreed scope</li>
   </ul>
   <p>PNRC will identify matters requiring specialist advice where they arise and may recommend an appropriately qualified external adviser.</p>
-  <h4>14. Reliance on Information</h4>
+  <h4>15. Reliance on Information</h4>
   <p>PNRC will rely on information, records, systems and documentation provided by ${e(c.short_name)} and relevant third parties in performing the engagement.</p>
   <p>PNRC does not independently verify the completeness or accuracy of all information provided unless such verification is expressly included within the agreed scope.</p>
   <p>Where material inconsistencies, historical issues or data-quality concerns are identified, PNRC will bring these to management's attention.</p>
   <p>Any substantial remediation, reconstruction, historical reconciliation or rectification work will be assessed separately and may be subject to additional fees.</p>
-  <h4>15. Continuous Improvement &amp; Review</h4>
+  <h4>16. Continuous Improvement &amp; Review</h4>
   <p style="margin-bottom:0">The managed services model is intended to evolve with ${e(c.short_name)}.</p>
   <p>PNRC and management may periodically review:</p>
   <ul>
