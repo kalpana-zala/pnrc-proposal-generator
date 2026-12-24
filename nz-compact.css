@@ -93,3 +93,7 @@ ul.dots { margin-bottom: 8pt; padding-left: 14pt; }
 .pg.conf { margin-top: 22pt; }
 .conf h3 { font-size: 11pt; }
 .conf .who { font-size: 11pt; line-height: 14pt; margin-bottom: 22pt; }
+.cv-abn { top: 280pt; font-family: Arial, sans-serif; font-size: 16pt; color: #555; }
+.cv-date { top: 330pt; }
+.pay-terms h4 { font-family: Arial, sans-serif; font-size: 10pt; color: #a37b2f; }
+.pay-terms p { font-size: 9.4pt; line-height: 13.6pt; }

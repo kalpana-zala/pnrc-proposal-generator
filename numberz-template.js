@@ -12,7 +12,7 @@ function dates(v){
   return { us: `${mo} ${d}, ${y}`, ack: `${ord(d)} ${mo}, ${y}` };
 }
 function firstNames(names){
-  return String(names || "").split(/\s*(?:,|&|\band\b)\s*/i).map(s => s.trim().split(/\s+/)[0]).filter(Boolean).join(" and ");
+  return String(names || "").split(/\s*(?:,|&|\band\b)\s*/i).map(s => s.trim().split(/\s+/)[0]).filter(Boolean).join(/&/.test(String(names||"")) ? " & " : " and ");
 }
 window.ENGAGEMENT_TOC = [["Service Summary","eng-ss","Scope of services for the financial year and monthly invoicing"],["Payment Schedule","eng-ps","Total fee, GST and billing basis"],["General Terms and Conditions Agreement Summary","eng-tc","Engagement letter, terms, confirmation and acknowledgment"]];
 
@@ -37,9 +37,9 @@ window.buildEngagementBody = function(data){
   <div class="logo-run"><img src="assets/numberz-logo.jpg" alt="Numberz Insight"></div>
   <div class="ftr-run"><div class="bar">${e(copyIn)}</div></div>
   <div class="cv-for">Proposal for</div>
-  <div class="cv-orn"><img src="assets/numberz-orn-top.png" alt=""></div>
+  <div class="cv-name">${C}</div>
   <div class="cv-rule"></div>
-  <div class="cv-name">${C}${abnCover ? `<br>${abnCover}` : ""}<img class="orn-b" src="assets/numberz-orn-bottom.png" alt=""></div>
+  ${abnCover ? `<div class="cv-abn">${abnCover}</div>` : ""}
   <div class="cv-date">Effective Date: ${dt.us}</div>
   <div class="cv-copy">${e(copy)}</div>
 </div>
@@ -57,16 +57,13 @@ window.buildEngagementBody = function(data){
 <div class="pg" id="eng-ss">
   <h2 class="st">Service Summary</h2>
   <div class="parties">NUMBERZ INSIGHT and ${C}<span class="abn">${abn ? ` (ABN: <b>${e(abn)}</b>)` : ""}</span></div>
-  <p class="scope-h">SCOPE OF SERVICES TO BE RENDERED BY NUMBERZ INSIGHT to ${C}${g.fy ? ` in Financial Year ${e(g.fy)}` : ""}</p>
+  <p class="scope-h">SCOPE OF SERVICES TO BE RENDERED BY NUMBERZ INSIGHT to ${C}${g.fy ? ` - Financial Year ${e(g.fy)}` : ""}</p>
   ${g.service_heading ? `<p class="svc-h">${rich(g.service_heading)}</p>` : ""}
   <ul class="svc">${services.map(s => `<li>${rich(s)}</li>`).join("")}</ul>
   ${g.monthly_line ? `<p class="monthly">${rich(g.monthly_line)}</p>` : ""}
+  ${notes.length ? `<p class="add-h">${e(g.notes_heading || "Additional Services and Conditions:")}</p>
+  <ul class="notes">${notes.map(s => `<li>${rich(s)}</li>`).join("")}</ul>` : ""}
 </div>
-
-${notes.length ? `<div class="pg">
-  <p class="add-h">${e(g.notes_heading || "Additional Services and Conditions:")}</p>
-  <ul class="notes">${notes.map(s => `<li>${rich(s)}</li>`).join("")}</ul>
-</div>` : ""}
 
 <!-- payment schedule -->
 <div class="pg" id="eng-ps">
@@ -77,6 +74,15 @@ ${notes.length ? `<div class="pg">
     <tr class="r2"><td>NUMBERZ INSIGHT and ${C}${abnTxt}</td></tr>
     <tr class="r3"><td>${rich(g.billing || "")}</td></tr>
   </table>
+  <div class="pay-terms">
+  <h4>BILLING</h4>
+  <p>Services may be billed on a fixed rate or hourly billing rate, as indicated herein. Where we cannot provide a fixed rate quote, we will quote an hourly rate in cases of project work where it is difficult to define the scope of the service required. In the case where you have been quoted an estimate based on an hourly rate, NUMBERZ INSIGHT will inform ${C} of the amount of time used before we issue the final bill and collect payment. Our professional fees will be based on our regular billing rates, plus direct out-of-pocket expenses, and applicable GST, and are due when rendered. Fees for additional services will be established separately.</p>
+
+  <h4>INVOICING AND PAYMENT</h4>
+  <p>We will submit our bill(s) as indicated herein. If an extension of our services is requested, we will discuss our fee arrangements at that time. Plan implementation as well as plan monitoring and updating, if needed, are separate engagements. If you choose one of these additional services, a separate engagement letter will be provided. These services will be billed separately.</p>
+  <p>We reserve the right to suspend our services or to withdraw from this engagement if any of our invoices are deemed delinquent. If any collection action is required to collect unpaid balances due to us, you agree to reimburse us for our costs of collection, including lawyers' fees.</p>
+
+  </div>
 </div>
 
 <!-- terms -->
@@ -136,13 +142,6 @@ ${notes.length ? `<div class="pg">
   <p>You agree that we will communicate with each other by electronic means such as e-mail, SMS etc. We and you each recognise that e-mail and the internet are inherently insecure, that emails and data can become corrupted, are not always delivered promptly (or at all) and that other methods of communication may be appropriate. In addition, the internet is prone to viruses.</p>
   <p>We and you each recognise these hazards and so each of us will be responsible for protecting our own systems and interests and neither of you nor we will be responsible to the other on any basis for any loss or damage in any way arising from the use of electronic communication.</p>
 
-  <h3 class="np">BILLING</h3>
-  <p>Services may be billed on a fixed rate or hourly billing rate, as indicated herein. Where we cannot provide a fixed rate quote, we will quote an hourly rate in cases of project work where it is difficult to define the scope of the service required. In the case where you have been quoted an estimate based on an hourly rate, NUMBERZ INSIGHT will inform ${C} of the amount of time used before we issue the final bill and collect payment. Our professional fees will be based on our regular billing rates, plus direct out-of-pocket expenses, and applicable GST, and are due when rendered. Fees for additional services will be established separately.</p>
-
-  <h3>INVOICING AND PAYMENT</h3>
-  <p>We will submit our bill(s) as indicated herein. If an extension of our services is requested, we will discuss our fee arrangements at that time. Plan implementation as well as plan monitoring and updating, if needed, are separate engagements. If you choose one of these additional services, a separate engagement letter will be provided. These services will be billed separately.</p>
-  <p>We reserve the right to suspend our services or to withdraw from this engagement if any of our invoices are deemed delinquent. If any collection action is required to collect unpaid balances due to us, you agree to reimburse us for our costs of collection, including lawyers' fees.</p>
-
   <h3>PRIVACY ACT</h3>
   <p>We may collect Personal Information about your representatives, your clients, and others when we provide services to you. If we do, you agree to work with us to ensure that we both meet the obligations that we each may have under the Privacy Act 1988 (Cth) (as amended) (Privacy Act). The obligations may include notifying the relevant person to whom the personal information relates of who we are and how we propose to use their personal information. Where you have collected personal information, you confirm that you have collected the personal information in accordance with the Privacy Act, that you are entitled to provide this personal information to us and that we may use and disclose the personal information for the purpose/s we provide our services to you. We will handle personal information in accordance with the Privacy Act.</p>
 </div>
@@ -153,12 +152,12 @@ ${notes.length ? `<div class="pg">
   <p class="tight">Please review and digitally sign this letter below to indicate that it is in accordance with your understanding of the arrangements. This letter will be effective for future years unless we advise you of any change.</p>
   <p class="tight">Yours sincerely,</p>
   <img class="sig" src="assets/signature.png" alt="">
-  <div class="who">CLIENT SERVICE MANAGER<br>Numberz Insight</div>
+  <div class="who">Pulkit Raichura<br>Client Service Manager<br>Numberz Insight</div>
 
   <h3>ACKNOWLEDGMENT OF TERMS OF ENGAGEMENT</h3>
   <p>By signing below, I confirm I have the authority to contract on behalf of ${Cs}. I hereby agree to the terms of engagement dated ${dt.ack} of NUMBERZ INSIGHT as set out above in this letter of engagement.</p>
   <div class="sign-space"></div>
-  <div class="who client">${e(String(cl.contact_title || "Director").toUpperCase())}<br>${C}${abn ? ` (ABN:${e(abn)})` : ""}</div>
+  <div class="who client">${contacts ? `${e(contacts)}<br>` : ""}${e(cl.contact_title || "Director")}<br>${C}${abn ? ` (ABN:${e(abn)})` : ""}</div>
 </div>
 `;
 };

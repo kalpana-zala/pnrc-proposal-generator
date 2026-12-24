@@ -63,3 +63,8 @@ ul.dots { margin-bottom: 7pt; }
 /* contents on its own page; Service Summary starts on the next page */
 #eng-ss { break-before: page; }
 #eng-ss > h2.st:first-child { margin-top: 0; }
+.cv-abn { top: 262pt; font-family: Arial, sans-serif; font-size: 16pt; color: #5a5a5a; }
+.cv-name::after { display: none; }
+.cv-rule { display: block !important; top: 252pt; left: 0 !important; width: 70pt; height: 4pt; background: #c39a4b; border: 0; }
+.pay-terms h4 { font-family: Arial, sans-serif; font-size: 10.5pt; letter-spacing: 0.8pt; color: #3d3d3d; border-bottom: 0.5pt solid #e2d6bf; padding-bottom: 3pt; }
+.pay-terms p { font-size: 9.4pt; line-height: 13pt; }

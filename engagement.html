@@ -206,7 +206,7 @@ const KOIOP = {
   client:{
     legal_name:"Koiop Connect Pty Ltd", short_name:"Koiop Connect",
     
-    contact_names:"Jake Chatfield", contact_title:"Director",
+    contact_names:"Jake Chatfield & Tareka Whaleboat", contact_title:"Managing Directors",
     address:"1/72 Mitchell Street Mereweather NSW 2291.", ref_no:"IC20260988", date:"2026-12-17",
     services_title:"Proposal for NDIS Financial Administration,\nPayroll and Operational Support Services", subject:"Outsourcing NDIS Claiming, Payroll and Other Services",
     systems:"FlowLogic, Xero, PRODA and PACE",
@@ -272,13 +272,13 @@ const KOIOP = {
   template:"eng",
   eng:{
     abn:"49 626 719 757", effective_date:"2027-01-01", salutation:"", fy:"2026-27",
-    service_heading:"(Type A) Monthly / Quarterly / Annual Service (to invoice Monthly $10,000 Excluding GST):",
+    service_heading:"Monthly / Quarterly / Annual Service (to invoice Monthly $916.67 Including GST):",
     services:"Monthly bookkeeping i.e. reviewing and identifying each bank transaction (entries) and classifying same to income head and expenses head.\nWorking for Quarterly / Monthly Business Activity Statements (BAS) LODGEMENT (GST).\nCompany Tax Return (CTR).\nIncome Tax Return (ITR) for two directors.\nTax Planning and year-end adjustments to reduce liability and Account review.\nASIC Renewal Invoice.",
     monthly_line:"Monthly invoicing of $916.67 with GST for the above service.",
     notes_heading:"Additional Services and Conditions:",
     notes:"This pricing does not include the signed financial statements.\nAn interest of 8% will be applicable if the payment is not made within the due date.\nThere will be an annual CPI increase in our fees.",
-    past_note:"The proposal contains services that started in the past and may be subject to billing on acceptance of this proposal.",
-    amount:"$11,000.00", gst_text:"including GST", billing:"Billed on monthly basis."
+    past_note:"",
+    amount:"$916.67", gst_text:"including GST", billing:"Billed on monthly basis."
   },
   timeline:[
     ["Days 1–10","Cash, payroll, liabilities and financial records","Immediate financial position established"],
@@ -295,7 +295,7 @@ const KOIOP = {
 const $=id=>document.getElementById(id);
 const FIELDS=["legal_name","short_name","contact_names","contact_title","address","ref_no","date","services_title","subject","systems","commencement","resourcing_note","timeline_title","timeline_intro"];
 const EF=["abn","effective_date","salutation","fy","service_heading","services","monthly_line","notes_heading","notes","past_note","amount","gst_text","billing"];
-const KEY="pnrc_eng_proposals_v1", CUR="pnrc_eng_current_v1";
+const KEY="pnrc_eng_proposals_v1", CUR="pnrc_eng_current_v2";
 const clone=o=>JSON.parse(JSON.stringify(o));
 const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -431,7 +431,7 @@ function render(){
   if(isModern&&window.buildGlanceHTML){const mk='<div class="section" id="sec-01">'; const i=body.indexOf(mk); if(i>=0) body=body.slice(0,i)+window.buildGlanceHTML(state)+body.slice(i);
     const tk='<table class="toc">'; const j=body.indexOf(tk); if(j>=0){const k=body.indexOf('<tr>',j); if(k>=0) body=body.slice(0,k)+`<tr><td class="n">00</td><td class="t">Proposal at a Glance<span class="dots"> ${".".repeat(160)}</span></td><td class="p"><span id="toc-00">00</span></td></tr>`+body.slice(k);}}
   const doc=`<!DOCTYPE html><html lang="en-AU" spellcheck="false"><head><meta charset="utf-8"><base href="${base}"><title>${esc(fileName())}</title>
-<link rel="stylesheet" href="${isEng?"engagement.css":"proposal.css"}">${isEng?'<link rel="stylesheet" href="numberz.css">':""}${isEng&&state.eng&&state.eng.design&&state.eng.design!=="classic"?`<link rel="stylesheet" href="nz-${state.eng.design}.css">`:""}${(state.template==="modern"||state.template==="detailed")?'<link rel="stylesheet" href="proposal-modern.css">':""}${state.template==="detailed"?'<link rel="stylesheet" href="proposal-detailed.css">':""}
+<link rel="stylesheet" href="${isEng?"engagement.css":"proposal.css"}">${isEng?'<link rel="stylesheet" href="numberz.css">':""}${isEng?`<link rel="stylesheet" href="nz-${(state.eng&&state.eng.design)||"classic"}.css">`:""}${(state.template==="modern"||state.template==="detailed")?'<link rel="stylesheet" href="proposal-modern.css">':""}${state.template==="detailed"?'<link rel="stylesheet" href="proposal-detailed.css">':""}
 <style data-pagedjs-ignore>@media screen{html{background:#e9eef4}body{margin:0}.pagedjs_pages{zoom:var(--z,1);padding:18px 0}.pagedjs_page{background:#fff;margin:0 auto 18px;box-shadow:0 2px 14px #0b254526}}</style>
 <script>window.PagedConfig={auto:true,after:function(flow){try{
   var pg=function(id){var el=document.getElementById(id);if(!el)return null;var p=el.closest('.pagedjs_page');return p?+p.dataset.pageNumber:null};

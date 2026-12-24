@@ -1,0 +1,33 @@
+/* Numberz Insight – "Classic" design, matched to the 24.12.2026 draft. Designed and developed by Kalpana Zala */
+@page {
+  @bottom-center { content: none; }
+  @bottom-right { content: counter(page); font-family: Arial, "Liberation Sans", sans-serif; font-size: 11pt; color: #000; vertical-align: top; padding-top: 14pt; text-align: right; }
+}
+@page cover { @bottom-right { content: none; } @bottom-center { content: none; } }
+
+/* cover: no ornaments; rule between the client name and the ABN */
+.cv-for { top: 50pt; }
+.cv-name { top: 182pt; }
+.cv-rule { top: 248pt; left: -2pt !important; right: -2pt; border-top: 1pt solid #4471c4; }
+.cv-abn { position: absolute; left: 0; right: 0; top: 249pt; text-align: center; font-family: "Times New Roman", "Liberation Serif", Times, serif; font-size: 28pt; line-height: 34pt; color: #4471c4; }
+.cv-date { top: 407pt; }
+.cv-copy { top: 582pt; }
+
+/* contents: original boxed style */
+.toc-box { border-top: 2pt solid #4b9ecc; border-left: 0.5pt solid #000; border-right: 0.5pt solid #000; border-bottom: 0.5pt solid #000; width: 510pt; min-height: 305pt; margin-top: 6pt; padding: 0; }
+.toc-title { font-family: Arial, sans-serif; font-weight: 700; font-size: 20pt; line-height: 26pt; letter-spacing: 0; color: #4b9ecc; border: 0; border-bottom: 0.5pt solid #eaeae8; padding: 0 0 2pt 0; margin: 0; }
+.toc-item { display: block; padding: 0; border: 0; font-family: Arial, sans-serif; font-weight: 700; font-size: 14pt; line-height: 30pt; color: #4b9ecc; }
+.toc-item .toc-n, .toc-item .toc-d, .toc-item .toc-p, .toc-note { display: none; }
+.toc-item .toc-txt, .toc-item .toc-t { display: inline; font: inherit; color: inherit; }
+
+/* payment schedule: billing and invoicing text under the table */
+.pay-terms { margin-top: 36pt; font-family: "Calibri", "PNRCFallback", sans-serif; font-size: 10pt; line-height: 14pt; color: #000; }
+.pay-terms h4 { font: inherit; margin: 0; }
+.pay-terms p { margin: 0 0 14pt 0; }
+
+/* confirmation follows the Privacy Act on the same page */
+.pg.conf { break-before: auto; margin-top: 18pt; }
+.conf .who { font-size: 10.5pt; line-height: 13pt; }
+.conf .sign-space { height: 70pt; }
+.add-h { margin: 26pt 0 14pt -7pt; }
+.monthly { margin-bottom: 0; }

@@ -17,3 +17,8 @@
 .toc-p { flex: none; font-family: Arial, sans-serif; font-size: 10pt; color: #403d3c; text-align: right; min-width: 24pt; }
 .toc-p::after { content: target-counter(attr(data-ref url), page); }
 .toc-note { margin-top: 18pt; font-family: Arial, sans-serif; font-size: 9pt; color: #7e7e7e; }
+
+/* shared: billing text on the payment page, ABN line on the cover */
+.pay-terms { margin-top: 20pt; }
+.pay-terms h4 { font-weight: 700; margin: 10pt 0 4pt 0; }
+.cv-abn { position: absolute; left: 0; right: 0; text-align: left; }
