@@ -94,7 +94,9 @@ p, li, .callout, .addr, .sig, .g-box, .g-why { break-inside: avoid; }
 h2, h3, h4, .kicker, .ct-title, .tc-title, .title, .lead { break-after: avoid; }
 .clause { break-inside: avoid; }
 p, li { text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
-.tc .addr, .scope-h, .svc-h, .monthly, .add-h, .el, .past, .cover * { text-align: left; }
+.tc .addr, .scope-h, .svc-h, .monthly, .add-h, .el, .past { text-align: left; }
 ul.svc li, ul.notes li { text-align: left; }
 p, li { text-align: justify !important; }
-.tc .addr, .scope-h, .svc-h, .monthly, .add-h, .el, .past, .cover *, ul.svc li, ul.notes li, .conf .who, .dear { text-align: left !important; }
+.tc .addr, .scope-h, .svc-h, .monthly, .add-h, .el, .past, ul.svc li, ul.notes li, .conf .who, .dear { text-align: left !important; }
+
+.cover p, .cover li { text-align: inherit !important; }

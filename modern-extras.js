@@ -33,7 +33,7 @@ window.buildGlanceHTML = function(data){
 <div class="section glance" id="sec-00">
   <div class="opener"><div class="kicker">Executive Summary</div>
   <h2>Proposal at a Glance</h2></div>
-  <p class="g-intro">PNRC Pty Ltd proposes to provide <strong>${e(legal)}</strong> with a managed finance operations service for <strong>${e(c.services_title || "finance operations")}</strong>${c.systems ? `, delivered across <strong>${e(c.systems)}</strong>` : ""}. This page summarises the engagement; full details follow in the sections of this proposal.</p>
+  <p class="g-intro">PNRC Pty Ltd proposes to provide <strong>${e(legal)}</strong> with a managed finance operations service for <strong>${e(String(c.services_title || "finance operations").replace(/\s*\n\s*/g," ").replace(/^proposal\s+for\s+(outsourcing\s+)?/i,""))}</strong>${c.systems ? `, delivered across <strong>${e(c.systems)}</strong>` : ""}. This page summarises the engagement; full details follow in the sections of this proposal.</p>
   <div class="g-stats">
     ${stat(areas.length || "–", "Service areas")}
     ${stat(tasks || "–", "Defined tasks")}

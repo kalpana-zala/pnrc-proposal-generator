@@ -160,3 +160,4 @@ strong, b { font-family: inherit; }
 .back .tag { color: #2a3138 !important; }
 .back .v { color: #0b2545 !important; }
 .back .kick, .back .lbl { color: #008fe1 !important; }
+.cover h1 br { display: none; } .cover h1 { text-wrap: balance; }

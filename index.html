@@ -119,7 +119,7 @@ body:not(.eng) .t-eng{display:none!important}
     <div class="grid">
       <div><label for="ref_no">Ref no.</label><input id="ref_no"></div>
       <div><label for="date">Proposal date</label><input id="date" type="date"></div>
-      <div class="f"><label for="services_title">Services title (cover line 2 & page header)</label><input id="services_title"></div>
+      <div class="f"><label for="services_title">Proposal title (cover &amp; page header)</label><textarea id="services_title" rows="2"></textarea><div class="hint">Each line here is one line on the cover</div></div>
       <div class="f"><label for="subject">Letter subject</label><input id="subject"></div>
       <div class="f"><label for="systems">Systems used (Approach page, shown bold)</label><input id="systems"></div>
       <div class="f"><label for="commencement">Service commencement paragraph (T&amp;C clause 2)</label><textarea id="commencement" rows="4"></textarea><div class="hint">Wrap text in **double stars** to make it bold</div></div>
@@ -207,7 +207,7 @@ const KOIOP = {
     
     contact_names:"Jake Chatfield and Tareka Whaleboat", contact_title:"Managing Directors",
     address:"1/72 Mitchell Street Mereweather NSW 2291.", ref_no:"IC20260988", date:"2026-12-17",
-    services_title:"NDIS Claiming, Payroll and Other Services", subject:"Outsourcing NDIS Claiming, Payroll and Other Services",
+    services_title:"Proposal for NDIS Financial Administration,\nPayroll and Operational Support Services", subject:"Outsourcing NDIS Claiming, Payroll and Other Services",
     systems:"FlowLogic, Xero, PRODA and PACE",
     commencement:"PNRC is available to commence services from **21 December 2026**. However, we acknowledge that a commencement date in **January 2027** was also discussed at our last meeting. The final commencement date will be mutually agreed upon by both parties.",
     timeline_title:"Delivery Timeline",
@@ -294,7 +294,7 @@ const KOIOP = {
 const $=id=>document.getElementById(id);
 const FIELDS=["legal_name","short_name","contact_names","contact_title","address","ref_no","date","services_title","subject","systems","commencement","resourcing_note","timeline_title","timeline_intro"];
 const EF=["abn","effective_date","salutation","fy","service_heading","services","monthly_line","notes_heading","notes","past_note","amount","gst_text","billing"];
-const KEY="pnrc_proposals_v1", CUR="pnrc_current_v7";
+const KEY="pnrc_proposals_v1", CUR="pnrc_current_v8";
 const clone=o=>JSON.parse(JSON.stringify(o));
 const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));

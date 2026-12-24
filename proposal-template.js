@@ -96,6 +96,10 @@ function prepClient(x){
     address_lines: String(x.address||"").split(/\n|\|/).map(s=>s.trim()).filter(Boolean),
     ref_no: x.ref_no||"", date_long: longDate(x.date),
     services_title: x.services_title||"NDIS Claiming, Payroll and Other Services",
+    // cover title: one cover line per line of the field; older one-line titles keep the old "Proposal for Outsourcing" first line
+    ...(()=>{ let L=String(x.services_title||"NDIS Claiming, Payroll and Other Services").split(/\n/).map(t=>t.trim()).filter(Boolean);
+      if(!/^proposal\b/i.test(L[0]||"")) L=["Proposal for Outsourcing"].concat(L);
+      return { cover_title_html: L.map(t=>e(t)).join(" <br>"), header_title: L.join(" ") }; })(),
     subject: x.subject||"", systems: x.systems||"",
     commencement_html: rich(x.commencement),
     resourcing_note: x.resourcing_note||""
@@ -115,7 +119,7 @@ window.buildProposalBody = function(data){
   <div class="band"></div>
   <img class="logo" src="assets/logo.png">
   <div class="eyebrow">Finance Operations Outsourcing</div>
-  <h1>Proposal for Outsourcing<br>${e(c.services_title)}</h1>
+  <h1>${c.cover_title_html}</h1>
   <div class="vline"></div>
   <div class="lab l1">Presented by</div><div class="val v1">PNRC Pty Ltd</div>
   <div class="lab l2">Prepared for</div><div class="val v2">${e(c.cover_name)}</div>
@@ -125,7 +129,7 @@ window.buildProposalBody = function(data){
 <!-- ============ CONTENTS ============ -->
 <div class="section">
   <div class="hdr"><table><tr>
-  <td><span class="brand">PNRC</span>&nbsp;&nbsp;|&nbsp;&nbsp;Proposal for Outsourcing ${e(c.services_title)}</td>
+  <td><span class="brand">PNRC</span>&nbsp;&nbsp;|&nbsp;&nbsp;${e(c.header_title)}</td>
   <td class="right">${e(c.header_name)}</td>
 </tr></table></div>
   <div class="kicker">What's Inside</div>
