@@ -151,7 +151,7 @@ ${notes.length ? `<div class="pg">
   <h3 class="first">CONFIRMATION OF TERMS</h3>
   <p class="tight">Please review and digitally sign this letter below to indicate that it is in accordance with your understanding of the arrangements. This letter will be effective for future years unless we advise you of any change.</p>
   <p class="tight">Yours sincerely,</p>
-  <img class="sig" src="assets/numberz-signature.png" alt="">
+  <img class="sig" src="assets/signature.png" alt="">
   <div class="who">CLIENT SERVICE MANAGER<br>Numberz Insight</div>
 
   <h3>ACKNOWLEDGMENT OF TERMS OF ENGAGEMENT</h3>
