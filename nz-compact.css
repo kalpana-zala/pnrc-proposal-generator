@@ -97,3 +97,16 @@ ul.dots { margin-bottom: 8pt; padding-left: 14pt; }
 .cv-date { top: 330pt; }
 .pay-terms h4 { font-family: Arial, sans-serif; font-size: 10pt; color: #a37b2f; }
 .pay-terms p { font-size: 9.4pt; line-height: 13.6pt; }
+
+/* terms in a single column (one after another), like the other designs */
+#eng-tc { columns: auto; column-count: 1; }
+
+/* readable, not cramped: same text size and spacing as the other designs */
+body { font-size: 10pt; line-height: 15pt; }
+#eng-tc p, #eng-tc li { font-size: 10pt; line-height: 15pt; }
+#eng-tc p { margin-bottom: 10pt; }
+h3 { font-size: 11pt; line-height: 14pt; margin: 18pt 0 7pt 0; }
+ul.dots { margin-bottom: 10pt; padding-left: 16pt; }
+ul.dots li { margin-bottom: 2pt; }
+#eng-tc .addr { margin-bottom: 14pt; } #eng-tc .dear { margin-bottom: 12pt; } #eng-tc .el { margin-bottom: 14pt; font-size: 11pt; }
+.pay-terms p { font-size: 10pt; line-height: 15pt; margin-bottom: 10pt; }
